@@ -22,6 +22,6 @@ Optional:
 
 This is how you can talk to us:
   - Support, Configuration, Device question: https://github.com/andig/evcc/discussions
-  - Chat about development related topics: [Slack](https://join.slack.com/t/evccgroup/shared_invite/zt-fw52e6lt-tdazCp1LPdPlYuKz3PvTAw)or [Matrix](https://app.element.io/#/room/#evcc-io:matrix.org)
+  - Chat about development related topics: [Slack](https://join.slack.com/t/evccgroup/shared_invite/zt-fw52e6lt-tdazCp1LPdPlYuKz3PvTAw) or [Matrix](https://app.element.io/#/room/#evcc-io:matrix.org)
 
 See [getting started](1.-getting-started) for first steps.
