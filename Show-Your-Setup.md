@@ -25,9 +25,7 @@ Other users can use this as inspiration for setting up or improving their energy
 - Keep it descriptive. This is not the place to start a new discussion about features and ideas. Please use [discussions](https://github.com/evcc-io/evcc/discussions) for that.
 - Don't edit other people's pages (apart from maybe typo fixing or formatting). Stick to your own.
 
-## FAQ
-
-### My English is not that good. Can I write in German or any other language?
+## Can I write in German, French, ...?
 
 **Yes, please!** Write in the language you're most comfortable with. If others are interested in your setup and don't speak your language, they will Google Translate it 😄
 
