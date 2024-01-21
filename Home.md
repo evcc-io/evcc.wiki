@@ -24,7 +24,7 @@ Other users can use this as inspiration for setting up or improving their energy
 - Your `evcc.yaml` (without secrets) might be interesting for new users as well.
 - What problem did you have to solve to get it running (wiring, Modbus magic, ...)?
 
-## Things you should do
+## Things you shouldn’t do
 
 - Keep it descriptive. This is not the place to start a new discussion about features and ideas. Please use [discussions](https://github.com/evcc-io/evcc/discussions) for that.
 - Don't edit other people's pages (apart from maybe typo fixing or formatting). Stick to your own.
