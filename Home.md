@@ -35,4 +35,4 @@ Other users can use this as inspiration for setting up or improving their energy
 
 We're looking forward to your contributions.
 
-💚 Thanks to @bastian-io for the idea for this space.
+💚 Thanks to [@bastian-io](https://github.com/bastian-io) for the idea for this space.
