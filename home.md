@@ -1,3 +1,5 @@
+# Show your setup!
+
 How does the community use evcc?
 This wiki provides a place where users can share information about their personal evcc installation.
 Other users can use this as inspiration for setting up or improving their energy management.
