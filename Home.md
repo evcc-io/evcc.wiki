@@ -21,6 +21,7 @@ Other users can use this as inspiration for setting up or improving their energy
 - Do you use custom plugins to control stuff evcc doesn't support out of the box?
 - Images of your stickers ;)
 - Your `evcc.yaml` (without secrets) might be interesting for new users as well.
+- What problem did you have to solve to get it running (wiring, Modbus magic, ...)?
 
 ## Things you should do
 
