@@ -6,6 +6,7 @@ Other users can use this as inspiration for setting up or improving their energy
 
 ## How does it work?
 
+- You must be signed in to GitHub.
 - Click on the green **New page** button on the top left.
 - Pick a good page title.<br>Pattern: `username: short list of components`<br>Example: `naltatis: Easee, Sungrow, Solaredge, Tesla, Tibber, ATON P2H`
 - Explain your setup in text and images in the depth you like. The page is yours!
