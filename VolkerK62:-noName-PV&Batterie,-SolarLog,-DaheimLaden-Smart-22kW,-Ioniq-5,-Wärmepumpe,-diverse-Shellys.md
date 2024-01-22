@@ -1,4 +1,5 @@
 # Der Anfang
+
 Zu Testzwecken habe ich Anfang 2022 evcc auf dem Windowsrechner installiert und `configure` ausgeführt.
 
 Es hat nicht lange gedauert, evcc wurde für gut befunden und ein Raspberry musste her. Mein erster Kontakt zur Linux-Welt.
@@ -8,21 +9,39 @@ Meine noName PV-Komponenten sind an ein SolarLog angeschlossen. Sehr schnell hab
 Auto konnte nun mit Sonnenstrom geladen werden.
 
 Doch so ganz zufrieden war ich noch nicht ... die Batterie fehlte noch.
-# Batterie; die Herausforderung
+
+## Batterie; die Herausforderung
+
 Meine Hausbatterie ist ein geschlossenes System. Ich habe lediglich Zugriff auf eine Webseite des Herstellers. Also musste ich etwas tricksen, um diese in evcc implementieren zu können.
 Die Lade-/Entladeleistung wird lokal mit Hilfe eines Shelly EM (Stromzange) gemessen. 
 Der Soc war dann meine erste (und einzige) Programmiererfahrung.
 Ein Script fragt alle 15 Minuten die Webseite ab und holt dort den aktuellen Soc. Zuerst wurde dieser in einer Datei gepseichert, mittlerweile nutze ich dafür MQTT.
 
+## Die Wallbox
+
+Eigentlich ist die Firma DaheimLaden "schuld", dass ich bei evcc gelandet bin. Auf der Suche nach einer lieferbaren Wallbox (durch das KfW-Programm war das schwierig) bin ich bei DaheimLaden gelandet. Dort wurde mit der Anbindung an evcc geworben. So fing alles an.
+
+Die Installation der Wallbox war für den Elektriker ein Graus. "Da muss man Ösen biegen."
+Durch einen Tipp vom DaheimLaden Support habe ich gleich einen Lasttrennschalter installieren lassen. Damit kann ich jetzt ganz bequem zwischen 1p und 3p umschalten.
+ 
+## Das Auto
+
+Eigentlich hat alles von Anfang an funktioniert, lediglich die Erkennung beim Anstecken nicht. Es stellte sich heraus, dass beim Ioniq 5 in Bluelink der Status B (verbunden, aber nicht ladend) nicht angezeigt wird. Das wurde dann dadurch gelöst, dass die geöffnete Ladeklappe als Erkennungsmerkmal genutzt wird. 
+
+## PV-Laden
+Meine Anlage hat "nur" 7,5 kWp. Aus dem Grund lade ich überwiegend 1p. Das Auto kann 1p bis zu 32A laden. Da passt optimal zur 22kW Wallbox. So kann ich mit bis zu 20A@1p (Schieflastgrenze) Überschuss laden. Viel mehr habe ich im Normalfall (wenn auch die Batterie geladen wird) auch gar nicht übrig.
+ 
 # Erweiterungen
+
 ## Brauchwasser-Wärmepumpe
 Meine Wärmepumpe hat einen SmartGrid Kontakt zur Erhöhung der Solltemperatur. Dieser Kontakt wird mit einem Shelly1 geschaltet. 
 Die Temperatur hole ich mit NodeRed per API aus meinem Heizungssystem (Windhager).
 Um im Sommer die Schaltvorgänge etwas zu entzerren, damit nicht beim jedem Grad Abkühlung wieder neu gestartet wird, habe ich eine 5 Grad Hysterese eingebaut. 
+
 ## E-Bike Ladestation
 Das Ladegerät ist in der Garage an einer Schaltsteckdose angeschlossen. Zuerst hatte ich dort einen Shelly PlugS. Es kam aber immer wieder zu Fehlern, weil der WLAN Empfang ziemlich dünn ist. Deshalb wurde diese durch eine Fritz-Dect Steckdose ersetzt. Um den Soc vom Fahrrad bequem nach evcc zu bekommen nutze ich die Smartphone App "Http Shortcut" und schicke den Soc als `minsoc` an evcc. Diesen kann ich dann in der Config per MQTT konfigurieren. 
 
-# "Spielereien"
+## "Spielereien"
 Angeregt durch die tolle Erfassung der Ladevorgänge habe ich Waschmanschine und Trockner mit einem Shelly Plug (ohne S) ausgestattet. Die Ladepunkte stehen immer auf "schnell" und erfassen so jede Benutzung. 
 Ebenso wird der normale autarke Betrieb der Wärmepumpe zu statistischen Zwecken erfasst. Da hier die Wassertemperatur nicht wichtig ist, lasse ich mir die Außentemperatur anzeigen. 
 
