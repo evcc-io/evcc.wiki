@@ -1,8 +1,13 @@
 # Der Anfang
 Zu Testzwecken habe ich Anfang 2022 evcc auf dem Windowsrechner installiert und `configure` ausgeführt.
-Meine noName PV-Komponenten sind an ein SolarLog angeschlossen. Sehr schnell habe ich festgestellt, dass das SolarLog als GridMeter nicht zu gebrauchen ist.
-Also musste ein IR-Lesekopf her, der mittlerweile durch einen Shelly 3EM ersetzt wurde, da dieser auch die Phasenströme messen kann.
 
+Es hat nicht lange gedauert, evcc wurde für gut befunden und ein Raspberry musste her. Mein erster Kontakt zur Linux-Welt.
+
+Meine noName PV-Komponenten sind an ein SolarLog angeschlossen. Sehr schnell habe ich festgestellt, dass das SolarLog als GridMeter nicht zu gebrauchen ist. Also musste ein IR-Lesekopf her, der mittlerweile durch einen Shelly 3EM ersetzt wurde, da dieser auch die Phasenströme messen kann.
+
+Auto konnte nun mit Sonnenstrom geladen werden.
+
+Doch so ganz zufrieden war ich noch nicht ... die Batterie fehlte noch.
 # Batterie; die Herausforderung
 Meine Hausbatterie ist ein geschlossenes System. Ich habe lediglich Zugriff auf eine Webseite des Herstellers. Also musste ich etwas tricksen, um diese in evcc implementieren zu können.
 Die Lade-/Entladeleistung wird lokal mit Hilfe eines Shelly EM (Stromzange) gemessen. 
