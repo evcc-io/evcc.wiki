@@ -228,7 +228,7 @@ vehicles:
   type: custom
   title: WasserSG
   icon: waterheater
-  capacity: 15 #300 Liter von 15 auf 60 Grad * 1,16Wh = 15 kWh
+  capacity: 11 # 300 Liter x 100 Grad x 1,16Wh / 3 (COP) = 11kWh  
   soc:
     source: mqtt
     topic: Haus/Wasser
@@ -238,7 +238,7 @@ vehicles:
   type: custom
   title: WasserWP
   icon: generic
-  capacity: 15 #300 Liter von 15 auf 60 Grad * 1,16Wh = 15 kWh
+  capacity: 11
   soc:
     source: mqtt
     topic: Haus/Temp_out2
