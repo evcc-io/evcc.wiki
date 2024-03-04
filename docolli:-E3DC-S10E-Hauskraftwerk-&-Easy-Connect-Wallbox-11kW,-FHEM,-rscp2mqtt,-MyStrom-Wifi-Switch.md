@@ -24,7 +24,7 @@ Aktuell habe ich meinem FHEM mit FTUI3 eine schöne Oberfläche verpasst und auc
 
 Die PV-Anlage mit Batteriespeicher kam 04/2022, nachdem ich in unserer Firma gesehen habe, wie gut das funktioniert und wie wenig Kabel dafür vom Dach kommen muss. Ich habe mich für ein E3/DC System entschieden, weil dieses (im Gegensatz zum alternativ angebotenen Senec-System) eine deutliche höhere Lade- und Entladeleistung (4,5kW) hatte, Notstrom- und Inselfähig ist, wobei ich nicht damit rechne, dass ich das mal wirklich für länger brauche.
 
-Ich habe 12,6kWp aufgeteilt auf 2 Dachhälften: 8,1kWp sind auf dem SO-Dach, 4,5kWp sind auf dem NW-Dach. Im Juli ist der Peak auf dem SO-Dach um ~12:00h, auf dem NW-Dach um 15:00h.
+Ich habe 12,6kWp aufgeteilt auf 2 Dachhälften: 8,1kWp sind auf dem SO-Dach, 4,5kWp sind auf dem NW-Dach. Im Juli ist der Peak auf dem SO-Dach um ~12:00h, auf dem NW-Dach um 16:00h.
 
 ![grafik](https://github.com/evcc-io/evcc/assets/78646938/ac449d84-5295-4cb7-a2dc-a231804639b2)
 
