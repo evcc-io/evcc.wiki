@@ -24,7 +24,8 @@ MG5 Luxury (61,1 kWh)
 
 ## Config File
 
-```# open evcc at http://evcc.local:7070
+```yaml
+# open evcc at http://evcc.local:7070
 network:
   schema: http
   host: evcc.local # .local suffix announces the hostname on MDNS
