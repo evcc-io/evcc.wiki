@@ -53,7 +53,7 @@ Beispiele:
 - Einen Modus um im Winter bevorzugt das Auto mit Sonne und Netzbezug zu laden.
 
 # Meine Config
-```
+```yaml
 network:
   schema: http
   host: evcc.local
