@@ -29,7 +29,8 @@ Renault Zoe Gen1 40 kWh
 * Modbus Proxy zur Weiterleitung einiger KSEM Daten an Home Assistant (Benötigt für HA Energy Dashboard)
 
 # Config File
-```# open evcc at http://evcc.local:7070
+```yaml
+# open evcc at http://evcc.local:7070
 network:
   schema: http
   host: evcc.local # .local suffix announces the hostname on MDNS
