@@ -111,9 +111,27 @@ Es sollte nach einiger Zeit (etwas Geduld haben) die Wallbox erkannt und angezei
 
 ![grafik](https://github.com/evcc-io/evcc/assets/78646938/3f887032-f451-46a9-86e2-73d552a682fc)
 
+![grafik](https://github.com/evcc-io/evcc/assets/78646938/babb8744-17bf-4de9-adf8-fcdc352f3ec3)
+
 Hat man mehr als 1 Easy Connect Wallbox, so kann man diese aktuell leider nicht auch über den evcc Modbusproxy leiten, da das HKW eine Wallbox immer nur auf Port 502 anspricht, ein anderer Port kann nicht definiert werden. Somit müsste jede Wallbox ihre eigene IP-Adresse haben, der Modbusproxy bzw. evcc haben aber nur 1 IP-Adresse. Ein Weg, wie man evcc bzw. den Modbusproxy auf einem System auch unter einer zweiten IP-Adresse zur Verfügung stellen kann, damit das klappen könnte, ist mir nicht bekannt.
 
+Da das E3/DC HKW nicht mehr die Ladeleistung steuert, ist der Schlüsselschalter an der Wallbox, mit dem ich zwischen PV-Überschußladen und Netzladen umstellen konnte, erstmal unnütz geworden. Per FHEM und Modbus frage ich jedoch inzwischen die Stellung ab und sende per REST-API an evcc eine Umschaltung zwischen "PV" und "Schnell".
+
 ## E-Auto
+
+Als E-Auto haben wir einen Nissan Leaf ZE1 mit 40kWh Akku und 6kW Ladeleistung am Typ 2 Stecker. Hier musste ich auch erst lernen, dass für dieses Auto eine 11kW Wallbox nicht ausreicht. Beim ersten Ladeversuch hat der 3x16A Leitungsschutzschalter ausgelöst. Der Leaf ZE1 lädt am Typ 2 Anschluss nur 1phasig, das sind bei 6kW eben 26A. Nach Rücksprache mit dem Elektriker wurde der Leitungsschutzschalter gegen einen 3x32A getauscht und die Leistung auf 20A begrenzt, dies verträgt die Zuleitung noch problemlos. Zusätzlich habe ich einen Temperatursensor am Zuleitungskabel angebracht, um dies zu überwachen.
+
+evcc hat nach Eingabe der Zugangsdaten sofort und seither problemlos die Daten vom Nissan Server abgerufen. Das klappt einwandfrei!
+
+## Use case evcc
+
+Ich möchte auf evcc nicht mehr verzichten, da ich damit folgende Szenarien abdecken kann
+
+* fein geregelte PV-Überschußladung, inzwischen auch mit Nutzung der Hausbatterie als Unterstützung
+* Ladung auf einen Maximalwert, um den Akku zu schonen
+* Ladung auf einen Mindestwert direkt beim Einstecken, ohne evcc Interaktion. Egal woher der Strom kommt
+* Ladepläne nutze ich eher selten. Im Augenblick wird jedoch testweise beim Einstecken per Script ein Plan erzeugt -> 80% bis 6h morgens. So kann man Nachmittags mit PV Überschuss laden, steckt man dann irgendwann aus (das Auto sollte sowieso Abends in die Garage), hat man nur Sonnenstrom geladen. Reicht das aber nicht für den nächsten Tag, steckt man nach dem Fahren in die Garage wieder ein und am nächsten Morgen ist das Auto gut geladen. So kann man einfach durch die Handlung "über Nacht eingesteckt haben oder nicht" bestimmen wie stark das Auto und mit welchem Strom geladen wird.
+* 
 
 ## Config
 
