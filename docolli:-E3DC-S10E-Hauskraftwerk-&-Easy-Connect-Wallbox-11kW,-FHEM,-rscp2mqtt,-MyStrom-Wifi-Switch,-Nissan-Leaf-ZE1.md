@@ -71,6 +71,8 @@ Seit evcc Version 0.122.1 sendet der Modbusproxy mit der Option `readonly: true`
 
 Ich habe die E3/DC Easy Connect und es war, wie oben beschrieben, leider etwas kniffelig evcc zusammen mit dem E3/DC System problemlos ans Laufen zu bekommen. Die einfachste Vorgehensweise (aber mit Nachteilen) ist, die Wallbox mit ihrer IP-Adresse direkt in evcc [wie in der Doku beschrieben](https://docs.evcc.io/docs/devices/chargers#e3dc-easy-connect) einzubinden und anschließend die Wallbox im HKW zu löschen. 
 
+![grafik](https://github.com/evcc-io/evcc/assets/78646938/ac97239a-d1ef-44cb-b3a1-27c5d8e9a7c6)
+
 Dann ist die Wallbox aber aus Sicht des HKW einfach ein Hausverbraucher, die aktuelle Leistung und der Stromverbrauch wird dann zur Hausleistung dazu gerechnet. Die schöne Trennung von tatsächlichem Hausverbrauch und E-Auto Ladung hat man dann nicht mehr. Auch andere Komfortfunktionen des E3/DC, die auf Werten der Wallbox beruhen, funktionieren dann nicht mehr
 
 ```yaml
@@ -97,9 +99,17 @@ modbusproxy:
 
 Nach einem Neustart von evcc ist der Modbusproxy aktiv. Dieser lauscht unter der IP-Adresse des evcc Systems auf Port 502 und leitet Modbus Leseanfragen an die IP-Adresse der Wallbox auf Port 502 weiter. Schreibzugriffe werden "kommentarlos" verworfen.
 
-Nun muss die Wallbox zunächst wie oben beschrieben auch aus dem HKW gelöscht, aber kann nun über die IP-Adresse der evcc Instanz wieder eingebunden werden. Wichtig ist beim Hinzufügen der Wallbox den korrekten Typ (hier "Easy Connect" auszuwählen), da bei einer fehlerhaften Wahl dennoch eine Wallbox im HKW angelegt wird. Diese kann aber nicht mehr gelöscht werden, da sie mangels korrekter Antwort (aus Sicht des HKW, jeder Typ nutzt wohl eigene Modbus Register/Coils) nicht mehr angezeigt wird. Die IP-Adresse ist aber dennoch intern als verwendet gespeichert und kann somit nicht mehr benutzt werden.
+Nun muss die Wallbox zunächst wie oben beschrieben auch aus dem HKW gelöscht, kann aber jetzt über die IP-Adresse der evcc Instanz wieder eingebunden werden. Wichtig ist beim Hinzufügen der Wallbox den korrekten Typ (hier "Easy Connect" auszuwählen), da bei einer fehlerhaften Wahl dennoch eine Wallbox im HKW angelegt wird. Diese kann aber nicht mehr gelöscht werden, da sie mangels korrekter Antwort der Wallbox (aus Sicht des HKW, jeder Typ nutzt wohl eigene Modbus Register/Coils) nicht mehr angezeigt wird. Die IP-Adresse ist aber dennoch intern als verwendet gespeichert und kann somit nicht mehr benutzt werden.
 
-Im folgenden Feld muss die evcc IP-Adresse manuell eingetragen werden und dann auf "überprüfen" drücken. Nicht das Feld "suchen" auswählen, da damit das HKW selbst den IP Bereich im LAN scannt und die Wallbox wieder unter ihrer eigentlichen IP-Adresse findet. Es sollte nach einiger Zeit (etwas Geduld haben) die Wallbox erkannt und angezeigt werden. Ladestart und -ende, aber vor allem die nun von evcc gesteuerte Ladeleistung sollte das HKW korrekt anzeigen. Auch im E3/DC Web-Portal sollten die Ladungen korrekt angezeigt und protokolliert werden. Im HKW kann man nun auch wieder, wenn gewünscht, die Unterstützung der Wallboxladung durch die Hausbatterie nutzen und einen sinnvollen SOC-Wert angeben, bis zu dem die Unterstützung erfolgt. Unterhalb dieses SOC kann das HKW, da es Hausleistung und Wallboxleistung getrennt kennt, nur soviel Leistung zur Verfügung stellen, um die Hausleistung zu versorgen. Eine Wallboxladung saugt nun nicht mehr in kurzer Zeit den kompletten Hausakku leer.
+![grafik](https://github.com/evcc-io/evcc/assets/78646938/b8a8cd97-0667-4d2c-9170-2bf1d7c56abd)
+
+Im folgenden Feld muss die evcc IP-Adresse manuell eingetragen werden und dann auf "überprüfen" drücken. Nicht das Feld "suchen" auswählen, da damit das HKW selbst den IP Bereich im LAN scannt und die Wallbox wieder unter ihrer eigentlichen IP-Adresse findet. 
+
+![grafik](https://github.com/evcc-io/evcc/assets/78646938/e20cb839-1ac7-4090-b041-feeb1af7014d)
+
+Es sollte nach einiger Zeit (etwas Geduld haben) die Wallbox erkannt und angezeigt werden. Ladestart und -ende, aber vor allem die nun von evcc gesteuerte Ladeleistung sollte das HKW korrekt anzeigen. Auch im E3/DC Web-Portal sollten die Ladungen korrekt angezeigt und protokolliert werden. Im HKW kann man nun auch wieder (wenn gewünscht) die Unterstützung der Wallboxladung durch die Hausbatterie nutzen und einen sinnvollen SOC-Wert angeben, bis zu dem die Unterstützung erfolgt. Unterhalb dieses SOC kann das HKW, da es Hausleistung und Wallboxleistung getrennt kennt, nur soviel Leistung zur Verfügung stellen, um die Hausleistung zu versorgen. Eine Wallboxladung saugt nun nicht mehr in kurzer Zeit den kompletten Hausakku leer.
+
+![grafik](https://github.com/evcc-io/evcc/assets/78646938/3f887032-f451-46a9-86e2-73d552a682fc)
 
 Hat man mehr als 1 Easy Connect Wallbox, so kann man diese aktuell leider nicht auch über den evcc Modbusproxy leiten, da das HKW eine Wallbox immer nur auf Port 502 anspricht, ein anderer Port kann nicht definiert werden. Somit müsste jede Wallbox ihre eigene IP-Adresse haben, der Modbusproxy bzw. evcc haben aber nur 1 IP-Adresse. Ein Weg, wie man evcc bzw. den Modbusproxy auf einem System auch unter einer zweiten IP-Adresse zur Verfügung stellen kann, damit das klappen könnte, ist mir nicht bekannt.
 
