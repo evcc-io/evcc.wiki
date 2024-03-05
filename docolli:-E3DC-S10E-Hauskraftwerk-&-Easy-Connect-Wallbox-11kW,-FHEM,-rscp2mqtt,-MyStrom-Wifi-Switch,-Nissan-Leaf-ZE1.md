@@ -23,6 +23,7 @@ Später kamen noch weitere 433 / 866Mhz Funkkomponenten hinzu, die alle per USB-
 8. mit der PV kam ein neuer Stromzähler mit optischer Schnittstelle, also Umrüstung von (1.) auf Lesekopf mit Tasmota
 9. Detektion ob Brenner, Heizungs- bzw. Solarpumpen laufen (über selbst programmierte ESP32 mit Optokopplern)
 10. Ablesen der Wasseruhr über einen ESP32 mit Kamera ([AI on the edge](https://github.com/jomjol/AI-on-the-edge-device))
+11. Einbindung des E-Auto (Nissan) über Carwings
 
 Inzwischen erfolgt das Logging auf eine externe MariaDB Instanz auf einem Synology NAS. Auf diesem läuft auch in einer VM ein Alpine Linux, welches Grafana zur Visualisierung der geloggten Daten hostet.
 
@@ -55,6 +56,14 @@ Als E3/DC HKW habe ich das S10E, zunächst mit 3 Batteriemodulen, bald darauf ab
 Eine Wallbox habe ich mir auch gleich installieren lassen. Damit alles gut zusammenspielt, habe ich mich für die E3/DC Easy Connect entschieden. Seit die Einbindung sowohl in evcc als auch ins E3/DC System klappt ist diese für mich eigentlich ideal gewählt.
 
 # evcc
+
+Zu evcc bin ich durch einen Tipp eines Freundes gekommen, weil mich gestört hat, dass ich nirgendwo festlegen konnte (weder im Auto, noch im E3/DC System) bis zu welchem SOC ich das Auto laden will. In der Regel möchte ich nur auf 80% laden, nur ein speziellen Fällen, soll auf 100% geladen werden.
+
+evcc war rasch installiert und konfiguriert, mit Hilfe der Konfigurationsunterstützung hatte ich schnell das E3/DC-System (Stromzähler, Batterie und Wallbox) konfiguriert, auch das E-Auto wurde gleich korrekt abgefragt. Also erstmal volle Begeisterung. Leider verflüchtigte sich das rasch, da bei 80% SOC es zu einem "Out of sync" Error kam und die Wallbox weiter geladen hat. Durch Lesen der Diskussionen wurde mir klar, dass es grundsätzlich gehen kann, andere aber einen Modbusproxy nutzen, um das HKW nicht mehr schreibend auf die Wallbox zugreifen zu lassen. Das habe ich so eingerichtet, dann ging es auch ein Weile (zumindest hat dann evcc seine Funktion prima erfüllt), aber auf E3/DC Seite hatte ich massive Probleme. 
+
+Erst nach einiger Zeit fiel mir z.B. auf, dass das System nicht mehr erkannt hat, dass eine Ladung beendet wurde, und es hat weiter mit der letzten Ladeleistung viele Stunden (und Tage) als E-Auto Ladung protokolliert. Über den Sommer 2023 hinweg, habe ich das so erduldet, bzw. teilweise die Wallbox im E3/DC System gelöscht gehabt. Da der Modbusproxy aber einen schreibgeschützen ZUgriff auf die Wallbox bieten soll, habe ich mich im Herbst dann daran gemacht zu ergründen, weshalb das mit den E3/DC System zusammen nicht klappt.
+
+Über ein Python-Script habe ich die Modbus-Kommunikation Befehl für Befehl verglichen zwischen direkter Kommunikation `HKW<->Wallbox` und wenn der evcc Modbusproxy dazwischen ist `HKW<->evcc<->Wallbox`. Dies sowohl wenn der Proxy Schreibbefehle durchlässt, als auch wenn sie blockiert sind. Dabei fiel auf, dass nach einiger Zeit, wenn der Modbusproxy Schreibbefehle blockiert, das HKW in einer Sendeschleife ein und desselben Befehls hängen bleibt. Damit ist die Kommunikation de facto unterbrochen. Grund war (und dank des tollen evcc Teams schnell behoben), dass der Modbusproxy blockierte Schreibbefehle bis dahin mit einem Modbusfehler beantwortet hat, dies aber das HKW dazu bewegte, den Befehl endlos immer wieder zu senden. Seit evcc Version 0.122.1 sendet der Modbusproxy mit der Option `readonly=true` keinen Fehler mehr zurück, damit kommt das E3/DC HKW bestens zurecht, seither ist evcc problemlos in ein E3/DC HKW und Wallbox System integrierbar.
 
 ## Wallbox
 
