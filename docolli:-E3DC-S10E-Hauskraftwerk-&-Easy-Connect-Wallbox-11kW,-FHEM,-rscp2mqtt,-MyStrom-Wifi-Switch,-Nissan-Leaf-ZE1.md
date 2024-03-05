@@ -39,6 +39,8 @@ Aktuell habe ich meinem FHEM mit FTUI3 eine schöne Oberfläche verpasst und auc
 
 ![grafik](https://github.com/evcc-io/evcc/assets/78646938/31eaf837-1d48-460b-9d5c-5baaaba665a3)
 
+![grafik](https://github.com/evcc-io/evcc/assets/78646938/da872a12-5816-45ce-b31e-a763a2f151b1)
+
 # PV-Anlage
 
 Die PV-Anlage mit Batteriespeicher kam 04/2022, nachdem ich in unserer Firma gesehen habe, wie gut das funktioniert und wie wenig Kabel dafür vom Dach kommen muss. Ich habe mich für ein E3/DC System entschieden, weil dieses (im Gegensatz zum alternativ angebotenen Senec-System) eine deutliche höhere Lade- und Entladeleistung (4,5kW) hatte und Notstrom- und Inselfähig ist, wobei ich nicht wirklich damit rechne, dass das mal für längere Zeit notwendig wird. Die hohe Ladeleistung hat an Tagen, in denen die Sonne nur kurz, dafür aber intensiv, scheint (wir haben öfters Nebel am Vormittag) Vorteile, da bekommt man den Speicher in 3h komplett voll. In unserer Firma haben wir Senec Speicher, die laden nur mit max. 2kW und brauchen so fast den ganzen Tag, um voll zu werden.
