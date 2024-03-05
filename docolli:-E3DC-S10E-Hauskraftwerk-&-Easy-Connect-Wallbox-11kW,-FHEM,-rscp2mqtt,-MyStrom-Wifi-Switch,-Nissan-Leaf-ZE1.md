@@ -54,7 +54,7 @@ Als E3/DC HKW habe ich das S10E, zunächst mit 3 Batteriemodulen, bald darauf ab
 
 Eine Wallbox habe ich mir auch gleich installieren lassen. Damit alles gut zusammenspielt, habe ich mich für die E3/DC Easy Connect entschieden. Seit die Einbindung sowohl in evcc als auch ins E3/DC System klappt ist diese für mich eigentlich ideal gewählt.
 
-# EVCC
+# evcc
 
 ## Wallbox
 
