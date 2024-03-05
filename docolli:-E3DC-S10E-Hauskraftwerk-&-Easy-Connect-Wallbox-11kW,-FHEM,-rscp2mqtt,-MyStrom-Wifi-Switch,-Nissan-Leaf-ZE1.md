@@ -15,7 +15,7 @@ Das Logging erfolgte bis vor 3 Jahren von FHEM aus in Dateien auf der SD-Karte, 
 
 ## Aktueller Stand
 
-Der Raspi darf in einem eigenen Hutschienengehäuse werkeln, Als Stromversorgung habe ich eine kleine USB-USV mit Netzteil gefunden, somit ist bei einem evntuellen Umschalten auf Notstrom, der Raspi weiterhin versorgt.
+Der Raspi darf in einem eigenen Hutschienengehäuse werkeln, Als Stromversorgung habe ich eine kleine USB-USV mit Netzteil gefunden, somit ist bei einem eventuellen Umschalten auf Notstrom, der Raspi weiterhin versorgt.
 
 ![grafik](https://github.com/evcc-io/evcc/assets/78646938/bfb506bd-3c19-4b99-879d-585a04f1160e)
 
