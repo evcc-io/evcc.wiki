@@ -68,7 +68,7 @@ Wavesahre und Wallbox sind mit einem Cat7 Kabel verbunden (blaue Ader jeweils an
 
 Die evcc.yaml enthält bei mir folgende Konfiguration für die Heidelberg Energy Control in Kombination mit dem Waveshare RS232/485 TO ETH Adapter:
 
-```
+```yaml
 chargers:
 - name: wallbox4
   type: heidelberg
@@ -81,7 +81,7 @@ Dann die Wallbox wieder ans Netz genommen und mit evcc - c /etc/evcc.yaml den ev
 **Hinweis zu alternativen RS485/ Modbus Adaptern:**
 * Mit dem WINGONEER USB-485 USB to RS485 Converter Adapter habe ich die Wallbox ebenfalls erfolgreich anbinden können, die Konfiguartion findet ihr (auskommentiert) in meiner evcc.yaml:
 
-```
+```yaml
 - name: wallbox4
   type: template
   template: heidelberg
@@ -106,7 +106,7 @@ Hierzu muss beim SMA Sunny Tripower Smart Energy zuvor noch Modbus in der Konfig
 
 ### Meine Konfiguration evcc.yaml
 
-```
+```yaml
 # open evcc at http://evcc.local:7070
 network:
   schema: http
