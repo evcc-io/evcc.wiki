@@ -111,7 +111,7 @@ Es sollte nach einiger Zeit (etwas Geduld haben) die Wallbox erkannt und angezei
 
 ![grafik](https://github.com/evcc-io/evcc/assets/78646938/3f887032-f451-46a9-86e2-73d552a682fc)
 
-![grafik](https://github.com/evcc-io/evcc/assets/78646938/babb8744-17bf-4de9-adf8-fcdc352f3ec3)
+![grafik](https://github.com/evcc-io/evcc/assets/78646938/e0dff9dd-dc75-4dec-8a0e-5af07d1d30cb)
 
 Hat man mehr als 1 Easy Connect Wallbox, so kann man diese aktuell leider nicht auch über den evcc Modbusproxy leiten, da das HKW eine Wallbox immer nur auf Port 502 anspricht, ein anderer Port kann nicht definiert werden. Somit müsste jede Wallbox ihre eigene IP-Adresse haben, der Modbusproxy bzw. evcc haben aber nur 1 IP-Adresse. Ein Weg, wie man evcc bzw. den Modbusproxy auf einem System auch unter einer zweiten IP-Adresse zur Verfügung stellen kann, damit das klappen könnte, ist mir nicht bekannt.
 
