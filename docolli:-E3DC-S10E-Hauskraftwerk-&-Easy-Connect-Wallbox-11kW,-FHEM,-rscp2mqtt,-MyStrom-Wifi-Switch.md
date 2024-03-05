@@ -7,32 +7,35 @@ Wer ein E3/DC Hauskraftwerk (HKW) und die Easy Connect Wallbox zusammen mit evcc
 
 Schon vor fast 10 Jahren habe ich mir einen Raspbery Pi besorgt und darauf Raspbian mit FHEM als Hausautomationssystem installiert. Zunächst hauptsächlich um 
 1. Den insgesamten Stromverbrauch per ELV Energiezähler (mit Sensor für die Ferraris-Scheibe !) aufzuzeichnen
-2. Einzelne Verbraucher (z.B. Waschmaschine, Trocker) per Zwischenstecker zu messen
-3. Meine Heizungstemperaturen per 1-wire Sensoren zu messen
+2. Einzelne Verbraucher (z.B. Waschmaschine, Trocker) per Zwischenstecker (aktuell MyStrom Wifi Switch) aufzuzeichnen
+3. Meine Heizungstemperaturen per 1-wire Sensoren aufzuzeichnen
+4. Die Temperaturen von Solarthermie samt Pufferspeicher aufzuzeichnen
 
-Das Logging erfolgte in Dateien auf der SD-Karte, was häufiger zu Defekten der SD-Karte führte.
+Das Logging erfolgte in Dateien auf der SD-Karte, was aber häufiger zu ärgerlichen Defekten der SD-Karte führte.
 
-## Aktuell
+## Aktueller Stand
 
-Inzwischen erfolgt das Logging auf eine externe MariaDB Instanz auf einem Synology NAS, auf diesem läuft auch in einer VM ein Alpine Linux, welches Grafana zur Visualisierung der geloggten Daten hostet.
+Inzwischen erfolgt das Logging auf eine externe MariaDB Instanz auf einem Synology NAS. Auf diesem läuft auch in einer VM ein Alpine Linux, welches Grafana zur Visualisierung der geloggten Daten hostet.
 
-Später (mit PV-Anlage und E-Auto) kam dann evcc mit auf den Raspi, FHEM wurde um einen MQTT-Broker erweitert und ganz neu ist mit rscp2mqtt ein Programm, um mein E3/DC HKW komplett auszulesen und steuern zu können. Über Modbus ist das nur sehr eingeschränkt möglich.
+Später (mit PV-Anlage und E-Auto) kam dann evcc mit auf den Raspi, FHEM wurde um einen MQTT-Broker erweitert und ganz neu ist mit [rscp2mqtt](https://github.com/pvtom/rscp2mqtt) ein Programm dazu gekommen, um mein E3/DC HKW komplett per RSCP auszulesen und steuern zu können. Über Modbus lässt das E3/DC leider nur sehr eingeschränkt zu.
 
 Aktuell habe ich meinem FHEM mit FTUI3 eine schöne Oberfläche verpasst und auch ein Android-Tablett an eine Wand geschraubt, über das man mit einem Fullscreen Kiosk-Browser "Fully" auf FHEM (FTUI), evcc und Grafana zugreifen kann.
 
 # PV-Anlage
 
-Die PV-Anlage mit Batteriespeicher kam 04/2022, nachdem ich in unserer Firma gesehen habe, wie gut das funktioniert und wie wenig Kabel dafür vom Dach kommen muss. Ich habe mich für ein E3/DC System entschieden, weil dieses (im Gegensatz zum alternativ angebotenen Senec-System) eine deutliche höhere Lade- und Entladeleistung (4,5kW) hatte, Notstrom- und Inselfähig ist, wobei ich nicht damit rechne, dass ich das mal wirklich für länger brauche.
+Die PV-Anlage mit Batteriespeicher kam 04/2022, nachdem ich in unserer Firma gesehen habe, wie gut das funktioniert und wie wenig Kabel dafür vom Dach kommen muss. Ich habe mich für ein E3/DC System entschieden, weil dieses (im Gegensatz zum alternativ angebotenen Senec-System) eine deutliche höhere Lade- und Entladeleistung (4,5kW) hatte, Notstrom- und Inselfähig ist, wobei ich nicht damit rechne, dass ich das mal wirklich für länger brauche. Die hohe Ladeleistung spielt bei Tagen, in denen die Sonne nur kurz, dafür aber intensiv, scheint (wir haben öfters Nebel am Vormittag) Vorteile, da bekommt man den Speicher in 3h komplett voll. In unserer Firma haben wir Senec Speicher, die laden nur mit max. 2kW und brauchen so fast den ganzen Tag, um voll zu werden.
 
 Ich habe 12,6kWp aufgeteilt auf 2 Dachhälften: 8,1kWp sind auf dem SO-Dach, 4,5kWp sind auf dem NW-Dach. Im Juli ist der Peak auf dem SO-Dach um ~12:00h, auf dem NW-Dach um 16:00h.
 
 ![grafik](https://github.com/evcc-io/evcc/assets/78646938/ac449d84-5295-4cb7-a2dc-a231804639b2)
 
-Was aber viel wichtiger ist (und darum sollte man, wenn möglich, auch nicht ideale Dachflächen belegen), dass bei trübem Wetter beide Dachflächen gleich viel relative Leistung erzeugen. Die gesamte PV-Leistung ist bei diesem Wetter also nur von der verlegten Fläche, aber nicht von der Ausrichtung abhängig.
+Was aber viel wichtiger ist (und darum sollte man, wenn möglich, auch nicht ideale Dachflächen belegen), ist die Tatsache, dass bei trübem Wetter beide Dachflächen gleich viel relative Leistung erzeugen. Die gesamte PV-Leistung ist bei diesem Wetter also nur von der verlegten Fläche, aber nicht von der Ausrichtung abhängig.
 
 ![grafik](https://github.com/evcc-io/evcc/assets/78646938/ecff051f-6126-4c62-80d3-809da93bdbdd)
  
 Als E3/DC HKW habe ich das S10E, zunächst mit 3 Batteriemodulen, bald darauf aber komplett ausgerüstet mit 13,1kWh.
+
+![grafik](https://github.com/evcc-io/evcc/assets/78646938/67932130-449a-482d-b776-c0b9fc010021)
 
 Eine Wallbox habe ich mir auch gleich installieren lassen. Damit alles gut zusammenspielt, habe ich mich für die E3/DC Easy Connect entschieden. Mit der Erfahrung von heute und dem Wissen über evcc, würde ich heute vielleicht eine andere nehmen. Die Easy Connect ist aber schon in Ordnung.
 
