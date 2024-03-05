@@ -67,6 +67,8 @@ Erst nach einiger Zeit fiel mir z.B. auf, dass das System nicht mehr erkannt hat
 
 Seit evcc Version 0.122.1 sendet der Modbusproxy mit der Option `readonly: true` keinen Fehler mehr zurück ([siehe PR](https://github.com/evcc-io/evcc/pull/10658)), damit kommt das E3/DC HKW bestens zurecht. Seither ist evcc problemlos in ein E3/DC HKW und Wallbox System integrierbar.
 
+evcc ist per MQTT an FHEM angebunden.
+
 ## Wallbox
 
 Ich habe die E3/DC Easy Connect und es war, wie oben beschrieben, leider etwas kniffelig evcc zusammen mit dem E3/DC System problemlos ans Laufen zu bekommen. Die einfachste Vorgehensweise (aber mit Nachteilen) ist, die Wallbox mit ihrer IP-Adresse direkt in evcc [wie in der Doku beschrieben](https://docs.evcc.io/docs/devices/chargers#e3dc-easy-connect) einzubinden und anschließend die Wallbox im HKW zu löschen. 
@@ -88,7 +90,7 @@ chargers:
     port: 502 # Port 
 ```
 
-Viel besser ist es die Wallbox aus Sicht des HKW über den evcc Modbusproxy (im schreibgeschützen Modus) einzubinden. Dazu muss in der evcc.config zuerst der Modbusproxy folgendermaßen aktiviert werden.
+Viel besser ist es die Wallbox aus Sicht des HKW über den evcc Modbusproxy (im schreibgeschützen Modus) einzubinden. Dazu muss in der evcc.yaml zuerst der Modbusproxy folgendermaßen aktiviert werden.
 
 ```yaml
 modbusproxy:
@@ -131,8 +133,133 @@ Ich möchte auf evcc nicht mehr verzichten, da ich damit folgende Szenarien abde
 * Ladung auf einen Maximalwert, um den Akku zu schonen
 * Ladung auf einen Mindestwert direkt beim Einstecken, ohne evcc Interaktion. Egal woher der Strom kommt
 * Ladepläne nutze ich eher selten. Im Augenblick wird jedoch testweise beim Einstecken per Script ein Plan erzeugt -> 80% bis 6h morgens. So kann man Nachmittags mit PV Überschuss laden, steckt man dann irgendwann aus (das Auto sollte sowieso Abends in die Garage), hat man nur Sonnenstrom geladen. Reicht das aber nicht für den nächsten Tag, steckt man nach dem Fahren in die Garage wieder ein und am nächsten Morgen ist das Auto gut geladen. So kann man einfach durch die Handlung "über Nacht eingesteckt haben oder nicht" bestimmen wie stark das Auto und mit welchem Strom geladen wird.
-* 
 
 ## Config
+
+```yaml
+# open evcc at http://evcc.local:7070
+network:
+  schema: http
+  host: evcc.local # .local suffix announces the hostname on MDNS
+  port: 7070
+
+log: info
+levels:
+  cache: error
+
+# database configuration for persisting charge sessions and settings
+database:
+  type: sqlite
+  dsn: /var/lib/evcc/evcc.db
+
+# unique installation id
+plant: xxxxxx
+
+interval: 10s # control cycle interval
+
+sponsortoken: xxxxxx
+
+meters:
+- type: template
+  template: e3dc
+  usage: grid
+  host: 192.168.1.121
+  port: 502
+  name: grid1
+- type: template
+  template: e3dc
+  usage: pv
+  host: 192.168.1.121
+  port: 502
+  name: pv1
+- type: template
+  template: e3dc
+  usage: battery
+  host: 192.168.1.121
+  port: 502
+  name: battery1
+  capacity: 13.1 # in kWh
+
+chargers:
+- type: template
+  template: phoenix-ev-eth
+  modbus: tcpip
+  id: 255
+  host: 192.168.1.125
+  port: 502
+  name: wallbox1
+
+vehicles:
+- type: template
+  template: carwings
+  title: Nissan Leaf
+  user: xxxxxx
+  password: xxxxxx
+  capacity: 40
+  phases: 1
+  icon: car
+  cache: 15m
+  minCurrent: 6
+  maxCurrent: 25
+  name: ev1
+
+loadpoints:
+- title: xxxxxx
+  charger: wallbox1
+  vehicle: ev1
+  mode: pv
+  phases: 3
+  mincurrent: 6
+  maxcurrent: 20
+  soc:
+    poll:
+      mode: always
+      interval: 720m
+
+site:
+  title: xxxxxx
+  meters:
+    grid: grid1
+    pv:
+    - pv1
+    battery:
+    - battery1
+  residualPower: 100
+
+tariffs:
+  currency: EUR # (default EUR)
+  grid:
+    type: fixed
+    price: 0.3923 # [currency]/kWh
+  feedin:
+    type: fixed
+    price: 0.066891 # [currency]/kWh
+
+modbusproxy:
+- port: 502
+  uri: 192.168.1.125:502
+  readonly: true
+
+# mqtt message broker
+mqtt:
+  broker: localhost:1883
+  topic: evcc # root topic for publishing, set empty to disable publishing
+  clientid: 653555047
+
+# push messages
+messaging:
+  events:
+    connect: # vehicle connect event
+      title: Car connected
+      msg: "${vehicleName} Car connected, mode:${mode}"
+    guest:
+      title: Guest connected
+      msg: "${vehicleName} Guest connected, mode:${mode}"
+  services:
+    - type: script
+      cmdline: /home/pi/evcc/evcc_message.sh # ev. anpassen
+      timeout: 50s
+```
+
 
 # Heizung
