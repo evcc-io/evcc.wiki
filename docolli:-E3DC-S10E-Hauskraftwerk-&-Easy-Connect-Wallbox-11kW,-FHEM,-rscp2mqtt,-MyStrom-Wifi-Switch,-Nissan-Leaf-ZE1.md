@@ -75,6 +75,8 @@ evcc ist per MQTT an FHEM angebunden.
 
 ## Wallbox
 
+![grafik](https://github.com/evcc-io/evcc/assets/78646938/76fc0341-888e-4f9a-832e-bcba8e3920fe)
+
 Ich habe die E3/DC Easy Connect und es war, wie oben beschrieben, leider etwas kniffelig evcc zusammen mit dem E3/DC System problemlos ans Laufen zu bekommen. Die einfachste Vorgehensweise (aber mit Nachteilen) ist, die Wallbox mit ihrer IP-Adresse direkt in evcc [wie in der Doku beschrieben](https://docs.evcc.io/docs/devices/chargers#e3dc-easy-connect) einzubinden und anschließend die Wallbox im HKW zu löschen. 
 
 ![grafik](https://github.com/evcc-io/evcc/assets/78646938/ac97239a-d1ef-44cb-b3a1-27c5d8e9a7c6)
@@ -128,6 +130,8 @@ Hat man mehr als 1 Easy Connect Wallbox, so kann man diese aktuell leider nicht 
 Da das E3/DC HKW nicht mehr die Ladeleistung steuert, ist der Schlüsselschalter an der Wallbox, mit dem ich zwischen PV-Überschußladen und Netzladen umstellen konnte, erstmal unnütz geworden. Per FHEM und Modbus frage ich jedoch inzwischen die Stellung ab und sende per REST-API an evcc eine Umschaltung zwischen "PV" und "Schnell".
 
 ## E-Auto
+
+![grafik](https://github.com/evcc-io/evcc/assets/78646938/a235506d-653b-41b0-82c8-d486a0d9b807)
 
 Als E-Auto haben wir einen Nissan Leaf ZE1 mit 40kWh Akku und 6kW Ladeleistung am Typ 2 Stecker. Hier musste ich auch erst lernen, dass für dieses Auto eine 11kW Wallbox nicht ausreicht. Beim ersten Ladeversuch hat der 3x16A Leitungsschutzschalter ausgelöst. Der Leaf ZE1 lädt am Typ 2 Anschluss nur 1phasig, das sind bei 6kW eben 26A. Nach Rücksprache mit dem Elektriker wurde der Leitungsschutzschalter gegen einen 3x32A getauscht und die Leistung auf 20A begrenzt, dies verträgt die Zuleitung noch problemlos. Zusätzlich habe ich einen Temperatursensor am Zuleitungskabel angebracht, um dies zu überwachen.
 
