@@ -52,10 +52,12 @@ Als E3/DC HKW habe ich das S10E, zunächst mit 3 Batteriemodulen, bald darauf ab
 
 ![grafik](https://github.com/evcc-io/evcc/assets/78646938/67932130-449a-482d-b776-c0b9fc010021)
 
-Eine Wallbox habe ich mir auch gleich installieren lassen. Damit alles gut zusammenspielt, habe ich mich für die E3/DC Easy Connect entschieden. Mit der Erfahrung von heute und dem Wissen über evcc, würde ich heute vielleicht eine andere nehmen. Die Easy Connect ist aber schon in Ordnung.
+Eine Wallbox habe ich mir auch gleich installieren lassen. Damit alles gut zusammenspielt, habe ich mich für die E3/DC Easy Connect entschieden. Seit die Einbindung sowohl in evcc als auch ins E3/DC System klappt ist diese für mich eigentlich ideal gewählt.
 
 # Wallbox
 
 Sorry, kommt noch...
 
 # E-Auto
+
+# Heizung
