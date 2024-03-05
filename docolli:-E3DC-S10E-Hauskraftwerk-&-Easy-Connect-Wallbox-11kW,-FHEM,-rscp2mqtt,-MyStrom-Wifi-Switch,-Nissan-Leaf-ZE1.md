@@ -65,11 +65,39 @@ Erst nach einiger Zeit fiel mir z.B. auf, dass das System nicht mehr erkannt hat
 
 Über ein Python-Script habe ich die Modbus-Kommunikation Befehl für Befehl verglichen zwischen direkter Kommunikation `HKW<->Wallbox` und wenn der evcc Modbusproxy dazwischen ist `HKW<->evcc<->Wallbox`. Dies sowohl wenn der Proxy Schreibbefehle durchlässt, als auch wenn sie blockiert sind. Dabei fiel auf, dass nach einiger Zeit, wenn der Modbusproxy Schreibbefehle blockiert, das HKW in einer Sendeschleife ein und desselben Befehls hängen bleibt. Damit ist die Kommunikation de facto unterbrochen. Grund war (und dank des tollen evcc Teams schnell behoben), dass der Modbusproxy blockierte Schreibbefehle bis dahin mit einem Modbusfehler beantwortet hat, dies aber das HKW dazu bewegte, den Befehl endlos immer wieder zu senden. 
 
-Seit evcc Version 0.122.1 sendet der Modbusproxy mit der Option `readonly=true` keinen Fehler mehr zurück, damit kommt das E3/DC HKW bestens zurecht. Seither ist evcc problemlos in ein E3/DC HKW und Wallbox System integrierbar.
+Seit evcc Version 0.122.1 sendet der Modbusproxy mit der Option `readonly: true` keinen Fehler mehr zurück ([siehe PR](https://github.com/evcc-io/evcc/pull/10658)), damit kommt das E3/DC HKW bestens zurecht. Seither ist evcc problemlos in ein E3/DC HKW und Wallbox System integrierbar.
 
 ## Wallbox
 
-Sorry, kommt noch...
+Ich habe die E3/DC Easy Connect und es war leider etwas kniffelig evcc zusammen mit dem E3/DC System problemlos ans Laufen zu bekommen. Die einfachste Vorgehensweise (aber mit Nachteilen) ist, die Wallbox mit ihrer IP-Adresse direkt in evcc wie in der Doku beschrieben einzubinden und anschließend die Wallbox im HKW zu löschen. Dann ist die Wallbox aber aus Sicht des HKW einfach ein Hausverbraucher, die aktuelle Leistung und der Stromverbrauch kommt dann z.B. zur Hausleistung dazu. Die schöne Trennung von tatsächlichem Hausverbrauch und E-Auto Ladung hat man dann nicht mehr. Auch andere Komfortfunktionen des E3/DC, die auf Werten der Wallbox beruhen, funktionieren dann nicht mehr
+
+```yaml
+chargers:
+  - name: my_charger
+    type: template
+    template: phoenix-ev-eth
+    
+    # Modbus TCP
+    modbus: tcpip
+    id: 255
+    host: 192.0.2.2 # Hostname
+    port: 502 # Port 
+```
+
+Viel besser ist es die Wallbox aus Sicht des HKW über den evcc Modbusproxy im schreibgeschützen Modus einzubinden. Dazu muss in der evcc config zuerst der Modbusproxy folgendermaßen aktiviert werden.
+
+```yaml
+modbusproxy:
+- port: 502 # Port Modbusproxy
+  uri: 192.0.2.2:502 # IP und Port Wallbox
+  readonly: true # Schreibzugriffe blockieren
+```
+
+Nach einen Neustart von evcc ist der Modbusproxy aktiv. Dieser lauscht unter der IP-Adresse des evcc Systems auf Port 502 und leitet Modbus Leseanfragen an die IP-Adresse der Wallbox auf Port 502 weiter. Schreibzugriffe werden "kommentarlos" verworfen.
+
+Nun muss die Wallbox zunächst wie oben beschrieben auch aus dem HKW gelöscht, aber kann nun über die IP-Adresse der evcc Instanz wieder eingebunden werden. Wichtig ist beim Hinzufügen der Wallbox den korrekten Typ (hier "Easy Connect" auszuwählen), da bei einer fehlerhaften Wahl dennoch eine Wallbox angelegt wird. Dies kann aber nicht mehr gelöscht werden, da sie mangels korrekter Antwort (aus Sicht des HKW) nicht mehr angezeigt wird. Die IP-Adresse ist aber dennoch intern als verwendet gespeichert und kann somit nicht mehr benutzt werden.
+
+Im folgenden Feld muss die evcc IP-Adresse manuell eingtragen werden und dann auf "überprüfen" drücken. Nicht das Feld "suchen" auswählen, da damit das HKW selbst den IP Bereich im LAN scannt und die Wallbox wieder unter ihrer eigentlichen IP-Adresse findet. Es sollte nach einiger Zeit (etwas Geduld haben) die Wallbox erkannt und angezeigt werden. Ladestart und -end, aber vor allen die nun von evcc gesteuerte Ladeleistung sollte das HKW korrekt anzeigen. Auch im E3/DC Web-Portal sollten die Ladungen korrekt angezeigt und protokolliert werden. Im HKW kann man nun auch wieder, wenn gewünscht, die Unterstützung der Wallboxladung durch die Hausbatterie nutzen und einen sinnvollen SOC-Wert angeben, bis zu dem die Unterstützung erfolgt. Unterhalb dieses SOC kann nun das HKW, da es Hausleistung und Wallboxleistung getrennt kennt, nur soviel Leistung zur Verfügung stellen, um die Hausleistung zu versorgen. Eine Wallboxladung saugt nun nicht mehr in kurzer Zeit den kompletten Hausakku leer.
 
 ## E-Auto
 
