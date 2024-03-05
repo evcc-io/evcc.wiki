@@ -5,21 +5,36 @@ Wer ein E3/DC Hauskraftwerk (HKW) und die Easy Connect Wallbox zusammen mit evcc
 # SmartHome 
 ## Der Anfang
 
-Schon vor fast 10 Jahren habe ich mir einen Raspbery Pi besorgt und darauf Raspbian mit FHEM als Hausautomationssystem installiert. Zunächst hauptsächlich um 
+Schon vor fast 10 Jahren habe ich mir einen Raspbery Pi besorgt und darauf Raspbian mit [FHEM](https://fhem.de/fhem_DE.html) als Hausautomationssystem installiert. Zunächst hauptsächlich um 
 1. Den insgesamten Stromverbrauch per ELV Energiezähler (mit Sensor für die Ferraris-Scheibe !) aufzuzeichnen
 2. Einzelne Verbraucher (z.B. Waschmaschine, Trocker) per Zwischenstecker (aktuell MyStrom Wifi Switch) aufzuzeichnen
 3. Meine Heizungstemperaturen per 1-wire Sensoren aufzuzeichnen
 4. Die Temperaturen von Solarthermie samt Pufferspeicher aufzuzeichnen
 
-Das Logging erfolgte in Dateien auf der SD-Karte, was aber häufiger zu ärgerlichen Defekten der SD-Karte führte.
+Das Logging erfolgte bis vor 3 Jahren von FHEM aus in Dateien auf der SD-Karte, was aber häufiger zu ärgerlichen Defekten der SD-Karte führte.
 
 ## Aktueller Stand
+
+Später kamen noch weitere 433 / 866Mhz Funkkomponenten hinzu, die alle per USB-CULs am Raspi hängen.
+
+5. Außen- und Innentemperaturen (dazu nutze ich die günstigen Technoline TX 29-IT bzw. TX 29 DHT-IT)
+6. Zisterne- und Heizölstand (Ultraschallsensor FT002)
+7. Regensensor (ADE WS1907)
+8. mit der PV kam ein neuer Stromzähler mit optischer Schnittstelle, also Umrüstung von (1.) auf Lesekopf mit Tasmota
+9. Detektion ob Brenner, Heizungs- bzw. Solarpumpen laufen (über selbst programmierte ESP32 mit Optokopplern)
+10. Ablesen der Wasseruhr über einen ESP32 mit Kamera ([AI on the edge](https://github.com/jomjol/AI-on-the-edge-device))
 
 Inzwischen erfolgt das Logging auf eine externe MariaDB Instanz auf einem Synology NAS. Auf diesem läuft auch in einer VM ein Alpine Linux, welches Grafana zur Visualisierung der geloggten Daten hostet.
 
 Später (mit PV-Anlage und E-Auto) kam dann evcc mit auf den Raspi, FHEM wurde um einen MQTT-Broker erweitert und ganz neu ist mit [rscp2mqtt](https://github.com/pvtom/rscp2mqtt) ein Programm dazu gekommen, um mein E3/DC HKW komplett per RSCP auszulesen und steuern zu können. Über Modbus lässt das E3/DC leider nur sehr eingeschränkt zu.
 
-Aktuell habe ich meinem FHEM mit FTUI3 eine schöne Oberfläche verpasst und auch ein Android-Tablett an eine Wand geschraubt, über das man mit einem Fullscreen Kiosk-Browser "Fully" auf FHEM (FTUI), evcc und Grafana zugreifen kann.
+Aktuell habe ich meinem FHEM mit FTUI3 eine schöne Oberfläche verpasst und auch ein Android-Tablett an eine Wand geschraubt, über das man mit dem Fullscreen Kiosk-Browser "[Fully](https://www.fully-kiosk.com/)" auf FHEM (FTUI), evcc und Grafana zugreifen kann.
+
+![grafik](https://github.com/evcc-io/evcc/assets/78646938/ba6f88a9-5918-4652-8df0-6c8258963cf0)
+
+![grafik](https://github.com/evcc-io/evcc/assets/78646938/1b0a1ddc-6264-4c63-8099-777f68eeb9fc)
+
+![grafik](https://github.com/evcc-io/evcc/assets/78646938/ae117cc5-1a32-4a1d-9084-d19c2cbc7290)
 
 # PV-Anlage
 
@@ -42,3 +57,5 @@ Eine Wallbox habe ich mir auch gleich installieren lassen. Damit alles gut zusam
 # Wallbox
 
 Sorry, kommt noch...
+
+# E-Auto
