@@ -94,7 +94,7 @@ chargers:
     port: 502 # Port 
 ```
 
-Viel besser ist es die Wallbox aus Sicht des HKW über den evcc Modbusproxy (im schreibgeschützen Modus) einzubinden. Dazu muss in der evcc.yaml zuerst der Modbusproxy folgendermaßen aktiviert werden.
+Viel besser ist es die Wallbox aus Sicht des HKW über den evcc [modbusproxy](https://docs.evcc.io/docs/reference/configuration/modbusproxy) (im schreibgeschützen Modus) einzubinden. Dazu muss in der evcc.yaml zuerst der Modbusproxy folgendermaßen aktiviert werden.
 
 ```yaml
 modbusproxy:
@@ -103,23 +103,27 @@ modbusproxy:
   readonly: true # Schreibzugriffe blockieren
 ```
 
-Nach einem Neustart von evcc ist der Modbusproxy aktiv. Dieser lauscht unter der IP-Adresse des evcc Systems auf Port 502 und leitet Modbus Leseanfragen an die IP-Adresse der Wallbox auf Port 502 weiter. Schreibzugriffe werden "kommentarlos" verworfen.
+Nach einem Neustart von evcc ist der modbusproxy aktiv. Dieser lauscht unter der IP-Adresse des evcc Systems auf Port 502 und leitet Modbus Leseanfragen an die IP-Adresse der Wallbox auf Port 502 weiter. Schreibzugriffe werden "kommentarlos" verworfen.
 
 Nun muss die Wallbox zunächst wie oben beschrieben auch aus dem HKW gelöscht, kann aber jetzt über die IP-Adresse der evcc Instanz wieder eingebunden werden. Wichtig ist beim Hinzufügen der Wallbox den korrekten Typ (hier "Easy Connect" auszuwählen), da bei einer fehlerhaften Wahl dennoch eine Wallbox im HKW angelegt wird. Diese kann aber nicht mehr gelöscht werden, da sie mangels korrekter Antwort der Wallbox (aus Sicht des HKW, jeder Typ nutzt wohl eigene Modbus Register/Coils) nicht mehr angezeigt wird. Die IP-Adresse ist aber dennoch intern als verwendet gespeichert und kann somit nicht mehr benutzt werden.
 
 ![grafik](https://github.com/evcc-io/evcc/assets/78646938/b8a8cd97-0667-4d2c-9170-2bf1d7c56abd)
 
-Im folgenden Feld muss die evcc IP-Adresse manuell eingetragen werden und dann auf "überprüfen" drücken. Nicht das Feld "suchen" auswählen, da damit das HKW selbst den IP Bereich im LAN scannt und die Wallbox wieder unter ihrer eigentlichen IP-Adresse findet. 
+Im folgenden Feld muss die evcc IP-Adresse manuell eingetragen werden und dann auf "übernehmen" drücken. Nicht das Feld "suchen" auswählen, da damit das HKW wieder den IP Bereich im LAN scannt und die Wallbox unter ihrer eigentlichen IP-Adresse findet und somit wieder schreibenden Zugriff hat. 
 
 ![grafik](https://github.com/evcc-io/evcc/assets/78646938/e20cb839-1ac7-4090-b041-feeb1af7014d)
 
-Es sollte nach einiger Zeit (etwas Geduld haben) die Wallbox erkannt und angezeigt werden. Ladestart und -ende, aber vor allem die nun von evcc gesteuerte Ladeleistung sollte das HKW korrekt anzeigen. Auch im E3/DC Web-Portal sollten die Ladungen korrekt angezeigt und protokolliert werden. Im HKW kann man nun auch wieder (wenn gewünscht) die Unterstützung der Wallboxladung durch die Hausbatterie nutzen und einen sinnvollen SOC-Wert angeben, bis zu dem die Unterstützung erfolgt. Unterhalb dieses SOC kann das HKW, da es Hausleistung und Wallboxleistung getrennt kennt, nur soviel Leistung zur Verfügung stellen, um die Hausleistung zu versorgen. Eine Wallboxladung saugt nun nicht mehr in kurzer Zeit den kompletten Hausakku leer.
+Es sollte nach einiger Zeit (etwas Geduld haben) die Wallbox erkannt und angezeigt werden. Ladestart und -ende, aber vor allem die nun von evcc gesteuerte Ladeleistung sollte das HKW korrekt anzeigen. Auch im E3/DC Web-Portal sollten die Ladungen korrekt angezeigt und protokolliert werden. 
+
+Nun kann z.B. die Ladepriorisierung im E3/DC HKW wie gewohnt genutzt werden, da das HKW die aktuellen Leistungswerte der Wallbox lesen kann. Es ist möglich über das Setzen der Option "Batterieentladung durch Wallbox - Bis SOC xx%" im HKW festzulegen, dass der Hausakku bis zu diesem Wert die Wallboxladung unterstützt und danach nur noch die Leistung liefert, welche das Haus benötigt. Dann wird ab dem gewählten SOC (des Hausakku) nur noch der aktuelle Hausbedarf vom HKW erzeugt, die Wallboxladung kommt aus dem Stromnetz. Eine Wallboxladung saugt nun nicht mehr in kurzer Zeit den kompletten Hausakku leer.
 
 ![grafik](https://github.com/evcc-io/evcc/assets/78646938/3f887032-f451-46a9-86e2-73d552a682fc)
 
 ![grafik](https://github.com/evcc-io/evcc/assets/78646938/e0dff9dd-dc75-4dec-8a0e-5af07d1d30cb)
 
-Hat man mehr als 1 Easy Connect Wallbox, so kann man diese aktuell leider nicht auch über den evcc Modbusproxy leiten, da das HKW eine Wallbox immer nur auf Port 502 anspricht, ein anderer Port kann nicht definiert werden. Somit müsste jede Wallbox ihre eigene IP-Adresse haben, der Modbusproxy bzw. evcc haben aber nur 1 IP-Adresse. Ein Weg, wie man evcc bzw. den Modbusproxy auf einem System auch unter einer zweiten IP-Adresse zur Verfügung stellen kann, damit das klappen könnte, ist mir nicht bekannt.
+_Hinweis:_ Wenn die evcc Instanz (und damit der [modbusproxy](https://docs.evcc.io/docs/reference/configuration/modbusproxy)) eine Zeit lang nicht aktiv ist, fängt das HKW automatisch an im LAN nach der Wallbox zu suchen und findet diese wieder über ihre direkte IP. Bei Problemen mit der Wallboxsteuerung in evcc bitte im HKW prüfen, ob die Wallbox noch über die evcc IP (und damit über den [modbusproxy](https://docs.evcc.io/docs/reference/configuration/modbusproxy)) verbunden ist.
+
+Hat man mehr als 1 Easy Connect Wallbox, so kann man diese aktuell leider nicht auch über den evcc modbusproxy leiten, da das HKW eine Wallbox immer nur auf Port 502 anspricht, ein anderer Port kann nicht definiert werden. Somit müsste jede Wallbox ihre eigene IP-Adresse haben, der modbusproxy bzw. evcc haben aber nur 1 IP-Adresse. Ein Weg, wie man evcc bzw. den modbusproxy auf einem System auch unter einer zweiten IP-Adresse zur Verfügung stellen kann, damit das klappen könnte, ist mir nicht bekannt.
 
 Da das E3/DC HKW nicht mehr die Ladeleistung steuert, ist der Schlüsselschalter an der Wallbox, mit dem ich zwischen PV-Überschußladen und Netzladen umstellen konnte, erstmal unnütz geworden. Per FHEM und Modbus frage ich jedoch inzwischen die Stellung ab und sende per REST-API an evcc eine Umschaltung zwischen "PV" und "Schnell".
 
