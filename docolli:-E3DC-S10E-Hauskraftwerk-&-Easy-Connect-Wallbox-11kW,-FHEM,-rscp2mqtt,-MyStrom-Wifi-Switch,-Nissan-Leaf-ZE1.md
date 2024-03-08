@@ -129,9 +129,9 @@ Nun kann z.B. die Ladepriorisierung im E3/DC HKW wie gewohnt genutzt werden, da 
 
 _Hinweis:_ Wenn die evcc Instanz (und damit der [modbusproxy](https://docs.evcc.io/docs/reference/configuration/modbusproxy)) eine Zeit lang nicht aktiv ist, fängt das HKW automatisch an im LAN nach der Wallbox zu suchen und findet diese wieder über ihre direkte IP. Bei Problemen mit der Wallboxsteuerung in evcc bitte im HKW prüfen, ob die Wallbox noch über die evcc IP (und damit über den [modbusproxy](https://docs.evcc.io/docs/reference/configuration/modbusproxy)) verbunden ist.
 
-Hat man mehr als 1 Easy Connect Wallbox, so kann man diese aktuell leider nicht auch über den evcc modbusproxy leiten, da das HKW eine Wallbox immer nur auf Port 502 anspricht, ein anderer Port kann nicht definiert werden. Somit müsste jede Wallbox ihre eigene IP-Adresse haben, der modbusproxy bzw. evcc haben aber nur 1 IP-Adresse. Ein Weg, wie man evcc bzw. den modbusproxy auf einem System auch unter einer zweiten IP-Adresse zur Verfügung stellen kann, damit das klappen könnte, ist mir nicht bekannt.
+Hat man mehr als 1 Easy Connect Wallbox, so kann man die weiteren aktuell leider nicht ebenfalls über den evcc modbusproxy leiten, da das HKW eine Wallbox immer nur auf Port 502 anspricht, ein anderer Port kann nicht definiert werden. Da die Adressierung "IP:Port" eindeutig sein muss, muss aus Sicht des HKW jede Wallbox ihre eigene IP-Adresse haben, der modbusproxy bzw. evcc haben aber nur 1 IP-Adresse. Ein Weg, wie man evcc bzw. den modbusproxy auf einem System auch unter einer zweiten IP-Adresse zur Verfügung stellen kann, damit das klappen könnte, ist mir nicht bekannt.
 
-Da das E3/DC HKW nicht mehr die Ladeleistung steuert, ist der Schlüsselschalter an der Wallbox, mit dem ich zwischen PV-Überschußladen und Netzladen umstellen konnte, erstmal unnütz geworden. Per FHEM und Modbus frage ich jedoch inzwischen die Stellung ab und sende per REST-API an evcc eine Umschaltung zwischen "PV" und "Schnell".
+Da das E3/DC HKW nicht mehr die Ladeleistung steuert, ist der Schlüsselschalter an der Wallbox, mit dem ich vor der evcc Einbindung zwischen PV-Überschußladen und Netzladen umstellen konnte, erstmal unnütz geworden. Per FHEM und Modbus frage ich jedoch inzwischen die Stellung ab und sende per REST-API an evcc eine Umschaltung zwischen "PV" und "Schnell".
 
 ## E-Auto
 
