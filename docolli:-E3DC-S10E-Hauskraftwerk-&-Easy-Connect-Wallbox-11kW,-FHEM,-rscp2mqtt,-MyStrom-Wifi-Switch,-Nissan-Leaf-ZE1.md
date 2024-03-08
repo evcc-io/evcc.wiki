@@ -85,7 +85,7 @@ Ich habe die E3/DC Easy Connect und es war, wie oben beschrieben, leider etwas k
 
 ![grafik](https://github.com/evcc-io/evcc/assets/78646938/ac97239a-d1ef-44cb-b3a1-27c5d8e9a7c6)
 
-Dann ist die Wallbox aber aus Sicht des HKW einfach ein Hausverbraucher, die aktuelle Leistung und der Stromverbrauch wird dann zur Hausleistung dazu gerechnet. Die schöne Trennung von tatsächlichem Hausverbrauch und E-Auto Ladung hat man dann nicht mehr. Auch andere Komfortfunktionen des E3/DC, die auf Werten der Wallbox beruhen, funktionieren dann nicht mehr
+Dann ist die Wallbox aus Sicht des HKW aber einfach ein weiterer Hausverbraucher, die aktuelle Leistung und der Stromverbrauch wird somit zur Hausleistung dazu gerechnet. Die schöne Trennung von tatsächlichem Hausverbrauch und E-Auto Ladung hat man in dieser Konfiguration nicht mehr. Auch andere Komfortfunktionen des E3/DC, die auf Werten der Wallbox beruhen, funktionieren nicht mehr
 
 ```yaml
 chargers:
