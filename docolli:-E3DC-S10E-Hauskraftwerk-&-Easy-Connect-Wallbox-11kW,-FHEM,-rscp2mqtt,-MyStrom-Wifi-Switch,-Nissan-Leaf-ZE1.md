@@ -133,6 +133,8 @@ Hat man mehr als 1 Easy Connect Wallbox, so kann man die weiteren aktuell leider
 
 Da das E3/DC HKW nicht mehr die Ladeleistung steuert, ist der Schlüsselschalter an der Wallbox, mit dem ich vor der evcc Einbindung zwischen PV-Überschußladen und Netzladen umstellen konnte, erstmal unnütz geworden. Per FHEM und Modbus frage ich jedoch inzwischen die Stellung ab und sende per REST-API an evcc eine Umschaltung zwischen "PV" und "Schnell".
 
+Eine alternative Umsetzung direkt unter Linux findet sich hier: https://github.com/evcc-io/evcc/discussions/12859
+
 ## E-Auto
 
 ![grafik](https://github.com/evcc-io/evcc/assets/78646938/a235506d-653b-41b0-82c8-d486a0d9b807)
