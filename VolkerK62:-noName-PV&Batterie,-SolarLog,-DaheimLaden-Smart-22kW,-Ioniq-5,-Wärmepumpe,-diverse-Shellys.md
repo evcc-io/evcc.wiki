@@ -120,14 +120,6 @@ meters:
       timeout: 60m
     capacity: 7.5
 
-- name: WP_pwr
-  type: template
-  template: shelly-1pm
-  ##Shelly EM Stromzange 1
-  usage: charge
-  host: 192.168.***.***
-  channel: 0
-
 - name: aux
   type: custom
   power:
@@ -318,7 +310,6 @@ loadpoints:
 
 - title: WP -Anzeige-
   charger: WP_autark
-  meter: WP_pwr
   vehicle: WasserWP
   phases: 1
   soc:
