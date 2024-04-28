@@ -284,3 +284,7 @@ messaging:
 
 
 # Heizung
+
+Aktuell werkelt noch ein alte Ölheizung, Warmwasser wird mit Solarthermie unterstützt. Aber bereits alles durch 1-wire Sensoren in der Hausautomation überwacht.
+![grafik](https://github.com/evcc-io/evcc/assets/78646938/f14a89fe-a912-462c-ba50-d1df39630070)
+Im Sommer/Herbst soll auf eine Wärmepumpe mit großem Pufferspeicher und zusätzlichen Heizstäben umgestellt werden. Solarthermie soll bleiben.
