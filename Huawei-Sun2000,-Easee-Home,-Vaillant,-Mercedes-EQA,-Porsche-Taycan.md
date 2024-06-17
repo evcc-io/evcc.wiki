@@ -17,3 +17,9 @@ Heizung & Warmwasser von Vaillant:
 * aguaFLOW VPM 20/25/2W Trinkwasserstation
 * multiMATIC VRC 700 zusammen mit Kommunikationsmodul VR 920
 * VR 70 Mischer- und Solarmodul zur Erweiterung des multiMATIC 700
+
+Überschussladen mit EVCC:
+* Raspberry Pi 4B 2GB (Hutschiene-Montage)
+* Debian Rel. 11 (bullseye)
+* OpenSSH-Client von Windows 11 auf den Raspberry Pi
+* FritzBox 6660 Cable mit VPN (WireGuard) 
