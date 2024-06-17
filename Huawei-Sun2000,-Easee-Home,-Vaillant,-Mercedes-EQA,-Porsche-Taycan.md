@@ -22,4 +22,4 @@ Heizung & Warmwasser von Vaillant:
 * Raspberry Pi 4B 2GB (Hutschiene-Montage)
 * Debian Rel. 11 (bullseye)
 * OpenSSH-Client von Windows 11 auf den Raspberry Pi
-* FritzBox 6660 Cable (Mesh) mit VPN (WireGuard) 
+* FritzBox 6660 Cable + FritzRepeaters (Mesh) mit VPN (WireGuard) 
