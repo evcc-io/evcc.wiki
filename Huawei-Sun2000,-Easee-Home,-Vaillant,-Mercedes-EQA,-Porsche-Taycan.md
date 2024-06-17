@@ -15,8 +15,10 @@ Heizung & Warmwasser von Vaillant:
 * VWZ MEH 97/6 MB1 Hydraulikmodul VWZ MEH 97/6 zu aroTHERM plus
 * Multifunktionsspeicher allSTOR VPS 800/3-7
 * aguaFLOW VPM 20/25/2W Trinkwasserstation
-* multiMATIC VRC 700 zusammen mit Kommunikationsmodul VR 920
+* multiMATIC VRC 700 zusammen mit Kommunikationsmodul VR 921
 * VR 70 Mischer- und Solarmodul zur Erweiterung des multiMATIC 700
+* 10 ambiSENSE Thermostatventile VR 50
+* ebusd Adapter v5
 
 Überschussladen mit EVCC:
 * Raspberry Pi 4B 2GB (Hutschiene-Montage)
