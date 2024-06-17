@@ -7,10 +7,10 @@ Solaranlage (2022):
 * Smart Power Sensor von Huawei: DTSU666-H 250A/50mA (Modbus-RTU)
 * 2 Generatorenanschlusskasten (Überspannungsschutz) von Phoenix Contact: SOL-SC-2ST-0-DC-2MPPT-1000SE
 
-EV Ladestation:
+EV Ladestation (2021):
 * Easee Home mit 11kW max. Ladeleistung (1-3 phasig 16A)
 
-Heizung & Warmwasser von Vaillant:
+Heizung & Warmwasser von Vaillant (2023):
 * VWL 125/6 A S2 Luft-Wasser-Wärmepumpe aroTHERM plus in Monobloc-Ausführung zur Aussenaufstellung
 * VWZ MEH 97/6 MB1 Hydraulikmodul VWZ MEH 97/6 zu aroTHERM plus
 * Multifunktionsspeicher allSTOR VPS 800/3-7
@@ -20,7 +20,7 @@ Heizung & Warmwasser von Vaillant:
 * 10 ambiSENSE Thermostatventile VR 50
 * ebusd Adapter v5
 
-Überschussladen mit EVCC:
+Überschussladen mit EVCC (2023):
 * Raspberry Pi 4B 2GB (Hutschiene-Montage)
 * Debian Rel. 11 (bullseye)
 * OpenSSH-Client von Windows 11 auf den Raspberry Pi
