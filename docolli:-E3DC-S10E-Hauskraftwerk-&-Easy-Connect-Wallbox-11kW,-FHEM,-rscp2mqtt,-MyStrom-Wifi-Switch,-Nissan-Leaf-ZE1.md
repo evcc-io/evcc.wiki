@@ -83,6 +83,18 @@ evcc ist per MQTT an FHEM angebunden.
 
 Ich habe die E3/DC Easy Connect und es war, wie oben beschrieben, leider etwas kniffelig evcc zusammen mit dem E3/DC System problemlos ans Laufen zu bekommen. Die einfachste Vorgehensweise (aber mit Nachteilen) ist, die Wallbox mit ihrer IP-Adresse direkt in evcc [wie in der Doku beschrieben](https://docs.evcc.io/docs/devices/chargers#e3dc-easy-connect) einzubinden und anschließend die Wallbox im HKW zu löschen.
 
+Wichtig: Alle DIP-Schalter in der Wallbox auf "Off", außer DIP 10:
+
+![grafik](https://github.com/user-attachments/assets/c4e80edf-3ace-4c59-80d3-14f2674588bf)
+
+Auch wichtig: Master/Slave muss ausgeschaltet sein:
+
+![grafik](https://github.com/user-attachments/assets/c3da0d88-f5ec-450a-b244-662fcb09573e)
+
+Dazu auf die Weboberfläche der Wallbox gehen (Passwort, Google-Suche mit "Wallbe Passwort"), Haken entfernen und "submit". Wenn das HKW direkt schreibenden Zugriff auf die Wallbox hat, kann dies wieder vom HKW gesetzt werden, daher Zugriff nur über Modbus-Proxy. Siehe unten. Bei Problemen diese Option kontrollieren.
+
+So löscht man die Wallbox im HKW:
+
 ![grafik](https://github.com/evcc-io/evcc/assets/78646938/ac97239a-d1ef-44cb-b3a1-27c5d8e9a7c6)
 
 Dann ist die Wallbox aus Sicht des HKW aber einfach ein weiterer Hausverbraucher, die aktuelle Leistung und der Stromverbrauch wird somit zur Hausleistung dazu gerechnet. Die schöne Trennung von tatsächlichem Hausverbrauch und E-Auto Ladung hat man in dieser Konfiguration nicht mehr. Auch andere Komfortfunktionen des E3/DC, die auf Werten der Wallbox beruhen, funktionieren nicht mehr.
@@ -132,7 +144,7 @@ Nun kann z.B. die Ladepriorisierung im E3/DC HKW wie gewohnt genutzt werden, da 
 
 _Hinweis:_ Wenn die evcc Instanz (und damit der [modbusproxy](https://docs.evcc.io/docs/reference/configuration/modbusproxy)) eine Zeit lang nicht aktiv ist, fängt das HKW automatisch an im LAN nach der Wallbox zu suchen und findet diese wieder über ihre direkte IP. Bei Problemen mit der Wallboxsteuerung in evcc bitte im HKW prüfen, ob die Wallbox noch über die evcc IP (und damit über den [modbusproxy](https://docs.evcc.io/docs/reference/configuration/modbusproxy)) verbunden ist. Auch prüfen, ob in der Weboberfläche der Wallbox unter Config/Others das `Master Slave Enable` immer noch deaktiviert ist. Das aktiviert das HKW manchmal leider wieder, wenn es kurz mal direkt auf die Wallbox zugreifen kann.
 
-Hat man mehr als 1 Easy Connect Wallbox, so kann man die weiteren aktuell leider nicht ebenfalls über den evcc modbusproxy leiten, da das HKW eine Wallbox immer nur auf Port 502 anspricht, ein anderer Port kann nicht definiert werden. Da die Adressierung "IP:Port" eindeutig sein muss, muss aus Sicht des HKW jede Wallbox ihre eigene IP-Adresse haben, der modbusproxy bzw. evcc haben aber nur 1 IP-Adresse. Ein Weg, wie man evcc bzw. den modbusproxy auf einem System auch unter einer zweiten IP-Adresse zur Verfügung stellen kann, damit das klappen könnte, ist mir nicht bekannt.
+Hat man mehr als 1 Easy Connect Wallbox, so habe ich inzwischen auch eine Lösung gefunden! Siehe https://github.com/evcc-io/evcc/discussions/14800
 
 Da das E3/DC HKW nicht mehr die Ladeleistung steuert, ist der Schlüsselschalter an der Wallbox, mit dem ich vor der evcc Einbindung zwischen PV-Überschußladen und Netzladen umstellen konnte, erstmal unnütz geworden. Per FHEM und Modbus frage ich jedoch inzwischen die Stellung ab und sende per REST-API an evcc eine Umschaltung zwischen "PV" und "Schnell".
 
