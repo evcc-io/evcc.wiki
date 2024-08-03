@@ -145,6 +145,7 @@ Nächster Schritt ist die _**Einrichtung der Wallbox per App via Bluetooth**_, w
 
 Dann ist die _**Pulsar Plus auf Überschussladen vorzubereiten**_, was bedeutet, dass man die _**Steuerung der Ladeleistung**_ sozusagen an eine _**3. Instanz überträgt**_, also weder Wallbox selber noch das Auto die Ladeleistung bestimmen, sondern nur _**EVCC**_.
 
+# V.3 OCCP EINRICHTUNG
 Das Schlüsselwort hier heißt _**OCCP, ein Protokoll, dass bei der Pulsar per WLAN die Wallbox mit ihrem "OCCP = Steuerungsserver" EVCC Server verbindet.**_ 
 
 Hürden hier waren fehlende Beschreibungen, denn meine ersten Versuche nur allein mit der _**IP Adresse des EVCC Servers**_ scheiterten kläglich. 
@@ -160,19 +161,21 @@ Die Maus nun ans Ende der Zeile auf _**OCCP**_ bewegen, so erscheint der wichtig
 Die OCCP Einrichtung für EVCC erfolgt über das "..." Menü und dort EINSTELLUNGEN.
 ![image](https://github.com/user-attachments/assets/510988e6-2fa1-44ef-987b-126467e11782)
 
-Hier nun **OCCP-WebSOCKET-Verbindung** mit dem Schalter rechts **aktivieren**.
-Dann die Schaltfläche **"BEARBEITEN"** anklicken, um die Untereinstellungen vornehmen zu können.
+Hier nun _**OCCP-WebSOCKET-Verbindung**_ mit dem Schalter rechts _**aktivieren**_.
+
+Dann die Schaltfläche **"BEARBEITEN"** anklicken, um die _**weiteren Einstellungen**_ vornehmen zu können.
 ![image](https://github.com/user-attachments/assets/98297f0a-712a-435d-92f2-07963e39e458)
 
-Bei den OCPP Einstellungen zuerst bei der **Benutzer Plattform "benutzerdefiniert"** auswählen.
-Danach die URL eingeben mit **"ws://IP-Adresse:8887"** - weder den **Port vergessen** noch **mit anderen Ports verwechseln!**
+Bei den OCPP Einstellungen zuerst bei _**Benutzer Plattform "benutzerdefiniert"**_ auswählen.
+Danach die URL eingeben mit _**"ws://IP-Adresse:8887"**_ - _**ABER**_ weder den _**Port vergessen**_ noch _**mit anderen Ports verwechseln!**_
 
-Ladepunktidentität ist sozusagen ein Name der Ladestation, die man dann später genau so auch in EVCC anlegen muss.
-Vorbelegung ist Garage und damit einfach anfangen, weil EVCC auch mit Garage als Vorbelegung arbeitet. Zu Haus ohne andere Leute mit Zugang gibt es auch kein Passwort für die Wallbox zur Anmeldung auf EVCC. Den Haken nicht vergessen und mit **speichern** abschließen.
+_**Ladepunktidentität**_ ist sozusagen der Name der Ladestation, die man dann später mit genau _**dem Namen so auch noch in EVCC anlegen muss**_.
+Vorbelegung ist _**Garage**_ und damit einfach anfangen, weil _**EVCC auch mit Garage als Vorbelegung beginnt**_. Zu Haus ohne andere Leute mit Zugang gibt ist auch kein Passwort für die Anmeldung der Wallbox auf EVCC erforderlich und erhöht zu Beginn nur die Problemrisiken. 
+Den Haken nicht vergessen und mit _**speichern**_ abschließen.
 
-In Summe also hürdenreiche und fehlerträchtige Einrichtung, wobei bis jetzt nix davon funktionierten kann, weil ja noch der EVCC Server fehlt.
+In Summe betrachtet eine hürdenreiche und fehlerträchtige Einrichtung, wobei bis hier nix davon funktionieren kann, _**weil noch der EVCC Server fehlt_**.
 
-## IV.2 Die EVCC VORBEREITUNGEN und GRUNDLAGEN DER KONFIGURATION
+## VI.1 Die EVCC VORBEREITUNGEN und GRUNDLAGEN DER KONFIGURATION
 
 Eine SD Karte mit PiOS 4 vorbereiten und den Pi starten, dann alle Pi OS Updates durchführen und schließlich der EVCC Installation folgen.
 
@@ -200,7 +203,7 @@ Ganz klar: mangels Wissen bzw. einem genau zu Growatt passendem Einrichtungsvide
 "vehicle phases: 2" steht somit in der o.g. Versionsliste für 3 oder 4 Stunden im Kreise drehen und 4 oder 5 yaml Versionen, denn während ich das jetzt erklären kann, bin ich damals nur über die Fehler Symptome gestolpert, dass meine Wallbox - obschon unter EVCC als 2 phasig eingerichtet - im EVCC UI mit 3 Steckern und 11 kW Ladeleistung angezeigt worden ist, obschon nur 2 Phasen angeklemmt worden waren. 
 Das muss falsch sein, also ISSUE eröffnet, die ich am nächsten Morgen in Discussions wieder fand und von Teilnehmern fix beantwortet worden war. 
 
-## IV.3 "EINE" erste EVCC KONFIGURATION
+## VI.2 "EINE" erste EVCC KONFIGURATION
 
 ACHTUNG: immer vor dem Ausführen von evcc configure zur Sicherheit eine ggf. noch laufende Instanz von evcc stoppen, weil es sonst Probleme beim Einrichten der Wallbox am Ende geben kann. evcc stoppen mit
 
@@ -314,9 +317,9 @@ einphasige Fahrzeuge in Deutschland: 3,6 kW + ENTER
 
 16A Ladestrom auswählen
 
-2 Phasen 
+2 Phasen oder 3 Phasen
 
-7.6 Möchtest Du erneut ein Gerät aus der Liste auswählen ?
+7.6 Möchtest Du erneut ein Gerät aus der Liste auswählen ? N + ENTER
 
 7.7 Titel des Standorts festlegen bzw. "Mein Zuhause" übernehmen = ENTER
 
@@ -324,6 +327,8 @@ GGF. LETZTE CHANCE: evcc.yaml exisiert bereits - überschreiben ?
 Falls man N + ENTER wählt, wird dann nach einem neuen Namen gefragt wie evcc2.yaml, die man dann später auch erst testen kann mit evcc -c evcc2.yaml
 
 Und damit ist die Erstkonfiguration abgeschlossen und ein Meilenstein erreicht, der es erfordert, die evcc.yaml im pi Verzeichnis zur sichern.
+
+## VII. ERSTE EVCC TESTPHASE
 
 Nun den ersten Test mit der evcc.yaml im lokalen pi Verzeichnis starten 
 `sudo evcc -c evcc.yaml`
@@ -429,7 +434,7 @@ Das hier hätte mir grob 2 Wochen Arbeit erspart und noch mehr, wenn all das Wis
 Allein alles um die maximale Modbus Leitungslänge hätte mir locke 1 weitere Woche gespart. 
 Ich hoffe, es hilft denen, die sich für das PV Theme sowie gut und günstig interessieren.
 
-# EINEN HAB ICH NOCH
+# VIII. EINEN HAB ICH NOCH
 
 Wir werden EVCC auch als Überschussteuerer nutzen, um damit unsere Atlantic Explorer Brauchwasserwärmepumpe zu steuern.
 Diese hat 2 Stromanschlüsse, einmal 230 V dauerhaft und dann eine 2. Leitung, die nur dann Strom führt, wenn Überschuss da ist.
