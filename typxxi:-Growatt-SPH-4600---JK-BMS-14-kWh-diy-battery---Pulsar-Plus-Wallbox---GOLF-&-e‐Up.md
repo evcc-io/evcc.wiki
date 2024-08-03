@@ -173,35 +173,51 @@ _**Ladepunktidentität**_ ist sozusagen der Name der Ladestation, die man dann s
 Vorbelegung ist _**Garage**_ und damit einfach anfangen, weil _**EVCC auch mit Garage als Vorbelegung beginnt**_. Zu Haus ohne andere Leute mit Zugang gibt ist auch kein Passwort für die Anmeldung der Wallbox auf EVCC erforderlich und erhöht zu Beginn nur die Problemrisiken. 
 Den Haken nicht vergessen und mit _**speichern**_ abschließen.
 
-In Summe betrachtet eine hürdenreiche und fehlerträchtige Einrichtung, wobei bis hier nix davon funktionieren kann, _**weil noch der EVCC Server fehlt_**.
+In Summe betrachtet eine hürdenreiche und fehlerträchtige Einrichtung, wobei bis hier nix davon funktionieren kann, _**weil noch der EVCC Server fehlt**_.
 
-## VI.1 Die EVCC VORBEREITUNGEN und GRUNDLAGEN DER KONFIGURATION
+## VI.1 Die EVCC VORBEREITUNGEN & GRUNDLAGEN DER KONFIGURATION
 
-Eine SD Karte mit PiOS 4 vorbereiten und den Pi starten, dann alle Pi OS Updates durchführen und schließlich der EVCC Installation folgen.
+Eine _**SD Karte mit PiOS**_ vorbereiten und den Pi starten, dann _**alle Pi OS Updates**_ durchführen und schließlich der _**[EVCC Installation](https://docs.evcc.io/docs/installation/linux)**_ folgen.
 
-Die Befehle sind bekannt, also nicht hier das Thema, aber doch eine Betonung sich immer der Architektur bewusst zu sein, die in der Installationsanleitung weniger beschrieben wird. 
+Die paar Unix Befehle sind bekannt, also hier _**kein Thema**_, aber doch eine Betonung wert sich immer der Architektur bewusst zu sein, die in der Installationsanleitung weniger beschrieben wird, womit ich die _**Arbeitsweise**_ meine, dass in _**/home/pi**_ eine Testdatei erzeugt wird, die erst nachträglich in das _**produktive evcc Verzeichnis**_ kopiert werden muss. Hat sich hier sehr bewährt, weil ich reihenweise Probleme abarbeiten sollte. 
 
-Die Installation endet im /home/pi Verzeichnis, wo man eine evcc.yaml findet bzw. erstellt. 
+Die Installation endet im _**/home/pi Verzeichnis**_, wo man eine evcc.yaml findet bzw. bei ersten Konfiguration erstellt, die hiermit eingeleitet wird: 
 
-evcc.yaml configure startet den Server und beginnt eine interaktive Konfiguration wie ein Textadventure auf dem C64 anno 1985.
-Am Ende wird eine evcc.yaml erzeugt und in dem Verzeichnis /home/pi gespeichert. 
+_**`evcc.yaml configure`**_
 
-Diese kann man dann auch testen mit evcc -c evcc.yaml 
-und das meint, dass in diesem Verzeichnis mit der evcc.yaml der Test erfolgt, aber nicht zwangsläufig mit der später produktiven evcc.yaml
+Es folgt eine _**interaktive Konfiguration wie ein Textadventure auf dem C64 anno 1985**_.
+An deren Ende wird in _**/home/pi eine evcc.yaml**_ erzeugt. 
 
-Denn startet man später EVCC, so wird immer die evcc.yaml Datei im Verzeichnis "/etc" verwendet und nicht die aus /home/pi.
+Diese sollte dann hiermit getestet werden:
 
-Man muss also jeweils diese Datei zuvor noch mit "sudo cp evcc.yaml /etc/evcc.yaml" kopieren. Nach jeder Änderung.
-Was gut ist, dass man seine produktive Konfiguration in /etc. von der in Bearbeitung getrennt hält.
+_**`evcc -c evcc.yaml`**_
 
-Da ich wusste, dass die Konfiguration von EVCC ein langes Drama werden kann, habe ich jede evcc.yaml auch noch gesichert in dem /home/pi Verzeichnis mit evcc.0731-0921, als MONATTAG-UHRZEIT, wobei ich jeweils zu Beginn jeder YAML die Historie dokumentierte, also den Meilenstein und die Uhrzeit vermerkte, wobei die Liste hier nach dem Erfolg aufgeräumt worden ist und alle Fehlversuche bereinigt wurden.
+Es wird evcc mit der im aktuellen Verzeichnis liegenden evcc.yaml gestartet, wobei der Test mit Strg + c beendet werden kann.
+
+Startet man später EVCC, so wird aber nicht diese evcc.yaml genutzt, sondern die im Verzeichnis "/etc" liegende evcc.yaml.
+
+Man muss also zuvor jeweils diese Datei noch ins evcc Startverzeichnis kopieren mit 
+_**`sudo cp evcc.yaml /etc/evcc.yaml`**_
+
+Und das nach jeder Änderung.
+
+So hält man seine _**produktive Konfiguration in /etc. sauber und frei**_ von den in Weiterentwicklung befindlichen Testversionen. 
+
+Da ich wusste, dass die _**Konfiguration von EVCC ein langes Drama werden kann**_, habe ich jede evcc.yaml auch noch zuerst in /home/pi Verzeichnis gesichert als _**evcc.0731-0921**_, womit das MMTT-hhmm gemeint ist.
+
+Dazu gehört auch dass ich zu Beginn der YAML die Historie mit den neuesten Meilensteinen oben dokumentiere und zwar inkl. der Uhrzeit, wobei ich diese Liste hier nach dem Erfolg auch aufgeräumt und um all die Fehlversuche bereinigt habe.
 
 ![image](https://github.com/user-attachments/assets/421be373-98a8-4995-a743-ce345059e8cc)
 
-Ganz klar: mangels Wissen bzw. einem genau zu Growatt passendem Einrichtungsvideo habe ich am Ende mehr als 50 yaml angesammelt gehabt, die mir jetzt natürlich helfen, die Probleme der jeweiligen Versionen wieder vor Augen zu kriegen, dass nach der Grundeinrichtung nix stimmte, weil mir z.B. das Wissen fehlte, dass man immer ein Grundauto einrichten sollte, was sozusagen ohne Rückfrage immer genommen wird, sobald die Pulsar Plus mit dem Auto verbunden ist und die Zahl der Phasen dann eine der Eigenschaften des Autos ist, mit denen das Auto laden kann. 
+Ganz klar: mangels Wissen bzw. einem genau zur Growatt SPH passendem Einrichtungsvideo habe ich am Ende mehr als _**50 yaml angesammelt**_, die mir jetzt natürlich helfen, die Probleme der jeweiligen Versionen wieder vor Augen zu führen, um hier grobe Schnitzer noch einmal zu dokumentieren.
 
-"vehicle phases: 2" steht somit in der o.g. Versionsliste für 3 oder 4 Stunden im Kreise drehen und 4 oder 5 yaml Versionen, denn während ich das jetzt erklären kann, bin ich damals nur über die Fehler Symptome gestolpert, dass meine Wallbox - obschon unter EVCC als 2 phasig eingerichtet - im EVCC UI mit 3 Steckern und 11 kW Ladeleistung angezeigt worden ist, obschon nur 2 Phasen angeklemmt worden waren. 
-Das muss falsch sein, also ISSUE eröffnet, die ich am nächsten Morgen in Discussions wieder fand und von Teilnehmern fix beantwortet worden war. 
+Ich habe 4 lange Tage mit der EVCC Installation und Einrichtung verbracht, wobei die Installation eher nicht der Rede wert ist und so 30 Minuten dauerte.
+Aber bei Grundeinrichtung zu Beginn stimmte fast nix bzw. fehlte erst und war danach dann auch mal doppelt, weil mir z.B. das Wissen fehlte, dass man immer ein "Grundauto" einrichten sollte, was sozusagen ohne Rückfrage immer genommen wird, sobald die _**Pulsar Plus mit dem Auto verbunden ist**_ und die Zahl der Phasen eine der Eigenschaften des Autos ist wie auch dessen Batteriegröße (damit kann EVCC auch ohne SOC anzeigen, wie viel % in den Autoakku geladen wurden, sprich 6,5 kWh bzw. 20%. 
+
+"vehicle phases: 2" steht somit in der o.g. Versionsliste u.a. auch für ein 3 oder 4 Stunden langes im Kreise drehen und 4 oder 5 yaml Versionen, denn während ich das jetzt erklären kann, bin ich "damals" nur über dessen Fehlersymptome gestolpert, dass meine Wallbox - obschon unter EVCC als 2 phasig eingerichtet worden - im EVCC UI glatt 3 Phasen mit 3 Steckern sowie 11 kW Ladeleistung angezeigt hatte, obschon nur 2 Phasen angeklemmt worden waren und damit max. 7,2 kW möglich waren. Sicher schwer vorzustellen, daher hier ein Screenshot aus der von mir eröffneten ISSUE, die ich am nächsten Morgen in Discussions wieder fand und von Teilnehmern fix beantwortet worden war mit der fehlende Zeile "phases: 2" beim Fahrzeug
+![image](https://github.com/user-attachments/assets/dba4cee6-dfd6-48bb-957d-3ddf2df0b376)
+
+
 
 ## VI.2 "EINE" erste EVCC KONFIGURATION
 
