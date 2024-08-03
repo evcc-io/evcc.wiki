@@ -2,63 +2,77 @@
 
 ## VORWORT: Blaupause
 
-Dies ist eine Blaupause für Einsteiger in die PV, die einen Fokus auf 
-* gut und günstig (14 kWh Batterie 1600€, Wallbox 250€, Hybridwechselrichter für 48 V Batterie < 1.000€ mit 10 Jahres Garantie) wie auch ausbaubar (Wärmepumpe, Brauchwasser Wärmepumpe als Überschussverbraucher) und 
-* skalierbar (2. Batterie mit 8 oder 14 kWh) haben
-weshalb die Darstellung umfassender und somit nicht rein EVCC fokussiert wird.
+Dies ist eine Blaupause für Einsteiger in die PV & Fortgeschrittene, die einen Fokus auf 
+* _**gut & günstig**_ (14 kWh Batterie 1600€, Wallbox 250€, Hybridwechselrichter für 48 V Batterie < 1.000€ mit 10 Jahres Garantie) wie auch ausbaubar (Wärmepumpe, Brauchwasser WP als Überschussverbraucher) und 
+* _**skalierbar**_ (2. Batterie mit 8 / 14 kWh) haben, weshalb die Darstellung umfassender und somit nicht rein EVCC fokussiert ist.
 
-Es geht hier um all die Hindernisse auf dem Weg, wenn z.B. der Wechselrichter Hersteller warnt: Modbus Kabel nicht länger als 15m !
+Es geht hier um all die Hindernisse auf dem Weg, wenn z.B. der Wechselrichter Hersteller warnt: _**ModBus Kabel nicht länger als 15m !**_
 
-Stimmte am Ende zwar überhaupt nicht, 
-aber das weiß man erst mit der Erfahrung bzw. anderen Vorreitern, die es zum Baubeginn der Anlage Winter 2021 nicht gab. 
-Wir mussten uns daher zuerst um eine Backup Lösung für das Modbus Kabel kümmern, haben 2 Funk Modbus Lösungen gekauft und getestet, falls das 35m Kabel später Probleme machen würde, weil der Zählerschrank am anderen Ende des Hauses steht. 
+Stimmte am Ende zwar nicht, 
+aber das weiß man erst durch die eigene Erfahrung bzw. der anderer Vorreiter, die es zum Baubeginn dieser Anlage im Winter 2021 nicht gab. 
+Wir mussten uns daher zuerst um eine Backup Lösung für das ModBus Kabel kümmern, haben _**2 Funk Modbus Lösungen gekauft und getestet**_, falls das 35 m Kabel später Probleme machen würde, weil der Zählerschrank eben am anderen Ende des Hauses so unverrückbar steht wie der Wechselrichterraum. 
 
-Es geht hier um günstige PV mit 14 kWh LFP Batterie sowie Notstrom, eine 11 kW Wallbox und 2 phasig ladende Fahrzeuge (e-Golf und e-Up) bis hin zur EVCC Integration, was in 2024 er Juli Preisen (LFP Zellen und Hybrid WR in 2022 teils mehr als doppelt so teuer) im Klartext bedeutet
-1.600€ 14 kWh Batterie mit JK BMS im EEL Metalgehäuse
-  250€ Pulsar Plus Wallbox im Angebot 
-  980€ 4,6 kW Wechselrichter (48 V Batterie Option) mit 10 Jahren Garantie 
-       Module haben zum Schluss 150€ je kWp (NICHT je Modul) gekostet, Pfannen Unterkonstruktion je Modul 35 - 40€
+Es geht hier um günstige PV mit 
+* 14 kWh LFP Batterie mit JK BMS
+* 3 kW Notstrom
+* 11 kW Pulsar Plus Wallbox
+* 2 phasig ladende Fahrzeuge (e-Golf und e-Up) 
+* Brauchwasserwärmepumpe (SG ready) 
+* Wärmepumpe (SG ready) bis hin zur 
+* EVCC Integration unter HomeAssistant
+
+Im Klartext heißt das in 2024er Sommer Preisen (LFP Zellen & Hybrid WR waren 2022 teils mehr als doppelt so teuer):
+
+`1.600€ 14 kWh Batterie mit JK BMS im EEL Metalgehäuse`
+
+`250€ Pulsar Plus Wallbox im Angebot`
+
+`980€ 4,6 kW Wechselrichter (48 V Batterie Option) mit 10 Jahren Garantie `
+
+`Module haben zum Schluss 150€ je kWp (NICHT je Modul) gekostet, Pfannen Unterkonstruktion je Modul 35 - 40€`
+
 
 ## I. ARCHITEKTUR / KOMPONENTEN 
 
-EVCC auf Pi 3 mit PiOS 64 Bit
-5 einphasige Growatt Wechselrichter a 4,6 kW, aber nur der Hybrid ist mit EVCC via Modbus verbunden
+_**EVCC auf Pi 3 mit PiOS 64 Bit**_
+***
+4 einphasige GROWATT _**MiN 4600**_ Wechselrichter a 4,6 kW
+***
+1 einphasiger GROWATT _**SPH 4600**_ Hybrid Wechselrichter 4,6 kW (nur der ist mit EVCC via Modbus verbunden)
+
+_**14 kWh LFP DIY Batterie mit JK (JiKong) BMS**_ in der EEL BOX
+
 1 Eastron Leistungs- & Verbrauchsmesser SDM630 V3 modbus 3 Phasen Smartmeter
+***
 4 Eastron Leistungs- & Verbrauchsmesser SDM72DM = modbus 3 Phasen Smartmeter
+***
+_**Pulsar Plus Wallbox**_
 
-
-1 Hybridwechselrichter (Modbus) mit 4 Netzwechselrichtern a 4600 W
-
-GROWATT SPH 4600 (einphasig) 
-14 kWh LFP DIY Batterie mit JK (JiKong) BMS in der EEL BOX
-EASTRON SDM 630 Modbus Meter
-
-Pulsar Plus Wallbox
-e-GOLF & E-Up (2 Phasen)  
-
-Home Assistant Einbindung der Growatt WR mit Grott Addon Server & Grott HA Integration
+_**e-GOLF & E-Up (2 Phasen)**_
+***
+_**Home Assistant**_ Einbindung der Growatt WR mit Grott Addon Server & Grott HA Integration
 
 ## II. AC-VERKABELUNG
 
-Großverbraucher & Erzeuger mit eigenem SDM72DM (datenseitig noch nicht in EVCC eingebunden) 
-* Wallbox
-* Wärmepumpe
-* Haus 
-* Gruppe der Wechselrichter mit
-  4 Growatt MiN 4600
-  1 Growatt SPH 4600
+Großverbraucher & Erzeuger mit _**eigenem SDM72DM Leistungs- und Verbrauchsmesser**_ (datenseitig noch nicht in EVCC eingebunden) 
+* _**Wallbox**_
+* _**Wärmepumpe**_
+* _**Haus**_ 
+* _**Gruppe der Wechselrichter**_: 4x Growatt MiN 4600 + 1x Growatt SPH 4600
 
-SDM630 am Netzübergabepunkt per 35 m ModBus LAN Kabel mit Hybrid SPH4600 Wechselrichter via Modbus USB Adapter verbunden
+_**SDM630 am Netzübergabepunkt**_ per 35 m ModBus LAN Kabel mit Hybrid SPH4600 Wechselrichter via Modbus USB Adapter verbunden
 
 ![image](https://github.com/user-attachments/assets/aea884ae-dfcd-4b30-843b-6a41b5524910)
 
 ## III. EVCC KERNSYSTEM
 
-EVCC läuf auf einem Pi 3 unter Pi OS 64 Bit. 
-Der ist per LAN Kabel an die Fritzbox angebunden und von da geht es per WLAN mittels OCCP an die PULSAR PLUS Wallbox (2022er Hardware).
-Der Growatt SPH wird per USB Adapter und Modbus Kabel erreicht (kein Terminierungswiderstand für das nur 30 cm lange Modbus Kabel vom Hybriden zum EVCC Pi noch für das 35m lange Kabel vom Hybrid zum Eastron Zähler). 
+EVCC läuf auf einem _**Pi 3**_ unter Pi OS 64 Bit. 
 
-Vereinfacht so:   Smartmeter --- SPH 4600 --- EVCC / Pi 3 --- Puls Plus WALLBOX 
+Der ist per LAN Kabel an die Fritzbox angebunden und von da geht es per WLAN mittels OCCP an die PULSAR PLUS Wallbox (2022er Hardware).
+
+Der Growatt SPH wird per USB Adapter und Modbus Kabel erreicht (kein Terminierungswiderstand für das nur 30 cm lange Modbus Kabel vom Hybriden zum EVCC Pi noch für das 35m lange Kabel vom Hybrid zum Eastron Zähler).
+
+Vereinfacht so:   SMARTMETER  -----  SPH 4600  -----  EVCC / Pi 3  -----  PULSAR PLUS WALLBOX 
 
 und mit allen Details dann so
 
@@ -66,52 +80,82 @@ und mit allen Details dann so
 
 ## III. HERAUSFORDERUNGEN VOR EVCC 
 
-Es fehlte zunächst das Architekturverständnis, wie die Kommunikation läuft, so dass schon ein Modbus Kabel von der Wallbox zum EVCC Pi 3 gelegt wurde, was nicht nutzbar ist (die Wallbox ist nur per WLAN & Bluetooth erreichbar, die Modbus Anschlüsse sind an sich für herstellereigene Zähler gedacht).
+Es fehlte zunächst an _**konkretem Architekturverständnis**_, wie die Kommunikation läuft, so dass schon ein Modbus Kabel von der Wallbox zum EVCC Pi 3 gelegt wurde, was nicht nutzbar ist (die Wallbox ist nur per WLAN & Bluetooth erreichbar, deren Modbus Anschlüsse sind für herstellereigene Zähler gedacht).
 
-Daher hier fast alle Schritte ab der Inbetriebnahme des SPH 4600 inkl. der Batterie Verbindung per CAN Bus.
+Daher nun hier fast alle Schritte ab der Inbetriebnahme des SPH 4600 inkl. der Batterie Verbindung per CAN Bus, deren Wissen mir Wochen an Arbeit erspart hätte sowie etliche Fehlbestellungen.
 
-Growatt SPH 4600 hat immer die Modbus Adresse 1 (nicht änderbar).
+Growatt _**SPH 4600 hat immer die Modbus Adresse 1**_ (nicht änderbar).
 
-1. Beim Eastron SDM630 V3 Modbus (100€ statt der baugleiche Growatt gelabelte SPM Zähler für 180€) die **Modbus Adresse von 1 auf 2 ändern**.
-2. Am SP4600 Wechselrichter selber muss über die Tasten am Display im Menü "RS 485" die **Schnittstelle von BATTERY auf VPP umgestellt** werden.
-3. Die Verkabelung des SDM630 muss korrekt erfolgen und das bedeutet, dass 1. auf der AC Seite die **Last = Haus & PV UNTEN anzuschließen ist** und oben die Leitungen vom NETZ / Zähler kommen. Wer das vertauscht, der bekommt falsche Vorzeichen und nachts Probleme. 
-4. Nur wenn die **richtigen 2 Adern** des vom Hybriden kommenden **Modbus Kabel auch richtig herum am SDM630** angeschlossen werden, zeigt das SDM630 links oben im Display einen Telefonhörer, dem Symbol funktionierender Kommunikation mit dem WR. 
-Solange der Hörer fehlt, werden weder der Batteriebetrieb (außer Konstanteinspeisung) noch EVCC funktionieren können.
+1. Beim Eastron _**SDM630 V3 Modbus**_ (100€ statt 180€ für baugleichen Growatt TPM Zähler) die _**Modbus Adresse von 1 auf 2 ändern**_.
+2. Am SP4600 Wechselrichter selber muss über die Tasten am Display im _**Menü "RS 485"**_ die _**Schnittstelle von BATTERY auf VPP umgestellt**_ werden.
+3. Die Verkabelung des SDM630 muss korrekt erfolgen und das bedeutet, dass 1. auf der AC Seite die _**Last = Haus & PV UNTEN anzuschließen ist**_ und oben die Leitungen vom NETZ / Zähler reinkommen. Wer das vertauscht, der bekommt _**falsche Vorzeichen**_ und hat nachts Probleme mit dem Betrieb des SPH 4600. 
+4. Nur wenn die _**richtigen 2 Adern**_ des vom Hybriden kommenden _**Modbus Kabel auch richtig herum am SDM630**_ angeschlossen werden, zeigt das SDM630 links oben im Display einen _**Telefonhörer**_, dem Symbol funktionierender Kommunikation des Zählers mit dem WR.
+_**Solange der Hörer fehlt, werden weder der Batteriebetrieb (außer Konstanteinspeisung) noch EVCC funktionieren können.**_
 
-Ab dem Erscheinen des Hörers werden in der Growatt Cloud und App auch Verbrauchszahlen sichbar, wobei der Verbrauch wohl nur "errechnet" wird aus der eigenen PV Produktion - Leistung am Netz Übergabepunkt.
-VERBRAUCH = 4200 Watt Erzeugung - 2200 Watt Einspeise Leistung = 2000 Watt Verbrauch
+Ab dem Erscheinen des Hörers werden in der Growatt Cloud und App auch Verbrauchszahlen sichbar, wobei der Verbrauch wohl nur "errechnet" wird aus:
+eigene PV Produktion - Leistung am Netz Übergabepunkt oder
 
-Es empfiehlt sich, das so ein paar Tage laufen zu lassen und den SPH auch in Ruhe im Übergang in die Nacht und in der Nacht zu beobachten, wie gut der die Leistung regelt und den Verbrauch abdeckt, im Idealfall bleibt der Zähler dann stehen. 
+_**VERBRAUCH = 4200 Watt Erzeugung - 2200 Watt Einspeise Leistung = 2000 Watt Verbrauch**_
+
+Es empfiehlt sich, das so _**ein paar Tage laufen zu lassen**_ und den SPH auch in Ruhe im Übergang in die Nacht und in der Nacht zu beobachten, wie gut der die Leistung regelt und den Verbrauch abdeckt, im Idealfall bleibt der Zähler dann stehen. 
 
 Die Batterie mit deren JK / JiKong BMS kommt an den CAN Bus Port (wobei im Handbuch Hinweise stehen das nur CAN oder RS 485 nutzbar seien, aber die beiden Ports sind unabhängig voneinander nutzbar, wenn man im Menü auf VPP umstellt.
-Das hatte ich nicht gewusst, sondern fand bei einer Lösung für die Modbus Kommunikation dann einen Modbus Proxy, mit dem ich mich lange beschäftigte, aber gar nicht brauchen sollte Dank der Umstellbarkeit des Ports von Battery auf VPP.
+Das hatte ich nicht gewusst, sondern fand bei einer Lösung für die 1:1 Modbus Kommunikation dann einen Modbus Proxy, mit dem ich mich lange beschäftigte, aber am Ende gar nicht brauchen sollte Dank der _**Umstellbarkeit des RS485 Ports von Battery auf VPP**_.
 
-Das JK BMS wird via BT per Android App auf das Growatt SPH Protokoll umgestellt, danach ist dann auch eine Konfiguration & Monitoring mit der JK Windows App möglich via Modbus FTDI USB Adapter (bei Eckstein 2€).
+Das JK BMS wird via BT per Android / iphone App eingerichtet und sofort auf das _**Growatt SPH Protokoll**_ umgestellt, danach ist dann auch eine Konfiguration & Monitoring mit der JK Windows App möglich via Modbus FTDI USB Adapter, der im Lieferumfang der EEL Box dabei ist.
 
-WICHTIG: 
-Tricky kann die PIN Belegung des RJ45 Steckers für die RS485 Kommunikation sein, die sich bei Growatt über die Jahre verändert hat und zwischen Modellen unterscheidet, also unbedingt das beiliegende Faltblatt zur Belegung des RJ45 Ports beachten und keinesfalls die Belegungen von SPH PDFs oder gar Growatt MiN / MiC Wechselrichtern (die haben gar keinen RJ45 Port, dort wird aber auch von einer PiN Belegung gesprochen, die nix mit der des SPH zu tun hat) oder Beschreibungen Dritter nutzen, die zumeist fehlhaft sein können oder unpassend sind, weil der SPH 4000 z.B. in 3 Versionen am Markt erhältlich ist, als einphasiger WR mit 48V Batterie, als einphasiger SPH 4000 BL UP (auch 48V) oder 3 phasiger SPH BH UP mit Hochvoltbatterie und 3 RJ 45 Ports.
+_**ABER ACHTUNG:**_ Will man den Growatt SPH auslesen und / oder via RS485 mit der Growatt ShineBUS Windows App konfigurieren, so braucht man einen RS475 FTDI USB Adapter, wie er bei Eckstein für 2€ oder auch bei Ali Express zu kriegen ist. 
+![image](https://github.com/user-attachments/assets/444a3ccf-4e01-4f3e-a5cc-68cd01e7f239)
+
+Dies sollte man dann auch _**jetzt und an dieser Stelle tun**_, ob man mit der ShineBus Windows App eine Kommunikation zum SPH 4600 hat, denn nur dann wird es auch mit _**EVCC auf dem Pi**_ klappen, weil nur dieser Weg am Ende EVCC den Zugang zu den Daten vom Zähler zu bieten, der ja aus Sicht EVCC modbus mäßig _**"HINTER"**_ dem Wechselrichter sitzt.
+
+_**WICHTIG:**_
+Tricky kann die PIN Belegung des RJ45 Steckers für die RS485 Kommunikation werden, die sich bei Growatt über die Jahre verändert hat und zwischen Modellen unterscheidet, also _**unbedingt NUR das dem WR beiliegende Faltblatt zur Belegung des RJ45 Ports beachten**_ und _**keinesfalls**_ die Belegungen von SPH PDFs oder gar Growatt MiN / MiC Wechselrichtern (die haben gar keinen RJ45 Port, dort wird aber auch von einer PiN Belegung gesprochen, die nix mit der des SPH zu tun hat) oder Beschreibungen Dritter nutzen, die fehlhaft sein können oder unpassend sind, weil der SPH 4000 z.B. in 3 Versionen am Markt erhältlich ist, als einphasiger WR mit 48V Batterie, als einphasiger SPH 4000 BL UP (auch 48V) oder 3 phasiger SPH BH UP mit Hochvoltbatterie und 3 RJ 45 Ports. Und die unterscheiden sich teils bei der PiN Belegung.
 
 ## IV. EVCC HERAUSFORDERUNGEN
 
-Wenn der Growatt SPH 4600 die Batterie tagsüber lädt und nachts das Haus versorgt, man sich mit Shine Phone App oder Growatt Cloud Lösung vertraut gemacht hat, dann erst das Thema EVCC angehen, weil hier alles mit jedem zusammenspielen kann und zum Hindernis wird.
-Ist das LAN KABEL nicht mindestens CAT 6 oder CAT 7, dann kann es beim Kreuzen von AC Leitungen beeinträchtigt werden, sich Kommunikation als brüchig zeigen. Morgens geht es, mittags fehlen die Daten, dann ab 18 Uhr sind sie wieder da. Ursache beim Kumpel war so eine Kreuzung von Kabeln unter dem Dach, wo sich die Kabel minimal ausdehnten und so die AC Leitung näher am Modbus Kabel war und zu Aussetzern führte, je wärmer es unter dem Dach wurde.
+Wenn der Growatt SPH 4600 dann die _**Batterie tagsüber lädt und nachts das Haus daraus versorgt**_, man sich mit Shine Phone App oder Growatt Cloud Web vertraut gemacht hat, dann erst wird es Zeit, das Thema EVCC anzugehen, weil _**hier dann alles mit jedem zusammenspielen muss**_ und im Falle von Störungen zum KO Hindernis werden kann.
+
+Ist das LAN KABEL nicht mindestens CAT 6 oder CAT 7, so kann die Datenübertragung beim Kreuzen von AC Leitungen beeinträchtigt oder voll gestört werden. Morgens geht es, mittags fehlen die Daten, dann ab 18 Uhr sind sie wieder da. Ursache beim Kumpel war so eine Kreuzung von ModBus Datenkabel mit den AC Leitungen von Wechselrichtern und Wallbox unter dem Dach, wo sich die Kabel tagsüber dann minimal ausdehnten und so die AC Leitung näher ans Modbus Kabel kam und so zu Aussetzern führte, je wärmer es unter dem Dach wurde. 
+
+Die 1. Herausforderung und zugleich der 1. Meilenstein muss aber die Inbetriebnahme der _**WALLBOX**_ sein und diese _**EVCC ready zu machen**_.
+
  
-## IV.1 Die Pulsar Plus Wallbox und Autos die max. mit 2 Phasen laden können
+## V. DIE PULSAR PLUS WALLBOX
 
-Pulsar Plus hat 3 Phasen. Die Autos nutzen aber nur 2.
-Die Wallbox selber bietet keine automatische Umschaltung von 3 auf 2 und 1 Phase, wodurch die minimale Leistung von 6A bzw. 1,2 kW bis 11 kW voll nutzbar wäre, so dass man nur tricksen kann. Generell ist in Deutschland bei der Wallbox Inbetriebnahme die Leistung auf 16A zu stellen, also je Phase dann 3,8 kW maximal. Für 2 phasig ladende Fahrzeuge ergibt sich dann daraus ein Spektrum von 2,4 kW bis 7,2 kW. Will man Überschuss von 1,2 kW nutzen, so muss man diese 2. Phase unterbrechen, wofür es unterschiedliche Lösungen gibt. Wer sicher ist, immer dann umzuschalten, wenn nicht geladen wird, der kann einen SonOff Aktor mit 20 A dazwischenschalten und die Leitung trennen. 
+# V.1 PULSAR PLUS AC GRUNDLAGEN FÜRS ÜBERSCHUSSLADEN
+Die Pulsar Plus unterstützt Laden mit 3 Phasen. Unsere Autos nutzen aber maximal nur 2 Phasen.
+Die Wallbox selber bietet keine automatische Umschaltung von 3 auf 2 und 1 Phase, wodurch die volle Bandbreite von minimal 1,2 kW bis 11 kW nutzbar wäre.
 
-Nächster Schritt ist die Einrichtung per App mittels Bluetooth, wo dann ein Konto eingerichtet wird beim Hersteller Wallbox und der WLAN Zugang eingerichtet wird. 
-Dann wird die Pulsar Plus auf Überschussladen vorbereitet, was bedeutet, dass man die Steuerung der Ladeleistung an sozusagen eine 3. Instanz überträgt, also weder Wallbox selber noch das Auto das bestimmen, sondern am Ende eben EVCC.
-Das Schlüsselwort ist OCCP, sprich per WLAN verbindet sich die Wallbox mit ihrem "OCCP = Steuerungsserver" oder hier eben dem EVCC Server. 
+_**Damit bleibt uns mit 2 phasigen ladenden Fahrzeugen nur zu tricksen.**_
 
-Hürden hier war die fehlende Beschreibung, denn meine Versuche mit der IP Adresse des EVCC Servers scheiterten kläglich. 
-Es wird ein ws:// davor erwartet, ein "Websocket". Das Menü dazu sieht in der WALLBOX App wieder anders aus als deren [PORTAL](https://my.wallbox.com/chargers). 
+Generell ist in Deutschland bei der Wallbox Inbetriebnahme die Leistung auf _**16A (je Phase)**_ zu stellen, also _**maximal 3,8 kW je Phase**_ (230V bzw. 240 V x 16 A). Für 2 phasig ladende Fahrzeuge ergibt sich daraus eine reduzierte Ladebandbreite auf sozusagen 2 Kanälen, 
 
-Ich fand das **Webportal für die Konfiguration einfacher** als Tablet oder Smartphone, wo mir wesentliche Infos fehlten.
-In dieser Ansicht sieht man den Lader mit einem **GESPERRTEN STATUS**: die Wallbox hat sich am EVCC angemeldet seine eigene Steuerung an EVCC abgegeben
+1-phasig von 1,2 kW - 3,8 kW oder 
+2-phasig dann 2,4 kW - 7,2 kW 
 
-Die Maus nun am Ende der Zeile auf OCCP bewegen, so erscheint der wichtige Hinweis mit BLAUEM Punkt **"OCCP Web Socket Verbindung akzeptiert"**, was am Ende die gleiche Aussagekraft hat wie zuvor der **STATUS "GESPERRT"**. 
+Will man nun aber Überschuss von 1,8 kW nutzen, so muss man die Wallbox von 3 oder 2-phasig auf 1-phasig umschalten durch Unterbrechen der ungenutzten Phasen. Das wären in dem Falle 2 unnötige Phasen. Das kann man auf 1 Phase abschalten reduzieren, wenn man gleich nur 2 Phasen an der Wallbox anschließt.
+
+Hierfür gibt es unterschiedliche Lösungen. Wer sicher ist, immer nur dann umzuschalten, wenn nicht geladen wird, der kann einen einfachen SonOff POW R3 Aktor mit 20 A dazwischenschalten und so die Leitung (nach Möglichkeit nicht unter Last) trennen, was die Wallbox so mitmacht. 
+
+Dieser Passus ist nur für die von Belang, wenn man ein 2 phasiges Fahrzeug hat und einen Ersatz für die fehlende Phasen Umschaltautomatik braucht !
+
+# V.2 EINRICHTUNG DER PULSAR PLUS
+Nächster Schritt ist die _**Einrichtung der Wallbox per App via Bluetooth**_, wobei beim Hersteller Wallbox ein Konto und der WLAN Zugang für die Wallbox eingerichtet wird. 
+
+Dann ist die _**Pulsar Plus auf Überschussladen vorzubereiten**_, was bedeutet, dass man die _**Steuerung der Ladeleistung**_ sozusagen an eine _**3. Instanz überträgt**_, also weder Wallbox selber noch das Auto die Ladeleistung bestimmen, sondern nur _**EVCC**_.
+
+Das Schlüsselwort hier heißt _**OCCP, ein Protokoll, dass bei der Pulsar per WLAN die Wallbox mit ihrem "OCCP = Steuerungsserver" EVCC Server verbindet.**_ 
+
+Hürden hier waren fehlende Beschreibungen, denn meine ersten Versuche nur allein mit der _**IP Adresse des EVCC Servers**_ scheiterten kläglich. 
+Es wird ein "ws://" davor erwartet ("Websocket") und nach der IP dann der Port 8887 also "ws://ip123.123.123.123:8887" 
+
+Das Menü dazu sieht aber in der WALLBOX App wieder anders (und knapper) aus als auf deren _**[PORTAL](https://my.wallbox.com/chargers).**_ 
+
+Ich fand das _**Webportal für die Konfiguration einfacher**_ als die App auf Tablet oder Smartphone, wo mir wesentliche Infos fehlten.
+In dieser Ansicht sieht man den Lader mit einem _**GESPERRTEN STATUS**_: die Wallbox hat sich am EVCC angemeldet und die Steuerung an EVCC abgegeben
+
+Die Maus nun ans Ende der Zeile auf _**OCCP**_ bewegen, so erscheint der wichtige Hinweis mit BLAUEM Punkt _**"OCCP Web Socket Verbindung akzeptiert"**_, was am Ende die gleiche Aussagekraft hat wie zuvor der _**STATUS "GESPERRT"**_. 
 
 Die OCCP Einrichtung für EVCC erfolgt über das "..." Menü und dort EINSTELLUNGEN.
 ![image](https://github.com/user-attachments/assets/510988e6-2fa1-44ef-987b-126467e11782)
