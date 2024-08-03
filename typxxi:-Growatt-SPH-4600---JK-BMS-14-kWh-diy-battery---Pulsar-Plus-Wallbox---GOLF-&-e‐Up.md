@@ -381,11 +381,17 @@ Will man die evcc.yaml um Funktionen erweitern, dann geht das über den Editor h
 
 ### 2 PHASIG LADENDES FAHRZEUG HINZUFÜGEN
 `vehicles:`
+
 `- name: vw`
+
   `title: GOLF          `
+
   `type: template`
+
   `template: offline`
+
   `capacity: 32.5 # in kWh`
+
   `phases: 2`
 
 Die 2 Phasen werden später in der Anzeige sichtbar, weil dann 2 Stecker statt 3 oder nur 1 Stecker zu sehen sind. Es ist wichtig, die korrekte Phasenzahl hier anzugeben, denn ansonsten wird evcc mit 3 Phasen rechnen, wo nur auf 2 Phasen geladen werden kann. Selber erlebt.
@@ -394,12 +400,19 @@ Die 2 Phasen werden später in der Anzeige sichtbar, weil dann 2 Stecker statt 3
 Wenn man nur 1 Fahrzeug hat, so bietet es sich an, den Ladepunkt mit dem Fahrzeug zu verknüpfen, was hier in der Zeile vehicle: vw geschieht:
 
 `loadpoints:`
+
 `- title: Garage`
+
   `charger: wallbox4`
+
   `mode: minpv # charge mode (off, now, minpv, pv)`
+
   `vehicle: vw # set default vehicle (disables vehicle detection)`
+
   `phases: 3 # electrical connection (normal charger: default 3 for 3 phase, 1p3p charger: 0 for "auto" or 1/3 for fixed phases)`
+
   `minCurrent: 6 # minimum charge current (default 6A)`
+
   `maxCurrent: 16 # maximum charge current (default 16A)`
 
 ### BATTERIEGRÖßE
@@ -408,26 +421,43 @@ Die Batteriegröße hinzufügen durch anfügen der letzten Zeile "capacity: 14.0
 ACHTUNG: Die capacity selber erfordert "." als Dezimaltrenner und kein ","!
 
 `- type: template`
+
   `template: growatt-hybrid `
+
   `id: 1  `
+
   `device: /dev/ttyUSB0  `
+
   `baudrate: 9600  `
+
   `comset: 8N1`
+
   `usage: battery`
+
   `modbus: rs485serial  `
+
   `name: battery3`
+
   `capacity: 14.0`
 
 ### BEZUGS- UND EINSPEISETARIFE
 
 `tariffs:`
+
   `currency: EUR # three letter ISO-4217 currency code (default EUR)`
+
   `grid:`
+
     `type: fixed`
+
     `price: 0.272 # 0.272 [currency]/kWh`
+
   `feedin:`
+
     `# rate for feeding excess (pv) energy to the grid`
+
     `type: fixed`
+
     `price: 0.081`
 
 _**Und finally noch ein Fehler, der mich 12 h kostete:**_
@@ -441,15 +471,20 @@ Die Tibberpreise ändern sich stündlich, somit auch die Preisberechnungen wenn 
 Die 2 Zeilen, die auf type: fixed folgen, ersetzen mit diesen Tibber Zeilen
 
 `tariffs:`
+
   `currency: EUR # three letter ISO-4217 currency code (default EUR)`
+
   `grid:`
+
     `type: tibber`
+
     `token: "12345 = 43 Zeichen langer token ohne die Anführungszeichen"`
 
 
 Weitere nützliche Befehle
-sudo systemctl stop evcc
-sudo systemctl status evcc
+`sudo systemctl stop evcc`
+
+`sudo systemctl status evcc`
 
 Das hier hätte mir grob 2 Wochen Arbeit erspart und noch mehr, wenn all das Wissen bekannt gewesen wäre. 
 Allein alles um die maximale Modbus Leitungslänge hätte mir locke 1 weitere Woche gespart. 
@@ -480,8 +515,9 @@ Das kann auch Homeassistant visualisieren. Das haben wir bereits für einen Kump
 
 ![image](https://github.com/user-attachments/assets/5b5daf68-11ee-482b-b9df-3becd1f899df)
 
-Diese Grafik sieht schön aus, aber unwichtig, denn wichtiger ist die Aussage: Watt je kWp installiert und zwar für jede Fläche
+Diese Grafik sieht auf den ersten Blick und gerade mittags mit voller Leistung schön aus, ist aber vergleichsweise unwichtig, denn wichtiger ist die Aussage: Watt je kWp installiert und zwar für jeden String
 
-Mit der kann man Fehler in Modulen oder Verkabelung etc. feststellen, habe ich nur leider keinen Zugriff drauf und kein Foto, wo man das erkennen kann. Aber im Prinzip das gleiche Bild nur jeweils jeder Zahl normiert auf 1 kWp , so dass man auf 1 Blick sieht, welche Module verdreckt sein müssen, wo die schwächere Dachneigung zuschlägt.
+Mit der kann man Fehler in Modulen oder Verkabelung etc. feststellen, habe ich jetzt leider nur keinen Zugriff drauf und kein Foto, wo man das erkennen kann, weil es das System vom Kumpel ist, für den ich das zuerst entwickelt hatte. 
+Aber im Prinzip genau das gleiche Bild nur jeweils normiert auf Watt je kWp des Strings, so dass man auf 1 Blick sieht, bei welchen Strings ein Modul verdreckt sein muss oder wo die schwächere Dachneigung oder andere Orientierung zuschlägt wie bei der Ost Südost geneigten Gaube.
 
-Und das gibt es noch einmal für die erzeugte Energiemenge, also kWh je String und dann auch kWh / kWp, wo man dann auch die Verschattungseffekte der verschiedenen Flächen gut erkennen kann. 
+Und das gibt es noch einmal für die erzeugte Energiemenge, also kWh je String und dann auch kWh / kWp, wo man dann auch alle Verschattungseffekte über den gesamte Tag auf den verschiedenen Flächen gut erkennen kann, gerade auch von Bäumen. 
