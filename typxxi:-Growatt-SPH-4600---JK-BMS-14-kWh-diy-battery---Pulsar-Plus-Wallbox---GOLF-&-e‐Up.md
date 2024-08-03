@@ -354,8 +354,7 @@ Und damit ist die Erstkonfiguration abgeschlossen und ein Meilenstein erreicht, 
 Nun den ersten Test mit der evcc.yaml im lokalen pi Verzeichnis starten 
 `sudo evcc -c evcc.yaml`
 
-Dann kann man noch Teile seiner Konfiguration gezielt auf Funktion testen lassen z.B. alle Zähler oder Lader oder Fahrzeuge mit  
-BEEDEN mit "STRG + C"
+Dann kann man noch Teile seiner Konfiguration gezielt auf Funktion testen lassen z.B. alle Zähler oder Lader oder Fahrzeuge, wobei man den Test beenden kann mit "STRG + C"
 
 `sudo evcc -l debug meter`
 
@@ -510,14 +509,15 @@ Aber ACHTUNG: bei 3000€ kann man die WP für 2000€ selber importieren, spart
 
 Wie gesagt: Diese PV Anlage hier ist ausgelegt dafür und hat mit fast 30 kWp auch die Reserven. Ein Min 4600 austauschen gegen einen SPH 4600 und schon sind für 1500€ Batterie und 500€ Hybrid Aufpreis weitere 14 kWh Akku nutzbar und man hat zugleich dann auch 6 kW Lade und Entladeleistung.
 
-Und das ist das Ende vom großen ganzen, dem Überblick über das, wofür die Anlage konzipiert war und daher auch länger brauchte, weil alles unter einem Dach funktioniert, also Home Assistant. Und bei so vielen Wechselrichtern hat man auch viele Strings und PV Felder, die unterschiedlich Potentiale haben. 
-Das kann auch Homeassistant visualisieren. Das haben wir bereits für einen Kumpel gemacht hier der Überblick über die Leistung in Watt je String
+Und das ist das Ende vom großen ganzen, dem Überblick über das, wofür die Anlage konzipiert war und daher auch länger brauchte, weil alles unter einem Dach funktioniert, also Home Assistant. Und bei so vielen Wechselrichtern hat man auch einige Strings, die unterschiedliche Potentiale haben. 
+Das kann auch Homeassistant visualisieren und habe ich hier bereits für einen Kumpel gemacht: Leistung in Watt je String (früh morgens)
 
 ![image](https://github.com/user-attachments/assets/5b5daf68-11ee-482b-b9df-3becd1f899df)
 
-Diese Grafik sieht auf den ersten Blick und gerade mittags mit voller Leistung schön aus, ist aber vergleichsweise unwichtig, denn wichtiger ist die Aussage: Watt je kWp installiert und zwar für jeden String
+Diese Grafik sieht auf den ersten Blick schön aus, gerade mittags mit voller Leistung, ist aber vergleichsweise _**unwichtig**_ verglichen mit den Schlüsselwerten bzw. Schlüsselaussagen: _**Watt je kWp installiert**_ und zwar für jeden String
 
-Mit der kann man Fehler in Modulen oder Verkabelung etc. feststellen, habe ich jetzt leider nur keinen Zugriff drauf und kein Foto, wo man das erkennen kann, weil es das System vom Kumpel ist, für den ich das zuerst entwickelt hatte. 
-Aber im Prinzip genau das gleiche Bild nur jeweils normiert auf Watt je kWp des Strings, so dass man auf 1 Blick sieht, bei welchen Strings ein Modul verdreckt sein muss oder wo die schwächere Dachneigung oder andere Orientierung zuschlägt wie bei der Ost Südost geneigten Gaube.
+Mit der kann man _**Fehler in Modulen oder Verkabelung etc. feststellen**_, habe jetzt leider nur keinen Zugriff drauf für einen Screenshot, aus dem man das erkennen kann, weil es das System vom Kumpel ist, für den ich das zuerst entwickelt habe.
+ 
+Aber im Prinzip genau das gleiche Bild nur jeweils die Watt normiert auf Watt je kWp des Strings (also Watt / kWp des Strings), so dass man auf 1 Blick sieht, bei welchen Strings ein oder mehrere Module verdreckt sein müssen (gleiche Dachneigung und Ausrichtung vorausgesetzt) oder wo die schwächere Dachneigung oder eine andere Orientierung im Ertrag zuschlägt wie bei der Ost geneigten Fläche auf der Gaube.
 
 Und das gibt es noch einmal für die erzeugte Energiemenge, also kWh je String und dann auch kWh / kWp, wo man dann auch alle Verschattungseffekte über den gesamte Tag auf den verschiedenen Flächen gut erkennen kann, gerade auch von Bäumen. 
