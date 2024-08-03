@@ -52,6 +52,7 @@ _**e-GOLF & E-Up (2 Phasen)**_
 ***
 _**Home Assistant**_ Einbindung der Growatt WR mit Grott Addon Server & Grott HA Integration
 
+***
 ## II. AC-VERKABELUNG
 
 Großverbraucher & Erzeuger mit _**eigenem SDM72DM Leistungs- und Verbrauchsmesser**_ (datenseitig noch nicht in EVCC eingebunden) 
@@ -64,6 +65,7 @@ _**SDM630 am Netzübergabepunkt**_ per 35 m ModBus LAN Kabel mit Hybrid SPH4600 
 
 ![image](https://github.com/user-attachments/assets/aea884ae-dfcd-4b30-843b-6a41b5524910)
 
+***
 ## III. EVCC KERNSYSTEM
 
 EVCC läuf auf einem _**Pi 3**_ unter Pi OS 64 Bit. 
@@ -78,6 +80,7 @@ und mit allen Details dann so
 
 ![image](https://github.com/user-attachments/assets/1621505d-4ad5-4d20-8707-f24a6b83607d)
 
+***
 ## III. HERAUSFORDERUNGEN VOR EVCC 
 
 Es fehlte zunächst an _**konkretem Architekturverständnis**_, wie die Kommunikation läuft, so dass schon ein Modbus Kabel von der Wallbox zum EVCC Pi 3 gelegt wurde, was nicht nutzbar ist (die Wallbox ist nur per WLAN & Bluetooth erreichbar, deren Modbus Anschlüsse sind für herstellereigene Zähler gedacht).
@@ -112,6 +115,7 @@ Dies sollte man dann auch _**jetzt und an dieser Stelle tun**_, ob man mit der S
 _**WICHTIG:**_
 Tricky kann die PIN Belegung des RJ45 Steckers für die RS485 Kommunikation werden, die sich bei Growatt über die Jahre verändert hat und zwischen Modellen unterscheidet, also _**unbedingt NUR das dem WR beiliegende Faltblatt zur Belegung des RJ45 Ports beachten**_ und _**keinesfalls**_ die Belegungen von SPH PDFs oder gar Growatt MiN / MiC Wechselrichtern (die haben gar keinen RJ45 Port, dort wird aber auch von einer PiN Belegung gesprochen, die nix mit der des SPH zu tun hat) oder Beschreibungen Dritter nutzen, die fehlhaft sein können oder unpassend sind, weil der SPH 4000 z.B. in 3 Versionen am Markt erhältlich ist, als einphasiger WR mit 48V Batterie, als einphasiger SPH 4000 BL UP (auch 48V) oder 3 phasiger SPH BH UP mit Hochvoltbatterie und 3 RJ 45 Ports. Und die unterscheiden sich teils bei der PiN Belegung.
 
+***
 ## IV. EVCC HERAUSFORDERUNGEN
 
 Wenn der Growatt SPH 4600 dann die _**Batterie tagsüber lädt und nachts das Haus daraus versorgt**_, man sich mit Shine Phone App oder Growatt Cloud Web vertraut gemacht hat, dann erst wird es Zeit, das Thema EVCC anzugehen, weil _**hier dann alles mit jedem zusammenspielen muss**_ und im Falle von Störungen zum KO Hindernis werden kann.
@@ -120,7 +124,7 @@ Ist das LAN KABEL nicht mindestens CAT 6 oder CAT 7, so kann die Datenübertragu
 
 Die 1. Herausforderung und zugleich der 1. Meilenstein muss aber die Inbetriebnahme der _**WALLBOX**_ sein und diese _**EVCC ready zu machen**_.
 
- 
+***
 ## V. DIE PULSAR PLUS WALLBOX
 
 # V.1 PULSAR PLUS AC GRUNDLAGEN FÜRS ÜBERSCHUSSLADEN
@@ -175,6 +179,7 @@ Den Haken nicht vergessen und mit _**speichern**_ abschließen.
 
 In Summe betrachtet eine hürdenreiche und fehlerträchtige Einrichtung, wobei bis hier nix davon funktionieren kann, _**weil noch der EVCC Server fehlt**_.
 
+***
 ## VI.1 Die EVCC VORBEREITUNGEN & GRUNDLAGEN DER KONFIGURATION
 
 Eine _**SD Karte mit PiOS**_ vorbereiten und den Pi starten, dann _**alle Pi OS Updates**_ durchführen und schließlich der _**[EVCC Installation](https://docs.evcc.io/docs/installation/linux)**_ folgen.
