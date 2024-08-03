@@ -125,9 +125,9 @@ Ist das LAN KABEL nicht mindestens CAT 6 oder CAT 7, so kann die Datenübertragu
 Die 1. Herausforderung und zugleich der 1. Meilenstein muss aber die Inbetriebnahme der _**WALLBOX**_ sein und diese _**EVCC ready zu machen**_.
 
 ***
-## V. DIE PULSAR PLUS WALLBOX
+# V. DIE PULSAR PLUS WALLBOX
 
-# V.1 PULSAR PLUS AC GRUNDLAGEN FÜRS ÜBERSCHUSSLADEN
+## V.1 PULSAR PLUS AC GRUNDLAGEN FÜRS ÜBERSCHUSSLADEN
 Die Pulsar Plus unterstützt Laden mit 3 Phasen. Unsere Autos nutzen aber maximal nur 2 Phasen.
 Die Wallbox selber bietet keine automatische Umschaltung von 3 auf 2 und 1 Phase, wodurch die volle Bandbreite von minimal 1,2 kW bis 11 kW nutzbar wäre.
 
@@ -144,12 +144,12 @@ Hierfür gibt es unterschiedliche Lösungen. Wer sicher ist, immer nur dann umzu
 
 Dieser Passus ist nur für die von Belang, wenn man ein 2 phasiges Fahrzeug hat und einen Ersatz für die fehlende Phasen Umschaltautomatik braucht !
 
-# V.2 EINRICHTUNG DER PULSAR PLUS
+## V.2 EINRICHTUNG DER PULSAR PLUS
 Nächster Schritt ist die _**Einrichtung der Wallbox per App via Bluetooth**_, wobei beim Hersteller Wallbox ein Konto und der WLAN Zugang für die Wallbox eingerichtet wird. 
 
 Dann ist die _**Pulsar Plus auf Überschussladen vorzubereiten**_, was bedeutet, dass man die _**Steuerung der Ladeleistung**_ sozusagen an eine _**3. Instanz überträgt**_, also weder Wallbox selber noch das Auto die Ladeleistung bestimmen, sondern nur _**EVCC**_.
 
-# V.3 OCCP EINRICHTUNG
+## V.3 OCCP EINRICHTUNG
 Das Schlüsselwort hier heißt _**OCCP, ein Protokoll, dass bei der Pulsar per WLAN die Wallbox mit ihrem "OCCP = Steuerungsserver" EVCC Server verbindet.**_ 
 
 Hürden hier waren fehlende Beschreibungen, denn meine ersten Versuche nur allein mit der _**IP Adresse des EVCC Servers**_ scheiterten kläglich. 
@@ -180,7 +180,7 @@ Den Haken nicht vergessen und mit _**speichern**_ abschließen.
 In Summe betrachtet eine hürdenreiche und fehlerträchtige Einrichtung, wobei bis hier nix davon funktionieren kann, _**weil noch der EVCC Server fehlt**_.
 
 ***
-## VI.1 Die EVCC VORBEREITUNGEN & GRUNDLAGEN DER KONFIGURATION
+# VI.1 Die EVCC VORBEREITUNGEN & GRUNDLAGEN DER KONFIGURATION
 
 Eine _**SD Karte mit PiOS**_ vorbereiten und den Pi starten, dann _**alle Pi OS Updates**_ durchführen und schließlich der _**[EVCC Installation](https://docs.evcc.io/docs/installation/linux)**_ folgen.
 
@@ -224,7 +224,7 @@ Aber bei Grundeinrichtung zu Beginn stimmte fast nix bzw. fehlte erst und war da
 
 
 
-## VI.2 "EINE" erste EVCC KONFIGURATION
+# VI.2 "EINE" erste EVCC KONFIGURATION
 
 ACHTUNG: immer vor dem Ausführen von evcc configure zur Sicherheit eine ggf. noch laufende Instanz von evcc stoppen, weil es sonst Probleme beim Einrichten der Wallbox am Ende geben kann. evcc stoppen mit
 
@@ -349,7 +349,7 @@ Falls man N + ENTER wählt, wird dann nach einem neuen Namen gefragt wie evcc2.y
 
 Und damit ist die Erstkonfiguration abgeschlossen und ein Meilenstein erreicht, der es erfordert, die evcc.yaml im pi Verzeichnis zur sichern.
 
-## VII. ERSTE EVCC TESTPHASE
+# VII. ERSTE EVCC TESTPHASE
 
 Nun den ersten Test mit der evcc.yaml im lokalen pi Verzeichnis starten 
 `sudo evcc -c evcc.yaml`
