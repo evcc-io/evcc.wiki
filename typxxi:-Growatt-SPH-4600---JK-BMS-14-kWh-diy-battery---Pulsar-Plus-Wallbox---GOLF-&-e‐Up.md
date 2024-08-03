@@ -384,15 +384,15 @@ Will man die evcc.yaml um Funktionen erweitern, dann geht das über den Editor h
 
 `- name: vw`
 
-  `title: GOLF          `
+`  title: GOLF`
 
-  `type: template`
+`  type: template`
 
-  `template: offline`
+`  template: offline`
 
-  `capacity: 32.5 # in kWh`
+`  capacity: 32.5 # in kWh`
 
-  `phases: 2`
+`  phases: 2`
 
 Die 2 Phasen werden später in der Anzeige sichtbar, weil dann 2 Stecker statt 3 oder nur 1 Stecker zu sehen sind. Es ist wichtig, die korrekte Phasenzahl hier anzugeben, denn ansonsten wird evcc mit 3 Phasen rechnen, wo nur auf 2 Phasen geladen werden kann. Selber erlebt.
 
@@ -403,17 +403,17 @@ Wenn man nur 1 Fahrzeug hat, so bietet es sich an, den Ladepunkt mit dem Fahrzeu
 
 `- title: Garage`
 
-  `charger: wallbox4`
+`  charger: wallbox4`
 
-  `mode: minpv # charge mode (off, now, minpv, pv)`
+`  mode: minpv # charge mode (off, now, minpv, pv)`
 
-  `vehicle: vw # set default vehicle (disables vehicle detection)`
+`  vehicle: vw # set default vehicle (disables vehicle detection)`
 
-  `phases: 3 # electrical connection (normal charger: default 3 for 3 phase, 1p3p charger: 0 for "auto" or 1/3 for fixed phases)`
+`  phases: 3 # electrical connection (normal charger: default 3 for 3 phase, 1p3p charger: 0 for "auto" or 1/3 for fixed phases)`
 
-  `minCurrent: 6 # minimum charge current (default 6A)`
+`  minCurrent: 6 # minimum charge current (default 6A)`
 
-  `maxCurrent: 16 # maximum charge current (default 16A)`
+`  maxCurrent: 16 # maximum charge current (default 16A)`
 
 ### BATTERIEGRÖßE
 Die Batteriegröße hinzufügen durch anfügen der letzten Zeile "capacity: 14.0" beim Batteriewechselrichter, der an der Zeile "usage: battery" zu erkennen ist, wenn man mehrere WR oder Zähler eingerichtet haben sollte.
@@ -422,43 +422,43 @@ ACHTUNG: Die capacity selber erfordert "." als Dezimaltrenner und kein ","!
 
 `- type: template`
 
-  `template: growatt-hybrid `
+`  template: growatt-hybrid`
 
-  `id: 1  `
+`  id: 1`  
 
-  `device: /dev/ttyUSB0  `
+`  device: /dev/ttyUSB0`  
 
-  `baudrate: 9600  `
+`  baudrate: 9600`  
 
-  `comset: 8N1`
+`  comset: 8N1`
 
-  `usage: battery`
+`  usage: battery`
 
-  `modbus: rs485serial  `
+`  modbus: rs485serial`  
 
-  `name: battery3`
+`  name: battery3`
 
-  `capacity: 14.0`
+`  capacity: 14.0`
 
 ### BEZUGS- UND EINSPEISETARIFE
 
 `tariffs:`
 
-  `currency: EUR # three letter ISO-4217 currency code (default EUR)`
+`  currency: EUR # three letter ISO-4217 currency code (default EUR)`
 
-  `grid:`
+`  grid:`
 
-    `type: fixed`
+`    type: fixed`
 
-    `price: 0.272 # 0.272 [currency]/kWh`
+`    price: 0.272 # 0.272 [currency]/kWh`
 
-  `feedin:`
+`  feedin:`
 
-    `# rate for feeding excess (pv) energy to the grid`
+`    # rate for feeding excess (pv) energy to the grid`
 
-    `type: fixed`
+`    type: fixed`
 
-    `price: 0.081`
+`    price: 0.081`
 
 _**Und finally noch ein Fehler, der mich 12 h kostete:**_
 Bei dynamischen Tarifen den Token von TIBBER & Co. kopieren und einfügen, aber OHNE ""
@@ -472,13 +472,13 @@ Die 2 Zeilen, die auf type: fixed folgen, ersetzen mit diesen Tibber Zeilen
 
 `tariffs:`
 
-  `currency: EUR # three letter ISO-4217 currency code (default EUR)`
+`  currency: EUR # three letter ISO-4217 currency code (default EUR)`
 
-  `grid:`
+`  grid:`
 
-    `type: tibber`
+`    type: tibber`
 
-    `token: "12345 = 43 Zeichen langer token ohne die Anführungszeichen"`
+`    token: "12345 = 43 Zeichen langer token ohne die Anführungszeichen"`
 
 
 Weitere nützliche Befehle
