@@ -4,7 +4,7 @@
 
 Dies ist eine Blaupause für Einsteiger in die PV & Fortgeschrittene, die einen Fokus auf 
 * _**gut & günstig**_ (14 kWh Batterie 1600€, Wallbox 250€, Hybridwechselrichter für 48 V Batterie < 1.000€ mit 10 Jahres Garantie) wie auch ausbaubar (Wärmepumpe, Brauchwasser WP als Überschussverbraucher) und 
-* _**skalierbar**_ (2. Batterie mit 8 / 14 kWh) haben, weshalb die Darstellung umfassender und somit nicht rein EVCC fokussiert ist.
+* _**skalierbar**_ (2. Batterie 8/14 kWh) haben, weshalb die Darstellung umfassender und somit nicht rein EVCC fokussiert ist.
 
 Es geht hier um all die Hindernisse auf dem Weg, wenn z.B. der Wechselrichter Hersteller warnt: _**ModBus Kabel nicht länger als 15m !**_
 
