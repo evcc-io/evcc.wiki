@@ -349,6 +349,8 @@ Falls man N + ENTER wählt, wird dann nach einem neuen Namen gefragt wie evcc2.y
 
 Und damit ist die Erstkonfiguration abgeschlossen und ein Meilenstein erreicht, der es erfordert, die evcc.yaml im pi Verzeichnis zur sichern.
 
+***
+
 # VII. ERSTE EVCC TESTPHASE
 
 Nun den ersten Test mit der evcc.yaml im lokalen pi Verzeichnis starten 
@@ -488,6 +490,22 @@ Weitere nützliche Befehle
 Das hier hätte mir grob 2 Wochen Arbeit erspart und noch mehr, wenn all das Wissen bekannt gewesen wäre. 
 Allein alles um die maximale Modbus Leitungslänge hätte mir locke 1 weitere Woche gespart. 
 Ich hoffe, es hilft denen, die sich für das PV Theme sowie gut und günstig interessieren.
+
+***
+
+# IX. EVCC DATEN IN HA NUTZEN UND VERARBEITEN: DAS EVCC ENERGY DASHBOARD
+
+Wenn man mal sieht, welche Daten die Sensoren für EVCC alles liefern, dann kann mit PV Power, Battery Charge + Discharge Power und Einspeise BEZUG Power ein schönes Dashboard beliefern. Klar, dies zeigt dann eher die Momentaufnahme in Watt, aber sobald man Helferlein nutzt, so hat man dann auch die im HA Dashboard gewünschten Energien, erzeugt, gebraucht, gespeichert. 
+Das will ich hier nicht behandeln, nur anschneiden, dass mit wenigen Schritten in gut 1h man diese Daten sozusagen abgreifen und verarbeiten kann.
+Kein Thema für hier, aber ein Hinweis auf eine gute Videoserie, wo wohl jedes Video auch noch durch einen Blogbeitrag begleitet wird und so Code liefert. Die Serie beginnt bei EVCC unter HA installieren und geht über MQTT Einrichtung wie auch Broker und Sensoren über alles, was man wissen sollte, um Daten aus EVCC zu kriegen statt den Wechselrichter via HA ein 2. Mal anzuzapfen.
+
+Ich erwähne das Video, weil es einem die Augen öffnet, wenn man mal mit dem mqtt explorer alles das betrachtet, was evcc so an Daten zu bieten hat. Einfach mit offenen Augen staunen, weil aus dem Wechselrichter etc. doch einiges mehr kommt als an der Oberfläche zu sehen ist oder aber von EVCC errechnet und dann bereitgestellt wird. Hier ist der nach der Einrichtung von evcc unter HA (als Addon) sozusagen [2. Teil über mqtt Sensoren etc.](https://youtu.be/0QQ3y8fgRVA?si=Kc2QRh0NglRKrsjj) 
+
+Man schafft relativ schnell eine sichere Verbindung und bekommt all die Prinzipien im schnellen Überblick vermittelt, die wichtig sind wie die Ableitung des Verbrauchs aus Watt und Zeit mittel Integral und auch welche Bedeutung manche Eigenschaften hat, die man u. U. schon vergessen hat.
+
+
+***
+
 
 # VIII. EINEN HAB ICH NOCH
 
