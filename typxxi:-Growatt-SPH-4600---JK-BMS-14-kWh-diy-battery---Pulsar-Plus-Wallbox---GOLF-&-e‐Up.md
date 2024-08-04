@@ -493,7 +493,7 @@ Ich hoffe, es hilft denen, die sich für das PV Theme sowie gut und günstig int
 
 ***
 
-# IX. EVCC DATEN IN HA NUTZEN UND VERARBEITEN: DAS EVCC ENERGY DASHBOARD
+# VIII. EVCC DATEN IN HA NUTZEN UND VERARBEITEN: DAS EVCC ENERGY DASHBOARD
 
 Wenn man mal sieht, welche Daten die Sensoren für EVCC alles liefern, dann kann mit PV Power, Battery Charge + Discharge Power und Einspeise BEZUG Power ein schönes Dashboard beliefern. Klar, dies zeigt dann eher die Momentaufnahme in Watt, aber sobald man Helferlein nutzt, so hat man dann auch die im HA Dashboard gewünschten Energien, erzeugt, gebraucht, gespeichert. 
 Das will ich hier nicht behandeln, nur anschneiden, dass mit wenigen Schritten in gut 1h man diese Daten sozusagen abgreifen und verarbeiten kann.
@@ -503,11 +503,18 @@ Ich erwähne das Video, weil es einem die Augen öffnet, wenn man mal mit dem mq
 
 Man schafft relativ schnell eine sichere Verbindung und bekommt all die Prinzipien im schnellen Überblick vermittelt, die wichtig sind wie die Ableitung des Verbrauchs aus Watt und Zeit mittel Integral und auch welche Bedeutung manche Eigenschaften hat, die man u. U. schon vergessen hat.
 
+Hier ein Blick auf die kleine Anlage beim Kumpel, wo meist die Tests vorab drauf laufen. Dies ist das Energy Dashboard, aber mit reinen EVCC DAten gefühlt. Das ist Klasse, aber gleich die Warnung, dass der animierte Teil rechts mit den fließenden Elektronen eher "unseriös" ist.
+Mitternacht und die PV liefert fleißig - aber nur in der HA Welt, bei uns ist zappenduster. 
+
+Ursache: Wenn man die aktuelle Leistung zeigen will, so spielt die sich in WATT ab. HA Dashboard nutzt aber die erzeugten und verbrauchten oder gespeicherten und entladenen Energien, was man an den kWh in den Kreisen erkennt. Das sind reine Energie Sensoren, was aber nix darüber aussagt, wie viele Elektronen wie schnell durch die Leitungen fließen.Völlig falsche Einheit und man kann nicht daraus ableiten, ob 20 kWh in 20 h mit 1 kW verbraucht wurden oder in 2h mit 9 kW und die übrigen stunden dann nur noch 0,1 kW. Aber HA tut so, als ob es den Zusammenhang gäbe.
+Da sie nur mit kWh arbeiten, ist das das Gegenstück zu EVCC , was ja die Momentanleistungen betrachtet und nicht die Energiemengen. 
+
+![image](https://github.com/user-attachments/assets/5f72b972-87aa-4ba4-b208-88e2e37d9bdf)
 
 ***
 
 
-# VIII. EINEN HAB ICH NOCH
+# IX. EINEN HAB ICH NOCH
 
 Wir werden EVCC auch als Überschussteuerer nutzen, um damit unsere Atlantic Explorer Brauchwasserwärmepumpe zu steuern.
 Diese hat 2 Stromanschlüsse, einmal 230 V dauerhaft und dann eine 2. Leitung, die nur dann Strom führt, wenn Überschuss da ist.
