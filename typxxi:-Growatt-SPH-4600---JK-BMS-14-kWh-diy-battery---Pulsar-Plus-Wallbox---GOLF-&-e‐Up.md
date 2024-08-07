@@ -584,7 +584,8 @@ Bei 14 kWh immer 2,66 kWh mehr als an sich nötig raushauen, das sind am Ende fa
 Wenn dann von 4 bis 8 Uhr 400W gebraucht werden, sind das 1,6 kWh teils zum teuren Tarif am Morgen, während man bei den verlorenen 2,66 kWh vielleicht nur 0,8 kWh sparen konnte. Also Vorsicht an der Stelle und immer an die 111 W im 247 Einsatz denken. Ist der Akku morgens leer und muss Fremdbezug her, dann im Zweifel Residual Power als erstes senken.  
 
 
-Weitere nützliche Befehle
+Weitere nützliche Befehle für die Konfigurationsarbeiten am Pi fürs terminal unter Pi OS (funktionieren nicht unter HA OS):
+
 `sudo systemctl stop evcc`
 
 `sudo systemctl status evcc`
