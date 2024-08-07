@@ -1,4 +1,4 @@
-# PROJEKT IN ARBEIT - ZWISCHENSTAND
+# PROJEKT IN ARBEIT - ZWISCHENSTAND 7.8.2024
 
 ## VORWORT: Blaupause
 
@@ -296,6 +296,7 @@ Es werden hier keine PV Leistung des Wechselrichters oder SOC oder Batteriegrö�
 
 WICHTIGE INFOS FÜR SPÄTERE ERWEITERBARKEIT um weitere Wechselrichter, also unbedingt lesen & behalten
 
+**STAND 2.8.2024**
 KEINESFALLS PV NETZWECHSELRICHTER HINZUFÜGEN BESTÄTIGEN, wie ich es irgendwann aus Verzweifelung getan hatte, nachdem EVCC in den ersten Versuchen fast keine Werte im Web UI angezeigt hatte und für mich nix zu laufen schien. 
 
 DIE FOLGE WÄRE, dass man den PV Netzwechselrichter eingerichtet hat und dann bei der nächsten Frage nach Batteriewechselrichter auch noch einmal mit Y einen Wechselrichter hinzufügt, um die Batterie mit reinzubekommen. Im Ergebnis bekommt dann EVCC aber 2x Antworten von dem 1 Inverter und EVCC addiert die beiden Werte, macht also aus 4 kW Überschuss am Netzzähler und 4,6 kW Produktion satte 9,2 kW Produktion
@@ -304,6 +305,40 @@ Tödlicher Fehler, denn es hat echt lange gedauert, dahinter zu kommen, was da f
 
 Alle Netzwechselrichter haben und brauchen **KEINE Kommunikation** mit EVCC. Wozu auch, denn wir wissen doch, dass der 1 Zähler am Netzübergabepunkt ja nur den SALDO sieht (also Bezug oder Einspeisung) und 1 Zahl zurückberichtet, also bei 5 WR mit 4,6 kW am Anschlag eben 23 kW Leistung bringt und bei 600 Watt Hauslast eben der Zähler die 22,4 kW Überschuss am Übergabepunkt messen und mitteilen wird.
 Es kommt also nicht auf die Marke oder Protokolle weiterer Wechselrichter an, denn der Zähler misst nur den Strom und berichtet alles an den SPH 4600.
+
+**STAND 7.8.2024**
+Irgendwie hat sich gezeigt, dass die PV Überschusswerte fehlen und ich vermute, dass man sozusagen einen PV Wechselrichter braucht, um sozusagen des PV Leistungsdaten zu bekommen. Von daher ist der PV Wechselrichter erst einmal wieder reingerutscht, so dass ich auch wieder den Überschuss sehen kann.
+
+`  - type: template`
+
+`    template: growatt-hybrid`
+
+`    id: 1`
+
+`    device: /dev/ttyUSB0`
+
+`    baudrate: 9600`
+
+`    comset: 8N1`
+
+`    usage: pv`
+
+`    modbus: rs485serial`
+
+`    name: pv2`
+
+Ich habe für später zum Glück einen SDM 72 DM Energymeter verbaut, so dass alle 3 Überschusswechselrichter über das Energymeter laufen und ich per Modbus diesen Zähler später einbinden kann. Ich habe ja getrennte SDM72 Messpunkte für die großen Verbraucher und Erzeuger, also
+* Wärmepumpe / Brauchwasserwärmepumpe
+* Wallbox Pulsar Plus
+* Haus ohne die 2 zuerst genannten
+* Summe der 3 Wechselrichter (nur die Überschusseinspeiser, die Volleinspeiser laufen separat)
+* SDM 630 Netzübergabepunkt, der den aktuellen Überschuss misst und mitteilt
+
+Aktuell ist es so, dass von "PV2" = Hybrid WR erzeugter Strom als SONNE dargestellt wird, dann gibt es einen weiteren Erzeugungbalken, der den Überschuss der 2 anderen zeigt. Das ist dann etwas irritierend, weil der Verbrauch nicht angezeigt wird bzw. auch mit 0 im EVCC landet, weil das SDM 630 ja nur den Saldo misst am Übergabgepunkt und keinen Verbrauch an sich messen kann, sondern nur Bezug.
+
+Verbrauch ergäbe sich höchstens durch Berechnungen, aber wenn die PV 2000 Watt erzeugt und meldet, am Einspeisezähler noch 1000 Watt eingespeist werden, dann muss das keinesfalls heißen 2000 W - 1000 W Einspeisung = 1000 W Verbrauch,
+denn es können von den anderen 2 WR noch 4000W dazu kommen und dann wären es 6000W Erzeugung - 1000W Einspeisung = 5000 W Verbrauch.
+
 
 5 "BATTERIE WECHSELRICHTER HINZUFÜGEN?": y + ENTER
 
@@ -387,13 +422,31 @@ Will man die evcc.yaml um Funktionen erweitern, dann geht das über den Editor h
 
 `  title: GOLF`
 
-`  type: template`
+`  type: custom`
 
-`  template: offline`
+`#   type: template`
+
+`#  template: offline`
 
 `  capacity: 32.5 # in kWh`
 
 `  phases: 2`
+
+`  soc:`
+
+`      source: mqtt`
+
+`      topic: export/e-up`
+
+vehicles:
+  - name: vw
+    title: GOLF
+    type: custom
+#    type: template
+#    template: offline
+    icon: car
+    capacity: 32.5 # in kWh
+    phases: 2
 
 Die 2 Phasen werden später in der Anzeige sichtbar, weil dann 2 Stecker statt 3 oder nur 1 Stecker zu sehen sind. Es ist wichtig, die korrekte Phasenzahl hier anzugeben, denn ansonsten wird evcc mit 3 Phasen rechnen, wo nur auf 2 Phasen geladen werden kann. Selber erlebt.
 
@@ -406,7 +459,7 @@ Wenn man nur 1 Fahrzeug hat, so bietet es sich an, den Ladepunkt mit dem Fahrzeu
 
 `  charger: wallbox4`
 
-`  mode: minpv # charge mode (off, now, minpv, pv)`
+`  mode: pv # charge mode (off, now, minpv, pv)`
 
 `  vehicle: vw # set default vehicle (disables vehicle detection)`
 
