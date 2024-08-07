@@ -424,7 +424,7 @@ Will man die evcc.yaml um Funktionen erweitern, dann geht das über den Editor h
 
 `  type: custom`
 
-`#   type: template`
+`#  type: template`
 
 `#  template: offline`
 
@@ -434,21 +434,18 @@ Will man die evcc.yaml um Funktionen erweitern, dann geht das über den Editor h
 
 `  soc:`
 
-`      source: mqtt`
+`    source: mqtt`
 
-`      topic: export/e-up`
+`    topic: export/e-up`
 
-vehicles:
-  - name: vw
-    title: GOLF
-    type: custom
-#    type: template
-#    template: offline
-    icon: car
-    capacity: 32.5 # in kWh
-    phases: 2
+Die 2 Phasen werden später in der Anzeige sichtbar, weil dann 2 Phasen/Stecker statt 3 oder nur 1 Stecker zu sehen sind. Es ist wichtig, die korrekte Phasenzahl hier anzugeben, denn ansonsten wird evcc mit 3 Phasen die geladenen kWh berechnen, wo aber tatsächlich nur auf 2 Phasen geladen werden kann. Selber erlebt.
 
-Die 2 Phasen werden später in der Anzeige sichtbar, weil dann 2 Stecker statt 3 oder nur 1 Stecker zu sehen sind. Es ist wichtig, die korrekte Phasenzahl hier anzugeben, denn ansonsten wird evcc mit 3 Phasen rechnen, wo nur auf 2 Phasen geladen werden kann. Selber erlebt.
+Ohne SOC kann man im evcc UI rechts unten die gewünschte Strom Lademenge auswählen. 
+Das erfordert aber Rechnerei, will man ein Voll Laden vermeiden. Reichweite in Prozent SOC umrechnen und daraus berechnen, wie viel drin ist, um dann zu errechnen, wie viel bis 90% wohl an kWh noch fehlen.
+
+Mit dem SOC des Fahrzeugs bietet evcc rechts unten an, ein Ladelimit in % zu setzen, um so auf 90% zu laden. 
+Aktuell noch Problem behaftet, weil der meatpi Dongle die SOC Daten nicht bei Einfahrt, Laden und Abfahrt übertragen will, was vermutlich an falschen CAN Bus Aufrufen liegt, deren Antworten nicht dem SOC entsprechen, es kommt sozusagen gar nix an. Kompliziert, wird sich aber wohl noch klären, wie der richtige Aufruf für den SOC beim e-GOLF heißt, wobei aktuell mit e-Up Konfiguration gearbeitet wurde. 
+Die tut auch, aber nur unter speziellen Bedingungen, die unpraktisch sind, weil man sich dazu mit der CarScanner App und eingeschalteter Zündung mit dem Meatpi WiCan Dongle verbinden darf, um den Sensor "state" zu filtern. Das reicht schon, dann erscheinen nach und nach für 3 Sensoren mit "state" die Messwerte in der App und ab der Sekunde auch der SOC des Autos im mqtt explorer, dann im HA Sensor und schließlich auch im EVCC Sensor. 
 
 ### LADEPUNKT MIT 1 FAHRZEUG VORBELEGEN / VERKNÜPFEN
 Wenn man nur 1 Fahrzeug hat, so bietet es sich an, den Ladepunkt mit dem Fahrzeug zu verknüpfen, was hier in der Zeile vehicle: vw geschieht:
@@ -465,9 +462,19 @@ Wenn man nur 1 Fahrzeug hat, so bietet es sich an, den Ladepunkt mit dem Fahrzeu
 
 `  phases: 3 # electrical connection (normal charger: default 3 for 3 phase, 1p3p charger: 0 for "auto" or 1/3 for fixed phases)`
 
-`  minCurrent: 6 # minimum charge current (default 6A)`
+`  enable:`
 
-`  maxCurrent: 16 # maximum charge current (default 16A)`
+`    delay: 1m`
+
+`    threshold: -800 # laden, sobald 1 Minute lang min 8.000 W eingespeist worden sind`
+
+`  disable:`
+
+`    delay: 10m`
+
+`    threshold: 1000 # laden beenden, wenn 10 Minuten lang mehr als 1.000 W Netzstrom bezogen wurden`
+
+Die letzten 6 Zeilen sind neu und beschreiben die Bedingungen, ab wann mit minimaler Ladeleistung geladen werden soll und auch bis wann. 
 
 ### BATTERIEGRÖßE
 Die Batteriegröße hinzufügen durch anfügen der letzten Zeile "capacity: 14.0" beim Batteriewechselrichter, der an der Zeile "usage: battery" zu erkennen ist, wenn man mehrere WR oder Zähler eingerichtet haben sollte.
@@ -533,6 +540,48 @@ Die 2 Zeilen, die auf type: fixed folgen, ersetzen mit diesen Tibber Zeilen
 `    type: tibber`
 
 `    token: "12345 = 43 Zeichen langer token ohne die Anführungszeichen"`
+
+
+An der Stelle fehlt dann noch für SOC Übermittlung vom Fahrzeug die mqtt Integration
+
+`# mqtt message broker`
+
+`mqtt:`
+
+`  broker: 192.168.178.2:1883 # MQTT-Broker & Port`
+
+`  topic: evcc # alles wird im MQTT Explorer unter TOPIC EVCC erscheinen`
+
+`  user: username`
+
+`  password: password`
+
+Der Vollständigkeit halber auch noch die Site Sektion.
+
+`site:`
+
+`  title: Zuhaus`
+
+`  meters:`
+
+`    grid: grid1`
+
+`    pv: pv2`
+
+`    battery:`
+
+`      - battery3`
+
+`  residualPower: 111`
+
+Diese beschreibt das Zusammenspiel der Zähler 
+Der Parameter "residualPower" wiederum zeigt die Leistung an, die man als Abstand zur Nulleinspeisung hält. Es ist eine Art "Grundlast", die der Batteriewechselrichter immer on top vom Saldo am Netzübergabepunkt erzeugt, um bei Schwankungen gegen die Trägheit gewappnet zu sein. Springt ein Kühlschrank an, so werden fix 100 Watt gebraucht, von denen der Wechselrichter erst nachträglich und über Zähler am Netzübergabepunkt erfährt, also etwas zeitversetzt und dann seine Leistung hochfahren darf. Wenn man aber immer 111 Watt mehr erzeugt, als aktuell in der Nacht für Nulleinspeisung erforderlich sind, dann wird dieser Fall des Kühlschranks, der anspringt, dadurch abgefangen, also durch diese 111 W Reserve, die man so zwischen 100 und 300 W laut evcc Doku einstellen soll. Gibt eine weiterführende Erklärung auf evcc.io zu dem Thema.
+
+Wer wissen will , wie es bei ihm mit dem Delay aussieht, der brauch eine WLAN Camera am Übergabezähler und schaut auf seinem Smartphone den Live Feed an. 
+Dort sieht man dann -400W vom Zähler. Und genau die Zahl findet man so 1 Sekunde später auch im Display vom SPH Wechselrichter. Der SPH 4600 holt sich grob gesagt minütlich vom eastron SDM630 via modbus Daten ab und die werden im Display des SPH dann auch aktulalisiert. Nimmt man nun 2 Sekunden Verarbeitungszeit und 3 Sekunden Regelzeit an, dann fehlen beim Kühlschrank ohne ResidualPower Puffer für 5 Sekunden vielleicht 100Watt . Passiert das 6x die h und 24x am Tag, sind es 30 Sekunden x 24 x 100 W bzw 12 Minuten x 100W bzw. 0,2 h x 100W = 20 Wh die mehr vom Netz gezogen würden. Hat man davon eine Reihe von Geräten wie Kühltruhen etc. dann summiert sich das mit all den anderen Einschaltungen. Mikrowelle mit 1500W einschalten und 5 Sekunden REgelzeit, dann sind das bei 12x / Tag x 5 Sek. in der Familie fix 1 Min / Tag x 1500 W = 25 Wh. 
+Viele Einschaltvorgänge lassen das halt ansteigen. Hier im Generationenhaus summiert sich das ganz schön. "111" bzw. 111 W war die 1. Lösung aufgrund der Tatsache, dass die 3 oder 4 Kühlgeräte im Haus jeweils knapp unter 100W liegen, wenn sie anlaufen und die Verbraucher sind, die häufig eingeschaltet werden. Man kann mit dem Prinzip schlecht große Verbraucher wie Wasserkocher abfangen, denn dann müsste man 1000W mehr einspeisen als aktuell verbraucht wird und das 247 = 24 kWh. Diese 111 erhöhen die Einspeiseleistung aus der Batterie um 111 W und das 247 und damit grob 2,66 kWh am Tag, wobei meist nur in wenigen Sekunden der Fremdbezug verringert wird, den 5 Sekunden nach einschalten einer Last im schlimmsten Fall. Also Vorsicht an der Stelle.
+Bei 14 kWh immer 2,66 kWh mehr als an sich nötig raushauen, das sind am Ende fast 20%. Man mag zwar beim Einschalten die Spitzen kappen und abdecken können, wäre aber blöd, wenn der AKku dann schon in der Nacht um 4 Uhr leer wäre und zum Frühstück teurer Fremdbezug ins Haus käme. 
+Wenn dann von 4 bis 8 Uhr 400W gebraucht werden, sind das 1,6 kWh teils zum teuren Tarif am Morgen, während man bei den verlorenen 2,66 kWh vielleicht nur 0,8 kWh sparen konnte. Also Vorsicht an der Stelle und immer an die 111 W im 247 Einsatz denken. Ist der Akku morgens leer und muss Fremdbezug her, dann im Zweifel Residual Power als erstes senken.  
 
 
 Weitere nützliche Befehle
