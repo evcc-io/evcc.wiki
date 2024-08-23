@@ -10,7 +10,8 @@
 * Seat Mii electric (36 kWh Akku, 2-phasiges Laden)
 * evcc kann den Ladezustand und die geschätzte, verbleibende Reichweite anzeigen. Damit das funktioniert, musste ich mich einmal auf der Seite von Cupra mit meinen Seat Connect Daten anmelden und den Datenschutzbestimmungen und AGBs zustimmen. Seitdem läuft es völlig reibungslos.
 ### Shelly Pro3EM 
-* weiss noch nicht genau, wofür ich ihn jetzt benutze - ich hatte ihn eigentlich für eine Steuerung Marke Eigenbau gedacht, nachdem ich mit der Hardy Barth Steuerung nicht zufrieden war und bevor ich evcc gefunden hatte. Die Leute bei Hardy Barth haben aber einen sehr guten Kundenservice!
+* ich weiss noch nicht genau, wofür ich ihn jetzt benutze - ich hatte ihn eigentlich für eine Steuerung Marke Eigenbau gedacht, nachdem ich mit der Hardy Barth Steuerung nicht zufrieden war und bevor ich evcc gefunden hatte. 
+Die Leute bei Hardy Barth haben aber einen sehr guten und hilfsbereiten Kundenservice!
 
 ## Usecases
 * PV-Überschussladen
@@ -18,7 +19,7 @@
 * Spaß am Strom produzieren (und gutes Gewissen beim selber verbrauchen:-)
 
 ## weitere Planung:
-Da wir auch die Nachmittags-/Abendsonne nutzen wollen (kommen häufig erst Nachtmittags bzw. Abends von der Arbeit nach Hause) und eine Insellösung wollten, ist derzeit eine Erweiterung in Arbeit. Es sind bereits die Module für weitere 7 kW auf der Westseite des Daches installiert, es fehlt noch der Anschluß. Betellt ist ein neuer Wechselrichter (Sungrow SH 10 RT für eine Insellösung) sowie ein neuer Akku (Sungrow SB 9,6). Sollte beides auch mit evcc zusammenarbeiten...
+Da wir auch die Nachmittags-/Abendsonne nutzen wollen (kommen häufig erst Nachtmittags bzw. Abends von der Arbeit nach Hause) und eine Insellösung wollten, ist derzeit eine Erweiterung in Arbeit. Es sind bereits die Module für weitere 7 kW auf der Westseite des Daches installiert, es fehlt noch der Anschluß. Bestellt ist ein neuer Wechselrichter (Sungrow SH 10 RT für eine Insellösung) sowie ein neuer Akku (Sungrow SB 9,6). Sollte beides auch mit evcc zusammenarbeiten...
 
 
 ### Meine Konfiguration evcc.yaml
