@@ -25,7 +25,6 @@ Das geht relativ einfach:
 
 Das schaut dann so aus:
 
-
 Ich habe mir dazu das Template huawei-dongle-powersensor angeschaut. Die Adresse 37113 ist Import/Export und was beim Erzeuger ein Export ist, ist bei mir ein Import. Ich habe daher die Scale von -1 auf +1 geändert.
 
 Kleine Sidenote: evcc ist hier etwas stur. Wenn ich die YAML Datei geändert habe, hat es ein paar Neustarts, Browser Neustart, etwas Vodoo und einen gelegentlichen Regentanz benötigt bis sich die Änderung ausgewirkt hat. Das hat mich etwas zur Verzweiflung gebracht. Hier bitte also etwas Geduld mitnehmen.
