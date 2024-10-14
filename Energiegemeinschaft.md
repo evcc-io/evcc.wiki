@@ -1,5 +1,5 @@
 In diesem Beitrag möchte ich grob erklären, wie ich es geschafft habe mein Auto mittels des Überschusses aus einer Energiegemeinschaft zu laden. Es gibt mehrere Wege dies zu tun. Manche werden wohl technisch ausgereifter sein. Ich hab mir halt mit Freund Google und Hilfe aus dem Forum das zusammen gebastelt.
-Auch möchte ich hier nicht erklären wie eine [Energiegemeinschaft](https://energiegemeinschaften.gv.at) gegründet wird. Eines sei aber noch erwähnt: Es gibt unterschiedliche Methoden der Stromaufteilung (dynamisch und statisch). Ich habe in meinem Fall eine statische Methode und hier auch den einfachsten Fall, mit einem Erzeuger und einem Teilnehmer.
+Auch möchte ich hier __nicht__ erklären wie eine [Energiegemeinschaft](https://energiegemeinschaften.gv.at) gegründet wird. Eines sei aber noch erwähnt: Es gibt unterschiedliche Methoden der Stromaufteilung (dynamisch und statisch). Ich habe in meinem Fall die statische Methode und hier auch den einfachsten Fall, mit einem Erzeuger und einem Teilnehmer.
 
 # Die Hardware:
 * Die PV Anlage hat einen Huawei SUN2000 Wechselrichter mit WLAN Dongle
