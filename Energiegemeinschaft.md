@@ -11,7 +11,7 @@ Auch möchte ich hier __nicht__ erklären wie eine Energiegemeinschaft gegründe
 * Beim Erzeuger gibt es noch einen Raspberry Pi 4 (für VPN und dynamischen DNS).
 
 # Das Netzwerk
-Im Normalfall hat man alle für evcc notwendigen Komponenten im Haus bzw. im Netzwerk. Dies ist bei einer Energiegemeinschaft nicht der Fall. Darum muss man irgendwie dafür sorgen, dass das lokale evcc diese Daten bekommt. In diesem Fall wurde es mittels VPN gelöst.
+Im Normalfall hat man alle für evcc notwendigen Komponenten im Haus bzw. im Netzwerk. Dies ist bei einer Energiegemeinschaft nicht der Fall. Darum muss man irgendwie dafür sorgen, dass das evcc beim Abnehmer diese Daten bekommt. In diesem Fall wurde es mittels VPN gelöst.
 Das schaut dann vereinfacht so aus:
 
 ![evcc_vpn](https://github.com/user-attachments/assets/6f5eea3d-27a4-47aa-ac6d-6a62cf3268d0)
