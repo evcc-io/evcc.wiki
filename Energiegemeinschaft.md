@@ -25,6 +25,23 @@ Das geht relativ einfach:
 
 Das schaut dann so aus:
 
+```
+meters:
+- name: virtual_PV
+  type: custom
+  power:
+    source: modbus
+    id: 1
+    uri: 192.168.3.12:502
+    timeout: 15s
+    connectdelay: 1s
+    register:
+      address: 37113 # Grid import export power
+      type: holding
+      decode: int32nan
+    scale: 1 #im Template ist -1, das wurde auf +1 geändert
+```
+
 Ich habe mir dazu das Template huawei-dongle-powersensor angeschaut. Die Adresse 37113 ist Import/Export und was beim Erzeuger ein Export ist, ist bei mir ein Import. Ich habe daher die Scale von -1 auf +1 geändert.
 
 Kleine Sidenote: evcc ist hier etwas stur. Wenn ich die YAML Datei geändert habe, hat es ein paar Neustarts, Browser Neustart, etwas Vodoo und einen gelegentlichen Regentanz benötigt bis sich die Änderung ausgewirkt hat. Das hat mich etwas zur Verzweiflung gebracht. Hier bitte also etwas Geduld mitnehmen.
