@@ -63,6 +63,7 @@ meters:
   power:
     source: calc
     add:
+
       #Shelly
     - source: http
       uri: http://192.168.0.10/rpc/EM.GetStatus?id=0
