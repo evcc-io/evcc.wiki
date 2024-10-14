@@ -5,7 +5,7 @@ Auch möchte ich hier __nicht__ erklären wie eine Energiegemeinschaft gegründe
 # Die Hardware:
 * Der Erzeuger hat einen Huawei SUN2000 Wechselrichter mit WLAN Dongle
 * Die Wallbox ist eine go-e Charger Gemini
-* Der Abnehmer hat einen Smart Meter vom Netzbetreiber, ich habe aber einen Shelly Pro3EM zusätzlich installiert
+* Der Abnehmer hat einen Smart Meter vom Netzbetreiber, ws wurde aber noch einen Shelly Pro3EM zusätzlich installiert
 * evcc läuft auf einem Raspberry Pi 5 in einem Docker Container
 * Beim Erzeuger gibt es noch einen Raspberry Pi 4 (für VPN und dynamischen DNS).
 
