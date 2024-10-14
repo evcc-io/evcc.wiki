@@ -3,14 +3,14 @@ In diesem Beitrag möchte ich grob erklären, wie ich es geschafft habe mein Aut
 
 Auch möchte ich hier __nicht__ erklären wie eine Energiegemeinschaft gegründet wird. Eines sei aber noch erwähnt: Es gibt unterschiedliche Methoden der Stromaufteilung (dynamisch und statisch). Ich habe in meinem Fall die statische Methode und hier auch den einfachsten Fall, mit einem Erzeuger und einem Teilnehmer.
 
-# Die Hardware:
+# Die Hardware
 * Der Erzeuger hat einen Huawei SUN2000 Wechselrichter mit WLAN Dongle
 * Die Wallbox ist eine go-e Charger Gemini
 * Der Abnehmer hat einen Smart Meter vom Netzbetreiber, es wurde aber noch einen Shelly Pro3EM zusätzlich installiert
 * evcc läuft auf einem Raspberry Pi 5 in einem Docker Container
 * Beim Erzeuger gibt es noch einen Raspberry Pi 4 (für VPN und dynamischen DNS).
 
-# Das Netzwerk:
+# Das Netzwerk
 Im Normalfall hat man alle für evcc notwendigen Komponenten im Haus bzw. im Netzwerk. Dies ist bei einer Energiegemeinschaft nicht der Fall. Darum muss man irgendwie dafür sorgen, dass das lokale evcc diese Daten bekommt. In diesem Fall wurde es mittels VPN gelöst.
 Das schaut dann vereinfacht so aus:
 
@@ -19,7 +19,7 @@ Das schaut dann vereinfacht so aus:
 Die VPN-Verbindung wird mittels [WireGuard](https://www.wireguard.com/) hergestellt. Daher wird beim Erzeuger auch einen Raspberry Pi benötigt.
 Damit beide Raspberry Pi mit einem Namen erreichbar sind, wird [Duck DNS](https://www.duckdns.org) verwendet.
 
-# Die virtuelle PV-Anlage:
+# Die virtuelle PV-Anlage
 Da der Abnehmer keine PV-Anlage hat, muss man sich diese zusammenbauen.
 Das geht relativ einfach:
 
@@ -48,7 +48,7 @@ Ich habe mir dazu das Template huawei-dongle-powersensor angeschaut. Die Adresse
 
 Kleine Sidenote: evcc ist hier etwas stur. Wenn ich die YAML Datei geändert habe, hat es ein paar Neustarts, Browser Neustart, etwas Vodoo und einen gelegentlichen Regentanz benötigt bis sich die Änderung ausgewirkt hat. Das hat mich etwas zur Verzweiflung gebracht. Hier bitte also etwas Geduld mitnehmen.
 
-# Das virtuelle Grid beim Abnehmer
+#Das virtuelle Grid beim Abnehmer
 
 In meinem Fall habe ich noch eine Spezialkonstruktion, da der Shelly an der falschen Stelle im Stromnetz montiert worden ist und die Wallbox nicht mit misst:
 
@@ -99,7 +99,7 @@ Das Calc-Plugin hat mir sehr viel Kopfzerbrechen gemacht, da eben die Ergebnisse
 
 Mein Dank geht auch noch an [VolkerK62](https://github.com/VolkerK62), der mir dabei richtig unter die Arme gegriffen hat.
 
-# Die Site
+#Die Site
 
 Zur Vollständigkeit noch die site-Konfiguration in der YAML-Datei:
 ```
