@@ -99,7 +99,7 @@ Wenn der Erzeuger einen Netzbezug hat, dann liefert der Wert einen negativen Wer
 
 Das Calc-Plugin hat mir sehr viel Kopfzerbrechen gemacht, da eben die Ergebnisse etwas auf sich warten haben lassen bzw. bis ich den Dreh raus hatte, was alles neu gestartet werden muss bis ich im Browser die richtigen Ergebnisse sehe.
 
-Mein Dank geht auch noch an @github.com/VolkerK62, der mir dabei richtig unter die Arme gegriffen hat.
+Mein Dank geht auch noch an @github/VolkerK62, der mir dabei richtig unter die Arme gegriffen hat.
 
 # Die Site
 
