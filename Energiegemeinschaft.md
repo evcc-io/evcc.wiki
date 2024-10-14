@@ -5,21 +5,21 @@ Auch möchte ich hier __nicht__ erklären wie eine Energiegemeinschaft gegründe
 # Die Hardware:
 * Der Erzeuger hat einen Huawei SUN2000 Wechselrichter mit WLAN Dongle
 * Die Wallbox ist eine go-e Charger Gemini
-* Der Abnehmer hat einen Smart Meter vom Netzbetreiber, ws wurde aber noch einen Shelly Pro3EM zusätzlich installiert
+* Der Abnehmer hat einen Smart Meter vom Netzbetreiber, es wurde aber noch einen Shelly Pro3EM zusätzlich installiert
 * evcc läuft auf einem Raspberry Pi 5 in einem Docker Container
 * Beim Erzeuger gibt es noch einen Raspberry Pi 4 (für VPN und dynamischen DNS).
 
 # Das Netzwerk:
-Im Normalfall hat man alle für evcc notwendigen Komponenten im Haus bzw. im Netzwerk. Dies ist bei einer Energiegemeinschaft nicht der Fall. Darum muss man irgendwie dafür sorgen, dass das lokale evcc diese Daten bekommt. Ich habe das mittels VPN gelöst.
+Im Normalfall hat man alle für evcc notwendigen Komponenten im Haus bzw. im Netzwerk. Dies ist bei einer Energiegemeinschaft nicht der Fall. Darum muss man irgendwie dafür sorgen, dass das lokale evcc diese Daten bekommt. In diesem Fall wurde es mittels VPN gelöst.
 Das schaut dann vereinfacht so aus:
 
 ![evcc_vpn](https://github.com/user-attachments/assets/6f5eea3d-27a4-47aa-ac6d-6a62cf3268d0)
 
-Die VPN-Verbindung stelle ich mittels [WireGuard](https://www.wireguard.com/) her. Daher brauche ich beim Erzeuger auch einen Raspberry Pi.
-Damit beide Raspberry Pi mit einem Namen erreichbar sind verwende ich [Duck DNS](https://www.duckdns.org).
+Die VPN-Verbindung wird mittels [WireGuard](https://www.wireguard.com/) hergestellt. Daher wird beim Erzeuger auch einen Raspberry Pi benötigt.
+Damit beide Raspberry Pi mit einem Namen erreichbar sind, wird [Duck DNS](https://www.duckdns.org) verwendet.
 
 # Die virtuelle PV-Anlage:
-Das der Abnehmer keine PV-Anlage hat, muss man sich diese zusammenbauen.
+Da der Abnehmer keine PV-Anlage hat, muss man sich diese zusammenbauen.
 Das geht relativ einfach:
 
 `Import/Export Erzeuger * -1 = Import/Export Abnehmer`
@@ -43,27 +43,7 @@ meters:
     scale: 1 #im Template ist -1, das wurde auf +1 geändert
 ```
 
-Ich habe mir dazu das Template huawei-dongle-powersensor angeschaut. Die Adresse 37113 ist Import/Export und was beim Erzeuger ein Export ist, ist bei mir ein Import. Ich habe daher die Scale von -1 auf +1 geändert.
-
-Kleine Sidenote: evcc ist hier etwas stur. Wenn ich die YAML Datei geändert habe, hat es ein paar Neustarts, Browser Neustart, etwas Vodoo und einen gelegentlichen Regentanz benötigt bis sich die Änderung ausgewirkt hat. Das hat mich etwas zur Verzweiflung gebracht. Hier bitte also etwas Geduld mitnehmen.
-
-```
-meters:
- -name: virtual_PV
-  type: custom
-  power:
-    source: modbus
-    id: 1
-    uri: 192.168.3.12:502
-    timeout: 15s
-    connectdelay: 1s
-    register:
-      address: 37113 # Grid import export power
-      type: holding
-      decode: int32nan
-    scale: 1 #im Template ist -1, das wurde auf +1 geändert
-```
-Ich habe mir dazu das Template huawei-dongle-powersensor angeschaut. Die Adresse 37113 ist Import/Export und was beim Erzeuger ein Export ist, ist bei mir ein Import. Ich habe daher die Scale von -1 auf +1 geändert.
+Ich habe mir dazu das Template huawei-dongle-powersensor angeschaut. Die Adresse 37113 ist Import/Export und was beim Erzeuger ein Export ist, ist bei Abnehmer ein Import. Daher wurde die Scale von -1 auf +1 geändert.
 
 Kleine Sidenote: evcc ist hier etwas stur. Wenn ich die YAML Datei geändert habe, hat es ein paar Neustarts, Browser Neustart, etwas Vodoo und einen gelegentlichen Regentanz benötigt bis sich die Änderung ausgewirkt hat. Das hat mich etwas zur Verzweiflung gebracht. Hier bitte also etwas Geduld mitnehmen.
 
