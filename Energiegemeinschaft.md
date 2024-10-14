@@ -3,11 +3,11 @@ In diesem Beitrag möchte ich grob erklären, wie ich es geschafft habe mein Aut
 Auch möchte ich hier __nicht__ erklären wie eine Energiegemeinschaft gegründet wird. Eines sei aber noch erwähnt: Es gibt unterschiedliche Methoden der Stromaufteilung (dynamisch und statisch). Ich habe in meinem Fall die statische Methode und hier auch den einfachsten Fall, mit einem Erzeuger und einem Teilnehmer.
 
 # Die Hardware:
-* Die PV Anlage hat einen Huawei SUN2000 Wechselrichter mit WLAN Dongle
-* Ich benutze einen go-e Charger Gemini
+* Der Erzeuger hat einen Huawei SUN2000 Wechselrichter mit WLAN Dongle
+* Die Wallbox ist eine go-e Charger Gemini
 * Der Abnehmer hat einen Smart Meter vom Netzbetreiber, ich habe aber einen Shelly Pro3EM zusätzlich installiert
 * evcc läuft auf einem Raspberry Pi 5 in einem Docker Container
-* Beim Erzeuger habe ich einen Raspberry Pi 4 (für VPN und dynamischen DNS).
+* Beim Erzeuger gibt es noch einen Raspberry Pi 4 (für VPN und dynamischen DNS).
 
 # Das Netzwerk:
 Im Normalfall hat man alle für evcc notwendigen Komponenten im Haus bzw. im Netzwerk. Dies ist bei einer Energiegemeinschaft nicht der Fall. Darum muss man irgendwie dafür sorgen, dass das lokale evcc diese Daten bekommt. Ich habe das mittels VPN gelöst.
