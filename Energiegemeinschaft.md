@@ -48,7 +48,7 @@ Ich habe mir dazu das Template huawei-dongle-powersensor angeschaut. Die Adresse
 
 Kleine Sidenote: evcc ist hier etwas stur. Wenn ich die YAML Datei geändert habe, hat es ein paar Neustarts, Browser Neustart, etwas Vodoo und einen gelegentlichen Regentanz benötigt bis sich die Änderung ausgewirkt hat. Das hat mich etwas zur Verzweiflung gebracht. Hier bitte also etwas Geduld mitnehmen.
 
-#Das virtuelle Grid beim Abnehmer
+# Das virtuelle Grid beim Abnehmer
 
 In meinem Fall habe ich noch eine Spezialkonstruktion, da der Shelly an der falschen Stelle im Stromnetz montiert worden ist und die Wallbox nicht mit misst:
 
@@ -99,8 +99,7 @@ Das Calc-Plugin hat mir sehr viel Kopfzerbrechen gemacht, da eben die Ergebnisse
 
 Mein Dank geht auch noch an [VolkerK62](https://github.com/VolkerK62), der mir dabei richtig unter die Arme gegriffen hat.
 
-#Die Site
-
+# Die Site
 Zur Vollständigkeit noch die site-Konfiguration in der YAML-Datei:
 ```
 site:
