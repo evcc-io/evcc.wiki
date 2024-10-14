@@ -86,13 +86,13 @@ meters:
         decode: int32nan
       scale: -1
 ```
-Shelly stellt einen [API Call](https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/EM/#emgetstatus) zur Verfügung, der ein JSON liefert. Den hole ich mittels dem http-Plugin und lese dann über die jq-Abfrage das Element „total_act_power“.
+Shelly stellt einen [API Call](https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/EM/#emgetstatus) zur Verfügung, der ein JSON liefert. Der wird mittels dem http-Plugin gelesen und dann wird über die jq-Abfrage das Element „total_act_power“ abgefragt.
 
-go-e bietet ebenfalls eine [Status API Call](https://github.com/goecharger/go-eCharger-API-v2/blob/main/http-de.md) mit einem JSON an. Da hole ich mir das 11te Feld aus dem [Element](https://github.com/goecharger/go-eCharger-API-v2/blob/main/apikeys-de.md) „nrg“.
+go-e bietet ebenfalls eine [Status API Call](https://github.com/goecharger/go-eCharger-API-v2/blob/main/http-de.md) mit einem JSON an. Hier wird das 11te Feld aus dem [Element](https://github.com/goecharger/go-eCharger-API-v2/blob/main/apikeys-de.md) „nrg“ benötigt.
 
-Und last but not least brauche ich nochmal die Import/Export-Daten der Erzeugungsanlage.
+Und last but not least nochmal die Import/Export-Daten der Erzeugungsanlage.
 
-Wenn der Erzeuger einen Netzbezug hat, dann liefert der Wert einen negativen Wert. evcc erzeugt dann eine Warnung und wandelt den Wert in 0 um, was dann auch wieder in Ordnung ist.
+Wenn der Erzeuger einen Netzbezug hat, dann liefert der Wert einen negativen Wert. evcc erzeugt dann eine Warnung und wandelt den Wert in 0 um, was auch wieder in Ordnung ist.
 
 Das Calc-Plugin hat mir sehr viel Kopfzerbrechen gemacht, da eben die Ergebnisse etwas auf sich warten haben lassen bzw. bis ich den Dreh raus hatte, was alles neu gestartet werden muss bis ich im Browser die richtigen Ergebnisse sehe.
 
