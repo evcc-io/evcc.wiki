@@ -26,8 +26,7 @@ Das geht relativ einfach:
 `Import/Export Erzeuger * -1 = Import/Export Abnehmer`
 
 Das schaut dann so aus:
-
-```
+```yaml
 meters:
 - name: virtual_PV
   type: custom
@@ -55,7 +54,7 @@ In meinem Fall habe ich noch eine Spezialkonstruktion, da der Shelly an der fals
 `Verbrauch Abnehmer + Verbrauch Wallbox + Import/Export Erzeuger = Import/Export Abnehmer`
 
 Das schaut dann in der YAML Datei so aus:
-```
+```yaml
 meters:
  …
 - name: grid_wohnung
@@ -102,7 +101,7 @@ Mein Dank geht auch noch an [VolkerK62](https://github.com/VolkerK62), der mir d
 
 # Die Site
 Zur Vollständigkeit noch die site-Konfiguration in der YAML-Datei:
-```
+```yaml
 site:
   title: meine PV
   meters:
