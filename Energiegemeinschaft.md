@@ -12,6 +12,8 @@ Auch möchte ich hier nicht erklären wie eine [Energiegemeinschaft](https://ene
 Im Normalfall hat man alle für evcc notwendigen Komponenten im Haus bzw. im Netzwerk. Dies ist bei einer Energiegemeinschaft nicht der Fall. Darum muss man irgendwie dafür sorgen, dass das lokale evcc diese Daten bekommt. Ich habe das mittels VPN gelöst.
 Das schaut dann vereinfacht so aus:
 
+![evcc_vpn](https://github.com/user-attachments/assets/6f5eea3d-27a4-47aa-ac6d-6a62cf3268d0)
+
 Die VPN-Verbindung stelle ich mittels [WireGuard](https://www.wireguard.com/) her. Daher brauche ich beim Erzeuger auch einen Raspberry Pi.
 Damit beide Raspberry Pi mit einem Namen erreichbar sind verwende ich [Duck DNS](https://www.duckdns.org).
 
