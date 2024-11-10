@@ -45,6 +45,7 @@ Wenn der Trigger aktiv ist, setzt ioBroker „BWs“ auf einen erprobten Wert, d
 ![Bildschirmfoto 2024-11-10 um 10 57 18](https://github.com/user-attachments/assets/2fdde0bd-a818-4ab6-835e-e871488f779c)
 
 ![Bildschirmfoto 2024-11-10 um 10 57 45](https://github.com/user-attachments/assets/14452ba5-611b-42db-a8ad-9f074f128c16)
+_Ja, der Anlagenzustand kommt als Strings „Bereitschaft“, „Heizung“ und „Warmwasser“ über die Schnittstelle...._
 
 ![Bildschirmfoto 2024-11-10 um 11 10 52](https://github.com/user-attachments/assets/419578ec-5178-447c-a08f-44fc3df60702)
 
