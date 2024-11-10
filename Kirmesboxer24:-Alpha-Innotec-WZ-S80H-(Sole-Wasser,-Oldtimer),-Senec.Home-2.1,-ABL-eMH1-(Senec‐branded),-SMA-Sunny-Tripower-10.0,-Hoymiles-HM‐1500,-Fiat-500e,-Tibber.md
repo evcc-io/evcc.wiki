@@ -16,7 +16,7 @@ Mit den Empfehlungen aus dem EVCC-Konfigurator in der Shell lief die Einrichtung
 
 Ein Problem blieb: Die Stellantis-Cloud, über die unser Fiat verbunden ist, ist ähnlich träge wie die VW-Cloud, die wir vom e-Up! kennen. Das führt dazu, dass die Fahrzeugerkennung Zeit braucht. Daher bleibt die Wallbox standardmäßig auf „off“, um nicht minutenlang mit maximaler Leistung zu laden, während das Auto erkannt wird. Das eigenwillige Konzept der Fiat-Ladestufen, die nur über die App eingestellt werden können, ist eine Geschichte für sich – gerne erzähle ich bei Interesse mehr dazu.
 
-# Wärmepumpe
+# Oldtimer-Wärmepumpe mit ioBroker
 Unsere Alpha Innotec WZ S80H, Baujahr 2006, ist sogar älter als das Haus und wurde ohne externe Steuerungsmöglichkeit gebaut. Nach vielen Anfragen an den Hersteller, Technikergesprächen und Websuchen war ich überzeugt, dass da nichts zu machen ist. Ein entscheidender Hinweis kam aus Marcus Jaschens Wochenrückblick 2023-45 (https://www.marcusjaschen.de/blog/2023/2023-45/), in dem er beschrieb, wie er Daten aus seiner Wärmepumpe ausliest – ein echter Augenöffner. Eine Recherche in diese Richtung zeigte, dass die Steuerplatine Luxtronik 1 doch in moderne Systeme eingebunden werden kann.
 
 Ich entschied mich für die Anbindung der seriellen Wartungsschnittstelle per RS232 zu Ethernet an den ioBroker, der hier sowieso schon ein wichtiger Bestandteil der Haustechnik ist. Es gibt auch eine ESPHome-Anbindung, die mit Home Assistant hätte funktionieren können, jedoch zu der Zeit nur lesend, nicht schreibend.
