@@ -52,18 +52,7 @@ Ich bin noch dabei herauszufinden, ob ich die Funktionen „enable:“ und „en
 # config.yaml
 Die YAML ist ein Mix aus der Grundkonfig und verschiedenen Umsetzungen hier aus der Doku, die ich an meine Bedürfnisse angepasst habe. 
 
-[main  ] INFO 2024/11/10 18:21:01 evcc 0.131.4
-[main  ] INFO 2024/11/10 18:21:01 using config file: /etc/evcc.yaml
-[db    ] INFO 2024/11/10 18:21:01 using sqlite database: /home/guido/.evcc/evcc.db
-[mqtt  ] INFO 2024/11/10 18:21:01 connecting evcc-1019162638 at tcp://192.168.2.112:1883
-[mqtt  ] DEBUG 2024/11/10 18:21:01 tcp://192.168.2.112:1883 connected
-[lp-2  ] DEBUG 2024/11/10 18:21:03 charge total import: 81.442kWh
-[lp-3  ] DEBUG 2024/11/10 18:21:03 charge total import: 56.223kWh
-[lp-4  ] DEBUG 2024/11/10 18:21:03 charge total import: 3.992kWh
-
-Konfiguration (/etc/evcc.yaml):
-
-`
+```yaml
 # open evcc at http://evcc.local:7070
 network:
   schema: http
@@ -261,7 +250,7 @@ mqtt:
 
 
 Version: `0.131.4`
-`
+```
 
 
 # Danksagungen
