@@ -1,5 +1,6 @@
 # Die Ausgangslage
 Als wir 2020 unsere Wohnimmobilie von 2007 kauften, waren wir froh über die eingebaute Erdwärmepumpe, die seit der Erbauung im Haus werkelt. Sie ist jedoch schon ein bisschen angegraut und dem entsprechend „dumm“. Die genauen Mechanismen und Kriterien, die den Energieverbrauch beeinflussen, waren uns anfangs schleierhaft. Die Pumpe lief erratisch, aber bei einem fixen Stromtarif und ohne Solaranlage war das zunächst kein Thema – sie machte ihren Job.
+
 ![IMG_0312](https://github.com/user-attachments/assets/b67d778f-7840-4426-8794-ae92083e7e4d)
 
 Das änderte sich, als wir 2021 eine 10 kWp PV-Anlage mit einem SMA-Wechselrichter und einem Senec-Speicher installierten. Dazu kam eine Wallbox mit Senec-Logo, die eigentlich eine ABL ist. Der Senec-Speicher gehört zu der Generation, die für viele Probleme bekannt ist – wir warten gerade auf den Austausch gegen ein Modell mit LFP-Zellen.
@@ -34,13 +35,16 @@ Mit EVCC wird die Automatisierung durch den „enable:“-Befehl gestartet. Die 
 * evcc-maxcurrent (Int, wahrscheinlich verzichtbar)
 
 ![Bildschirmfoto 2024-11-10 um 19 07 30](https://github.com/user-attachments/assets/2c954c42-e382-40ba-9aef-6ab2babd8a1c)
+
 ![Bildschirmfoto 2024-11-10 um 10 40 38](https://github.com/user-attachments/assets/adee01b9-b840-4270-bea1-528bea3c11ed)
 
 
 Wenn der Trigger aktiv ist, setzt ioBroker „BWs“ auf einen erprobten Wert, der den Verdichter startet. Ein weiteres Skript setzt „AbwRLs“ bei Bedarf auf den Maximalwert, sodass der Verdichterbetrieb auch gleich zur Raumheizung genutzt wird. Da es keinen Pufferspeicher gibt, fungieren der Heizkreis und der Estrich als Wärmespeicher. Der Takt ist auf 60 Minuten begrenzt, dann werden die Parameter zurückgesetzt. EVCC schaltet die Wärmepumpe nach einer Stunde Netzbezug ebenfalls ab, was bisher aber mehr der Visualisierung dient. Die eigentliche Steuerung durch EVCC ist hier noch nicht implementiert.
 
 ![Bildschirmfoto 2024-11-10 um 10 57 18](https://github.com/user-attachments/assets/2fdde0bd-a818-4ab6-835e-e871488f779c)
+
 ![Bildschirmfoto 2024-11-10 um 10 57 45](https://github.com/user-attachments/assets/14452ba5-611b-42db-a8ad-9f074f128c16)
+
 ![Bildschirmfoto 2024-11-10 um 11 10 52](https://github.com/user-attachments/assets/419578ec-5178-447c-a08f-44fc3df60702)
 
 Ich bin noch dabei herauszufinden, ob ich die Funktionen „enable:“ und „enabled:“ optimal nutze und ob es hier noch elegantere Lösungen gibt.
@@ -48,203 +52,217 @@ Ich bin noch dabei herauszufinden, ob ich die Funktionen „enable:“ und „en
 # config.yaml
 Die YAML ist ein Mix aus der Grundkonfig und verschiedenen Umsetzungen hier aus der Doku, die ich an meine Bedürfnisse angepasst habe. 
 
-`# open evcc at http://evcc.local:7070`
-`network:`
-  `schema: http`
-  `host: evcc.local # .local suffix announces the hostname on MDNS`
-  `port: 7070`
+[main  ] INFO 2024/11/10 18:21:01 evcc 0.131.4
+[main  ] INFO 2024/11/10 18:21:01 using config file: /etc/evcc.yaml
+[db    ] INFO 2024/11/10 18:21:01 using sqlite database: /home/guido/.evcc/evcc.db
+[mqtt  ] INFO 2024/11/10 18:21:01 connecting evcc-1019162638 at tcp://192.168.2.112:1883
+[mqtt  ] DEBUG 2024/11/10 18:21:01 tcp://192.168.2.112:1883 connected
+[lp-2  ] DEBUG 2024/11/10 18:21:03 charge total import: 81.442kWh
+[lp-3  ] DEBUG 2024/11/10 18:21:03 charge total import: 56.223kWh
+[lp-4  ] DEBUG 2024/11/10 18:21:03 charge total import: 3.992kWh
 
-`log: debug`
-`levels:`
-  `cache: error`
+Konfiguration (/etc/evcc.yaml):
 
-`# unique installation id`
-`plant: *****`
+`
+# open evcc at http://evcc.local:7070
+network:
+  schema: http
+  host: evcc.local # .local suffix announces the hostname on MDNS
+  port: 7070
 
-`interval: 30s # control cycle interval`
+log: debug
+levels:
+  cache: error
 
-`sponsortoken: *****`
+# unique installation id
+plant: *****
 
-`# sponsors can set telemetry: true to enable anonymous data aggregation`
-`# see https://github.com/evcc-io/evcc/discussions/4554`
-`telemetry: true`
+interval: 30s # control cycle interval
 
-`meters:`
-`- type: template`
-  `template: senec-home `
-  `usage: grid  `
-  `host: 192.168.2.171  `
-  `schema: https  `
-  `name: grid1`
-`- type: template`
-  `template: senec-home `
-  `usage: pv  `
-  `host: 192.168.2.171  `
-  `schema: https  `
-  `name: pv2`
-`- type: template`
-  `template: senec-home `
-  `usage: battery  `
-  `host: 192.168.2.171  `
-  `schema: https  `
-  `capacity: 7`
-  `name: battery3`
-`- type: template`
-  `template: hoymiles-opendtu `
-  `usage: pv  `
-  `host: 192.168.2.96  `
-  `name: pv4`
-`- name: ShellyLuxTr`
-  `type: template`
-  `template: shelly-3em`
-  `usage: charge`
-  `host: 192.168.2.233`
+sponsortoken: *****
 
-`chargers:`
-`- type: template`
-  `template: abl `
-  `id: 1  `
-  `device: /dev/ttyUSB0  `
-  `baudrate: 38400  `
-  `comset: 8E1  `
-  `modbus: rs485serial  `
-  `name: wallbox5`
-`- name: LuxTr_Pwr`
-  `type: custom`
-  `icon: heater`
-  `features: `
-    `- integrateddevice`
-    `- heating`
-  `status: # charger status A..F`
-    `source: mqtt`
-    `topic: 0_userdata/0/Appliances/Heizung/evcc-status`
-  `enabled: # charger enabled state (true/false or 0/1)`
-    `source: mqtt`
-    `topic: 0_userdata/0/Appliances/Heizung/evcc-enabled`
-  `enable: # set charger enabled state (true/false or 0/1)`
-    `source: mqtt`
-    `topic: 0_userdata/0/Appliances/Heizung/evcc-enable`
-    `payload: 1`
-  `maxcurrent: # set charger max current (A)`
-    `source: mqtt`
-    `topic: 0_userdata/0/Appliances/Heizung/evcc-maxcurrent`
-`- name: Toploader`
-  `type: template`
-  `template: shelly`
-  `host: 192.168.2.208`
-`- name: Dishwasher`
-  `type: template`
-  `template: shelly`
-  `host: 192.168.2.230`
+# sponsors can set telemetry: true to enable anonymous data aggregation
+# see https://github.com/evcc-io/evcc/discussions/4554
+telemetry: true
 
-`loadpoints:`
-`- title: Wallbox`
-  `priority: 3`
-  `charger: wallbox5`
-  `mode: off`
-`- title: Luxtronik`
-  `priority: 2`
-  `vehicle: Heizung`
-  `charger: LuxTr_Pwr`
-  `meter: ShellyLuxTr`
-  `mode: pv`
-  `enable:`
-      `# einschalten, wenn 1 Minute lang mindestens 500 W Überschuss vorhanden ist`
-    `delay: 1m`
-    `threshold: -1500`
-  `disable:`
-      `# ausschalten, wenn 45 Minuten lang mehr als 1500 W aus dem Netz bezogen werden`
-    `delay: 60m`
-    `threshold: 1500`
-`- title: Waschen`
-  `priority: 1`
-  `charger: Toploader`
-  `vehicle: Waschen`
-  `mode: now`
-  `soc:`
-    `estimate: true`
-`- title: Geschirr`
-  `priority: 0`
-  `charger: Dishwasher`
-  `vehicle: Dishwasher`
-  `mode: now`
-  `soc:`
-    `estimate: true`
+meters:
+- type: template
+  template: senec-home 
+  usage: grid  
+  host: 192.168.2.171  
+  schema: https  
+  name: grid1
+- type: template
+  template: senec-home 
+  usage: pv  
+  host: 192.168.2.171  
+  schema: https  
+  name: pv2
+- type: template
+  template: senec-home 
+  usage: battery  
+  host: 192.168.2.171  
+  schema: https  
+  capacity: 7
+  name: battery3
+- type: template
+  template: hoymiles-opendtu 
+  usage: pv  
+  host: 192.168.2.96  
+  name: pv4
+- name: ShellyLuxTr
+  type: template
+  template: shelly-3em
+  usage: charge
+  host: 192.168.2.233
+
+chargers:
+- type: template
+  template: abl 
+  id: 1  
+  device: /dev/ttyUSB0  
+  baudrate: 38400  
+  comset: 8E1  
+  modbus: rs485serial  
+  name: wallbox5
+- name: LuxTr_Pwr
+  type: custom
+  icon: heater
+  features: 
+    - integrateddevice
+    - heating
+  status: # charger status A..F
+    source: mqtt
+    topic: 0_userdata/0/Appliances/Heizung/evcc-status
+  enabled: # charger enabled state (true/false or 0/1)
+    source: mqtt
+    topic: 0_userdata/0/Appliances/Heizung/evcc-enabled
+  enable: # set charger enabled state (true/false or 0/1)
+    source: mqtt
+    topic: 0_userdata/0/Appliances/Heizung/evcc-enable
+    payload: 1
+  maxcurrent: # set charger max current (A)
+    source: mqtt
+    topic: 0_userdata/0/Appliances/Heizung/evcc-maxcurrent
+- name: Toploader
+  type: template
+  template: shelly
+  host: 192.168.2.208
+- name: Dishwasher
+  type: template
+  template: shelly
+  host: 192.168.2.230
+
+loadpoints:
+- title: Wallbox
+  priority: 3
+  charger: wallbox5
+  mode: off
+- title: Luxtronik
+  priority: 2
+  vehicle: Heizung
+  charger: LuxTr_Pwr
+  meter: ShellyLuxTr
+  mode: pv
+  enable:
+      # einschalten, wenn 1 Minute lang mindestens 500 W Überschuss vorhanden ist
+    delay: 1m
+    threshold: -1500
+  disable:
+      # ausschalten, wenn 45 Minuten lang mehr als 1500 W aus dem Netz bezogen werden
+    delay: 60m
+    threshold: 1500
+- title: Waschen
+  priority: 1
+  charger: Toploader
+  vehicle: Waschen
+  mode: now
+  soc:
+    estimate: true
+- title: Geschirr
+  priority: 0
+  charger: Dishwasher
+  vehicle: Dishwasher
+  mode: now
+  soc:
+    estimate: true
   
 
-`site:`
-  `title: Schmiedestate`
-  `meters:`
-    `grid: grid1`
-    `pv:`
-    `- pv2`
-    `- pv4`
-    `battery:`
-    `- battery3`
-`#  residualpower: -100 # akzeptierter Netzbezug`
+site:
+  title: Schmiedestate
+  meters:
+    grid: grid1
+    pv:
+    - pv2
+    - pv4
+    battery:
+    - battery3
+#  residualpower: -100 # akzeptierter Netzbezug
 
-`vehicles:`
-`- type: template`
-  `template: fiat `
-  `title: Pio  `
-  `icon: car  `
-  `user: *****`
-  `password: *****`
-  `vin: *****`
-  `capacity: 42  `
-  `phases: 3  `
-  `cache: 15m  `
-  `pin: *****`
-  `mode: pv  `
-  `minCurrent: 6  `
-  `maxCurrent: 16  `
-  `welcomecharge: false  `
-  `name: ev1`
-`- name: Heizung`
-  `title: Heizung`
-  `icon: waterheater`
-  `type: custom`
-  `soc:           # SoC = Wassertemeratur`
-    `source: mqtt`
-    `topic: iobroker/luxtronik1/0/temperaturen/BWi`
-  `limitsoc:`
-    `source: mqtt`
-    `topic: 0_userdata/0/Appliances/Heizung/evcc-bws-fix`
-`- name: Waschen`
-  `type: custom`
-  `title: Toploader`
-  `icon: generic`
-  `capacity: 5`
-  `soc:`
-    `source: const`
-    `value: 0.1`
-`- name: Dishwasher`
-  `type: custom`
-  `title: Dishwasher`
-  `icon: generic`
-  `capacity: 5`
-  `soc:`
-    `source: const`
-    `value: 0.1`
-
-
-`tariffs:`
-  `grid:`
-    `type: template`
-    `template: tibber`
-    `token: *****`
-  `feedin:`
-    `type: fixed`
-    `price: 0.08 # [currency]/kWh`
-
-`mqtt:`
-  `broker: 192.168.2.112:1883`
-  `topic: evcc`
-  `user: *****`
-  `password: *****`
+vehicles:
+- type: template
+  template: fiat 
+  title: Pio  
+  icon: car  
+  user: *****
+  password: *****
+  vin: *****
+  capacity: 42  
+  phases: 3  
+  cache: 15m  
+  pin: *****
+  mode: pv  
+  minCurrent: 6  
+  maxCurrent: 16  
+  welcomecharge: false  
+  name: ev1
+- name: Heizung
+  title: Heizung
+  icon: waterheater
+  type: custom
+  soc:           # SoC = Wassertemeratur
+    source: mqtt
+    topic: iobroker/luxtronik1/0/temperaturen/BWi
+  limitsoc:
+    source: mqtt
+    topic: 0_userdata/0/Appliances/Heizung/evcc-bws-fix
+- name: Waschen
+  type: custom
+  title: Toploader
+  icon: generic
+  capacity: 5
+  soc:
+    source: const
+    value: 0.1
+- name: Dishwasher
+  type: custom
+  title: Dishwasher
+  icon: generic
+  capacity: 5
+  soc:
+    source: const
+    value: 0.1
 
 
-`Version: `0.131.4``
+tariffs:
+  grid:
+    type: template
+    template: tibber
+    token: *****
+  feedin:
+    type: fixed
+    price: 0.08 # [currency]/kWh
+
+mqtt:
+  broker: 192.168.2.112:1883
+  topic: evcc
+  user: *****
+  password: *****
+
+
+Version: `0.131.4`
+`
+
 
 # Danksagungen
 Mein Dank geht jedenfalls an die Teams von EVCC und ioBroker, im Besonderen aber auch an [forelleblau] (https://github.com/forelleblau) für den Luxtronik1-Adapter, der mir den letzten Part überhaupt ermöglicht. Und natürlich an Marcus (https://github.com/mjaschen), der den Groschen geliefert hat, der dann fiel. 
