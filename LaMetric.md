@@ -5,7 +5,7 @@ Es gibt mehrere Methoden um an die Daten zu kommen und man kann sich dann natür
 Ich persönlich habe noch ein PHP Script dazwischen geschalten. Damit tue ich mir mit der Formatierung (W auf kW mit einer gewissen Anzahl von Nachkommastellen) und anderen Logikfunktionen leichter. Aber nicht jeder hat so was zur Verfügung, darum hier die Basic Variante.
 
 Erstelle eine My Data DIY App:
-![image8](https://github.com/user-attachments/assets/84424b27-6e02-4117-94b4-c3e128679a8d width="48")
+![image8](https://github.com/user-attachments/assets/84424b27-6e02-4117-94b4-c3e128679a8d)
 
 ![Bildschirmfoto 2024-11-13 um 13 30 27](https://github.com/user-attachments/assets/dd70760f-a7ab-4727-a90f-e52c603d7145)
 
