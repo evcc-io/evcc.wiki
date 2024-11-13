@@ -33,4 +33,4 @@ Und unter Text fügst du: "{homePower} W" ein. Und hier passiert die Magie. LaMe
 Kleiner Hinweis:
 Die LaMaetric App ist etwas störrisch. Nicht vergessen immer brav "Fertig" links oder rechts oben zu drücken.
 
-Viel Spaß damit. https://github.com/[etreml](https://github.com/etreml)
+Viel Spaß damit. [Edgar](https://github.com/etreml)
