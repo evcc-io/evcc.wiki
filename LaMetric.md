@@ -14,7 +14,7 @@ Klicke dann auf "Name" und gibt der App einen für dich passenden Namen. z.B. ev
 
 Type lässt du auf "HTTP Poll"
 
-Unter "HTTP Poll Config" gibst du Folgendes bei der URL ein:
+Unter "HTTP Poll Config" gibst du die evcc URL ein:
 http://IP:PORT/api/state (z.B. http://192.168.0.5:7070/api/state)
 
 Unter "Data Format" wählst du "Any (JSON or XML)"
