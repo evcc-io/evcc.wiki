@@ -1,7 +1,7 @@
 Ich habe seit ein paar Wochen ein nettes kleines Spielzeug im Haus. Es hört auf den Namen LaMetric Time. Mehr Infos unter [LaMetric](https://lametric.com/de-DE).
 Mit dem Tool kann man sich Daten verschiedenster Art anzeigen lassen. Unteranderem die Daten von evcc.
 
-Es gibt mehrere Methoden um an die Daten zu kommen und man kann sich dann natürlich noch mehr vertiefen. Ich möchte hier zeigen, wie man einen Frame mit einem Datensatz hinzufügt. Der Rest ist dann jedem selbst überlassen.
+Es gibt mehrere Methoden, um an die Daten zu kommen und man kann sich dann natürlich noch mehr vertiefen. Ich möchte hier zeigen, wie man einen Frame mit einem Datensatz hinzufügt. Der Rest ist dann jedem selbst überlassen.
 Ich persönlich habe noch ein PHP Script dazwischen geschalten. Damit tue ich mir mit der Formatierung (W auf kW mit einer gewissen Anzahl von Nachkommastellen) und anderen Logikfunktionen leichter. Aber nicht jeder hat so was zur Verfügung, darum hier die Basic Variante.
 
 Erstelle eine My Data DIY App:
