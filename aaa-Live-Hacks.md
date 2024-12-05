@@ -1,7 +1,6 @@
-Gelegentlich lassen sich individuelle Wünsche/Umstände nur durch "trickreiche Basteleien" erfüllen.
-Hier möchte ich derartige Lösungen dokumentieren.
+# Gelegentlich lassen sich individuelle Wünsche/Umstände nur durch "trickreiche Basteleien" erfüllen. Hier möchte ich derartige Lösungen dokumentieren.
 
-# Charger für einen Shelly mit mehreren Kontakten, die gleichzeitig geschaltet werden
+## Charger für einen Shelly mit mehreren Kontakten, die gleichzeitig geschaltet werden
 
 Das Beispiel gilt für einen Gen1 Shelly. Die Api Aufrufen müssen bei neueren Shelly enstsprechend angepasst werden.
 ```
@@ -53,7 +52,7 @@ chargers:
     - heating
   standbypower: 50
 ```
-# Entladung eines steuerbaren Hausspeicher bis zu einem bestimmen Preis sperren
+## Entladung eines steuerbaren Hausspeicher bis zu einem bestimmen Preis sperren
 
 Wenn man nicht möchte, dass der Hausspeicher bei günstigem Netzstrom entladen wird, um die Energie für einen teureren Zeitraum zu behalten, kann man das mit einem Fake-Loadpoint erreichen.
 Bei diesem Loadpoint stellt man im Modus "PV" die gewünschte Preisgrenze ein. Wenn diese unterschritten wird, wird der Hausspeicher gesperrt. 
