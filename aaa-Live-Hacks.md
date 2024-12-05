@@ -53,3 +53,15 @@ chargers:
     - heating
   standbypower: 50
 ```
+# Entladung eines steuerbaren Hausspeicher bis zu einem bestimmen Preis sperren
+
+Wenn man nicht möchte, dass der Hausspeicher bei günstigem Netzstrom entladen wird, um die Energie für einen teureren Zeitraum zu behalten, kann man das mit einem Fake-Loadpoint erreichen.
+Bei diesem Loadpoint stellt man im Modus "PV" die gewünschte Preisgrenze ein. Wenn diese unterschritten wird, wird der Hausspeicher gesperrt. 
+```
+chargers:
+- name: my_charger
+  type: template
+  template: demo-charger
+  status: C
+  enabled: true
+```
