@@ -59,9 +59,14 @@ Wenn man nicht möchte, dass der Hausspeicher bei günstigem Netzstrom entladen 
 Bei diesem Loadpoint stellt man im Modus "PV" die gewünschte Preisgrenze ein. Wenn diese unterschritten wird, wird der Hausspeicher gesperrt. 
 ```
 chargers:
-- name: my_charger
+- name: bat_sperre
   type: template
   template: demo-charger
   status: C
   enabled: true
+
+loadpoints:
+- title: Bat_Sperre
+  charger: bat_sperre
+  mode: pv
 ```
