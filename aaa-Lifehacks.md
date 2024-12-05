@@ -2,7 +2,7 @@
 
 ## Charger für einen Shelly mit mehreren Kontakten, die gleichzeitig geschaltet werden
 
-Das Beispiel gilt für einen Gen1 Shelly. Die Api Aufrufen müssen bei neueren Shelly enstsprechend angepasst werden.
+Das Beispiel gilt für einen Gen1 Shelly. Die Api Aufrufen müssen bei neueren Shelly entsprechend angepasst werden.
 ```
 go:
 - vm: shelly
@@ -57,7 +57,7 @@ chargers:
 Wenn man nicht möchte, dass der Hausspeicher bei günstigem Netzstrom entladen wird, um die Energie für einen teureren Zeitraum zu behalten, kann man das mit einem Fake-Loadpoint erreichen.
 Bei diesem Loadpoint stellt man im Modus "PV" die gewünschte Preisgrenze ein. Wenn diese unterschritten wird, wird der Hausspeicher gesperrt. 
 
-Ebenso kann der Hausspeicher dadurch auch manuell gesperrt werden, wenn man den Modus "schnell" auswählt.
+Ebenso kann der Hausspeicher dadurch auch manuell gesperrt werden, indem man den Modus "schnell" auswählt.
 
 ```
 chargers:
@@ -71,4 +71,30 @@ loadpoints:
 - title: Bat_Sperre
   charger: bat_sperre
   mode: pv
+```
+## Temperatur-Hysterese für Wärmepumpe/Heizstab
+
+Beim Betrieb einer Wärmepumpe/eines Heizstabes kann man über den Vehicle-Soc die Temperatur mit einbringen und diese als Ladeziel einstellen. Das hat aber den Nachteil, dass bei der kleinsten Abkühlung sofort nachgeladen wird.
+Das lässt sich mit einer Hysterese verhindern.
+
+In dem Beispiel wird die gemessene Temperatur um 7 Grad erhöht, wenn nicht geheizt wird. Wenn geheizt wird, wird die "richtige" Temperatur angezeigt.
+
+Das lässt sich im Prinzip, statt mit MQTT auch mit dem HTTP Plugin realisieren.
+```
+vehicles:
+- name: WasserSG
+  type: custom
+  title: WasserSG
+  icon: waterheater
+  capacity: 10 # 300 Liter x 100 Grad x 1,16 Wh / 3,5 COP = 10kWh
+  soc:
+    source: calc
+    add:
+    - source: mqtt
+      topic: Haus/Wasser_Temp
+      timeout: 10m
+    - source: mqtt # Temp Delta 7 Grad, wenn aus 
+      topic: evcc/loadpoints/4/chargePower
+      jq: if . > 10 then 0 else 7 end
+      timeout: 10m
 ```
