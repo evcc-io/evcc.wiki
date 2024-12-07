@@ -12,7 +12,7 @@ EV Ladestation (2021):
 
 Heizung & Warmwasser von Vaillant (2023):
 * VWL 125/6 A S2 Luft-Wasser-Wärmepumpe aroTHERM plus in Monobloc-Ausführung zur Aussenaufstellung
-* VWZ MEH 97/6 MB1 Hydraulikmodul VWZ MEH 97/6 zu aroTHERM plus
+* VWZ MEH 97/6 MB1 Hydraulikmodul zu aroTHERM plus
 * Multifunktionsspeicher allSTOR VPS 800/3-7
 * aguaFLOW VPM 20/25/2W Trinkwasserstation
 * multiMATIC VRC 700 zusammen mit Kommunikationsmodul VR 921
