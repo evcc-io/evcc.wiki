@@ -22,6 +22,6 @@ Heizung & Warmwasser von Vaillant (2023):
 
 Überschussladen mit EVCC (2023):
 * Raspberry Pi 4B 2GB (Hutschiene-Montage)
-* Debian Rel. 11 (bullseye)
+* Debian Rel. 12 (bookworm)
 * OpenSSH-Client von Windows 11 auf den Raspberry Pi
 * FritzBox 6660 Cable + FritzRepeaters (Mesh) mit VPN (WireGuard) 
