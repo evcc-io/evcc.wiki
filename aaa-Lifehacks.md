@@ -52,6 +52,7 @@ chargers:
     - heating
   standbypower: 50
 ```
+
 ## Entladung eines steuerbaren Hausspeicher preisgesteuert oder manuell sperren
 
 Wenn man nicht möchte, dass der Hausspeicher bei günstigem Netzstrom entladen wird, um die Energie für einen teureren Zeitraum zu behalten, kann man das mit einem Fake-Loadpoint erreichen.
@@ -72,6 +73,22 @@ loadpoints:
   charger: bat_sperre
   mode: pv
 ```
+
+## steuerbaren Hausspeicher ohne dynamischen Tarif aus dem Netz laden
+
+Das Netzladen des Hausspeicher setzt einen dynamischen Stromtarif voraus. Es geht auch ohne diesen, wenn man einen Zonen-Tarif (mit identischen Preisen) konfiguriert.
+```
+tariffs:
+  currency: EUR
+  grid:
+    type: fixed
+    price: 0.4
+    zones:
+    - days: Mo-Fr
+      hours: 2-3
+      price: 0.4
+```
+
 ## Temperatur-Hysterese für Wärmepumpe/Heizstab
 
 Beim Betrieb einer Wärmepumpe/eines Heizstabes kann man über den Vehicle-Soc die Temperatur mit einbringen und diese als Ladeziel einstellen. Das hat aber den Nachteil, dass bei der kleinsten Abkühlung sofort nachgeladen wird.
