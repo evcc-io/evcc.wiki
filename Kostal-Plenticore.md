@@ -1,5 +1,4 @@
-# Kostal Plenticore
-## Netzladung der Hausbatterie
+# Netzladung der Hausbatterie
 
 Ein anderes "Kostal Plenticore"-Template übernimmt die Funktionen Batteriesperre und Netzladung, siehe auch:
 
