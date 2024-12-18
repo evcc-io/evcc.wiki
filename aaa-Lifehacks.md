@@ -89,6 +89,52 @@ tariffs:
       price: 0.4
 ```
 
+## steuerbarer Hausspeicher als Custom Meter per MQTT
+
+```
+- name: battery
+  type: custom
+  power:
+    source: mqtt
+    topic: shellies/shellyem/emeter/1/power
+    timeout: 60s
+  soc:
+    source: mqtt
+    topic: Haus/Bat_SoC
+    timeout: 60m
+  capacity: 7.5
+  batterymode:
+    source: switch
+    switch:
+    - case: 1 # normal
+      set:
+        source: sequence
+        set:
+        - source: const
+          value: 1
+          set:
+            source: mqtt
+            topic: Haus/BAT
+    - case: 2 # hold
+      set:
+        source: sequence
+        set:
+        - source: const
+          value: 2
+          set:
+            source: mqtt
+            topic: Haus/BAT
+    - case: 3 # charge
+      set:
+        source: sequence
+        set:
+        - source: const
+          value: 3
+          set:
+            source: mqtt
+            topic: Haus/BAT
+```
+
 ## Temperatur-Hysterese für Wärmepumpe/Heizstab
 
 Beim Betrieb einer Wärmepumpe/eines Heizstabes kann man über den Vehicle-Soc die Temperatur mit einbringen und diese als Ladeziel einstellen. Das hat aber den Nachteil, dass bei der kleinsten Abkühlung sofort nachgeladen wird.
