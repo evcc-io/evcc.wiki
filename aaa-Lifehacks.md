@@ -7,7 +7,6 @@ Das Beispiel gilt für einen Gen1 Shelly. Die Api Aufrufen müssen bei neueren S
 go:
 - vm: shelly
   script: |
-    import "fmt"
     var relay string
 
 chargers:
