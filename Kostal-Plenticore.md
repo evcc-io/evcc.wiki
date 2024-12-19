@@ -60,7 +60,7 @@ Die Ladeleistung verringert sich langsam, bis nach wenigen Minuten wieder entlad
 
 **Achtung:** Sollte der Netzbezug nach Batteriesperre oder Netzladung nicht ausgeglichen werden, funktioniert die Umschaltung des Wechselrichters in die interne Batteriesteuerung nicht und es sollte auf das andere Template (ohne Netzladung) zurückgestellt werden!
 
-_Um die Entladungsleistung wiederherzustellen, ist eine Umschaltung in den Modus "interne Batteriesteuerung" kurzzeitig, bzw. ein Neustart des Wechselrichters notwendig._
+_Um die Entladungsleistung wiederherzustellen, ist eine Umschaltung in den Modus "interne Batteriesteuerung" kurzzeitig, bzw. ein Neustart des Wechselrichters, notwendig._
 
 Für eine Analyse sind die Modbus-Register 1042 (minsoc) und 1028 (relative Ladeleistung) interessant. _Die Schutzfunktion des Wechselrichters erhöht im Winter ggf. dynamisch den Mindestladestand der Hausbatterie, um einen kritischen Ladezustand und häufige Zwangsladung zu vermeiden._
 
