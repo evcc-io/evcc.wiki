@@ -8,13 +8,13 @@ https://docs.evcc.io/docs/devices/meters#plenticore-hybrid-gen2
 
 ## Grundsätzliches Funktionsprinzip der Batterieladung
 Die Netzladefunktion bei Kostal Wechselrichtern arbeitet nach folgendem Prinzip: 
-1. EVCC gibt via Modbus einen Prozentwert für die maximale Wirkleistung vor, mit der die Batterie geladen wird: z.B. `-100%`. Dies führt zur Ladung der Batterie mit der technisch maximal erlaubten Wirkleistung, abhängig vom Ausbau der Batterie (Anzahl der Einheiten). 
+1. EVCC gibt via Modbus einen Prozentwert für die maximale Wirkleistung vor, mit der die Batterie geladen wird (z.B. `-100%`). Dies führt zur Ladung der Batterie mit der technisch maximal erlaubten Wirkleistung, abhängig vom Ausbau der Batterie (Anzahl der Einheiten) und Leistung des Wechselrichters. 
 2. Nach Beenden der Ladung beschreibt EVCC _keine_ Register des Wechselrichters mehr. Ein Watchdog des Wechselrichters führt nach Ablauf dazu, dass die interne Regelung des Wechselrichters wieder übernimmt und eine entsprechende passende Leistung abgegeben wird. 
 
 **Hierbei ist wichtig, dass kein anderes System auf den Wechselrichter zugreift, da sonst verhindert wird, dass die interne Regelung übernimmt. Die Entladeleistung der Batterie wird somit nicht auf den aktuellen Bedarf geregelt, da die externe Steuerung aktiv bleibt.**
 
 ## Probleme bei Wechselrichtern älterer Generationen
-Leider haben bisherigen Rückmeldungen gezeigt, dass genau dies bei manchen Wechselrichtern älterer Generation nicht funktioniert. Es wird aktuell davon ausgegangen, dass nur der Hersteller Abhilfe schaffen kann. Jeder Kunde sollte dazu bei Bedarf eigenständig den Herstellersupport nutzen!
+Leider haben bisherigen Rückmeldungen gezeigt, dass genau dies bei manchen Wechselrichtern älterer Generation nicht funktioniert. Es wird aktuell davon ausgegangen, dass nur der Hersteller Abhilfe schaffen kann. Jeder Kunde sollte dazu bei Bedarf eigenständig den Herstellersupport nutzen! Je mehr sich hier an Kostal wenden, desto wahrscheinlicher wird, dass dieser eine Lösung anbietet. 
 
 Grundsätzlich ist das Template `kostal-plenticore-gen2` für alle Kostal Plenticore Wechselrichter (G1/G2/G3) anwendbar. Anhand der Informationen auf der Webseite des Wechselrichters können die Details abgelesen werden 
 
@@ -31,9 +31,9 @@ Die Softwareversionen repräsentieren dabei den Wechselrichter-Typ (ohne Gewähr
 Die Umstellung auf die experimentelle Netzladungsfunktion liegt beim Anwender, und zwar durch die Auswahl des entsprechenden Templates.
 --->
 
-Durch die Auswahl des entsprechenden Templates, kann die experimentielle Netzladefunktion verwendet werden.
+Durch die Auswahl des entsprechenden Templates kann die experimentielle Netzladefunktion verwendet werden.
 
-Wird noch das `kostal-plenticore`-Template genutzt, ist nur die Batteriesperre möglich (**keine** Netzladung!). Das entspricht dem Verhalten vor Version 0.130.8. Die Aufspaltung in zwei Templates ist aktuell ein notwendiger Kompromiss. Die Ursachen sind bisher nicht ersichtlich geworden.
+Wird noch das `kostal-plenticore`-Template genutzt, ist nur die Batteriesperre möglich (**keine** Netzladung!). Die Aufspaltung in zwei Templates ist aktuell ein notwendiger Kompromiss. Die Ursachen sind bisher nicht ersichtlich geworden.
 
 In einer UI basierten Batterie-Konfiguration heißt das Template `Kostal Plenticore Hybrid (Gen2)` und muss ggf. anstelle des vorherigen Templates eingerichtet werden. Die experimentelle Einstellung im UI hat Priorität vor der Konfiguration in der `evcc.yaml`. Hierbei auf Eindeutigkeit achten, eine Batterie sollte auch nur einmal konfiguriert werden!
 
@@ -51,7 +51,8 @@ In einer UI basierten Batterie-Konfiguration heißt das Template `Kostal Plentic
   * Konfiguration - Hausbatterie - "Verhindere Entladung im Schnell-Modus und bei geplantem Laden."
   * Konfiguration - Allgemeines - "Experimentell an"
 
-5. **seitens EVCC wird ein variabler Stromtarif vorausgesetzt**
+<!--- 5. **seitens EVCC wird ein variabler Stromtarif vorausgesetzt** --->
+<!--- Das geht doch auch bei CO2? --->
 
 
 ### Nach der Konfiguration
@@ -92,6 +93,12 @@ Nach bisherigen Erkentnissen kann auch das KSEM eine erneute Entladung der Batte
 ![grafik](https://github.com/user-attachments/assets/e99aea19-d9f2-4a04-bbe7-fc1287e6a951)
 --->
 
-Im Sinne der wirtschaftlichen, nachhaltigen und sicheren Netzladung sind die Ladungsverluste und Vorgaben zu berücksichtigen!
+Die Netzladefunktion lässt sich auch manuell über die Kommandozeile von EVCC Triggern. Folgender Befehl lädt die Batterie für 30 s: 
+`sudo evcc -c /etc/evcc.yaml -l trace meter battery1 -b charge -w 30s`
+Die weiteren Betriebsmodi können mit `normal` oder `hold` eingestellt werden. 
+
+
+<---! Im Sinne der wirtschaftlichen, nachhaltigen und sicheren Netzladung sind die Ladungsverluste und Vorgaben zu berücksichtigen! --->
+<---! Ich denke das ist klar --->
 
 PS: in der Diskussion #16965 und weiteren lohnt sich das Nachschlagen! 
