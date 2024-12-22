@@ -160,3 +160,39 @@ vehicles:
       jq: if . > 10 then 0 else 7 end
       timeout: 10m
 ```
+
+## Start-Soc bei einem Offline-Fahrzeug eintragen
+
+Die Eingabe des aktuellen Fahrzeug-Soc bei einem Offline Vehicle ist nicht direkt im WebUI möglich.
+Bei diesem "Trick" wird ein zweites Fahrzeug angelegt, dessen minSoc als Soc für das reale Fahrzeug hergenommen wird.
+
+Vorgehen:
+
+Am Loadpoint das "Fake" Fahrzeug auswählen. Unter "Plan-> Ankunft-> Min.Ladung %" den Soc des realen Fahrzeug auswählen.
+(Leider sind hier nur 5% Schritte möglich. Setzt man den Wert per API, ist der genaue Wert möglich.)
+Dann am Loadpoint das reale Fahrzeug auswählen.
+
+Während des Ladens wird der Estimator den Soc entsprechend hochrechnen.
+
+```
+vehicles:
+- name: mycar
+  ## reales Fahrzeug
+  type: custom
+  title: Auto
+  icon: car
+  capacity: 60
+  soc:
+    source: http
+    uri: http://localhost:7070/api/state
+    jq: result.vehicles.mycar_soc.minSoc
+    timeout: 60s
+    
+- name: mycar_soc 
+  ##Fake Fahrzeug, nur zum Speichern von minSoc
+  type: custom
+  title: Fake_Auto
+  soc:
+    source: const
+    value: 100
+```
