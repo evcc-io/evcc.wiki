@@ -90,6 +90,8 @@ tariffs:
 
 ## steuerbarer Hausspeicher als Custom Meter per MQTT
 
+Das Topic "Haus/Bat" liefert in dem Beispiel den Case zurück und kann/soll individuell angepasst werden.
+
 ```
 - name: battery
   type: custom
