@@ -100,4 +100,4 @@ Die weiteren Betriebsmodi können mit `normal` oder `hold` eingestellt werden.
 
 <!--- Im Sinne der wirtschaftlichen, nachhaltigen und sicheren Netzladung sind die Ladungsverluste und Vorgaben zu berücksichtigen! --->
 
-PS: in der Diskussion #16965 und weiteren lohnt sich das Nachschlagen! 
+PS: in der Diskussion [#16965](https://github.com/evcc-io/evcc/discussions/16965) und weiteren lohnt sich das Nachschlagen! 
