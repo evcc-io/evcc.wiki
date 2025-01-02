@@ -96,7 +96,7 @@ Nach bisherigen Erkentnissen kann auch das KSEM eine erneute Entladung der Batte
 
 Die Netzladefunktion lässt sich auch manuell über die Kommandozeile von evcc anstarten. Folgender Befehl lädt die Batterie für 30s: 
 `sudo evcc -c /etc/evcc.yaml -l trace meter battery1 -b charge -w 30s`
-Die weiteren Betriebsmodi können mit `normal` oder `hold` eingestellt werden. 
+Die weiteren Batteriemodus können mit `normal` oder `hold` eingestellt werden. 
 
 
 <!--- Im Sinne der wirtschaftlichen, nachhaltigen und sicheren Netzladung sind die Ladungsverluste und Vorgaben zu berücksichtigen! --->
