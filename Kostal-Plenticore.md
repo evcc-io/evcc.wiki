@@ -3,7 +3,7 @@
 
 Ein anderes "Kostal Plenticore"-Template übernimmt die Funktionen Batteriesperre und Netzladung, siehe auch:
 
-https://docs.evcc.io/docs/devices/meters#plenticore-hybrid-gen2
+https://docs.evcc.io/docs/devices/meters#plenticore-hybrid-inkl-netzladung-der-hausbatterie
 
 
 ## Grundsätzliches Funktionsprinzip der Batterieladung
@@ -35,7 +35,7 @@ Durch die Auswahl des entsprechenden Templates kann die experimentielle Netzlade
 
 Wird noch das `kostal-plenticore`-Template genutzt, ist nur die Batteriesperre möglich (**keine** Netzladung!). Die Aufspaltung in zwei Templates ist aktuell ein notwendiger Kompromiss. Die Ursachen sind bisher nicht ersichtlich geworden.
 
-In einer UI basierten Batterie-Konfiguration heißt das Template `Kostal Plenticore Hybrid (Gen2)` und muss ggf. anstelle des vorherigen Templates eingerichtet werden. Die experimentelle Einstellung im UI hat Priorität vor der Konfiguration in der `evcc.yaml`. Hierbei auf Eindeutigkeit achten, eine Batterie sollte auch nur einmal konfiguriert werden!
+In einer UI basierten Batterie-Konfiguration heißt das Template `Plenticore Hybrid, inkl. Netzladung der Hausbatterie` und muss ggf. anstelle des vorherigen Templates eingerichtet werden. Die experimentelle Einstellung im UI hat Priorität vor der Konfiguration in der `evcc.yaml`. Hierbei auf Eindeutigkeit achten, eine Batterie sollte auch nur einmal konfiguriert werden!
 
 ## Generelle Voraussetzungen:
 1. **Prüfen, ob die externe Modbussteuerung aktiviert ist** (_Handwerkerzugang!_)
@@ -69,13 +69,14 @@ Der Start der Ladung kann etwas Zeit in Anspruch nehmen!
 
 
 ### Nach der Netzladung
-Z.B. nach wenigen Minuten zur Probe:
+Z.B. nach wenigen Minuten zur Probe (Batteriemodus: "charge"):
 * prüfen, ob die Entladungsleistung der Batterie wieder zum benötigten Strombedarf passt und der Netzbezug vermieden wird
 
 ![image](https://github.com/user-attachments/assets/854c0052-4381-43d2-8e7b-99f77a38408e)
 
 
-Die Ladeleistung verringert sich langsam, bis nach wenigen Minuten wieder entladen werden sollte.
+Nachdem evcc in den Batteriemodus "normal" umgeschaltet hat, verringert sich die Ladeleistung langsam, bis nach wenigen Minuten wieder entladen werden sollte.
+
 
 ## Fehlersuche
 
