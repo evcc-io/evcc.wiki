@@ -57,7 +57,7 @@ In einer UI basierten Batterie-Konfiguration heißt das Template `Plenticore Hyb
 
 ### Nach der Konfiguration
 Prüfen, ob:
-* die Netzladung (Netzladungskosten setzen) oder Batteriesperre (Ladepunkt: aktiv, schnell)
+* die Netzladung (Netzladungskosten setzen; Batteriemodus "charge") oder Batteriesperre (Ladepunkt: aktiv, schnell; Batteriemodus "hold")
 
 ![image](https://github.com/user-attachments/assets/aed9b960-04b1-4ada-9ba1-5251578c1256)
 
@@ -69,7 +69,7 @@ Der Start der Ladung kann etwas Zeit in Anspruch nehmen!
 
 
 ### Nach der Netzladung
-Z.B. nach wenigen Minuten zur Probe (Batteriemodus: "charge"):
+Z.B. nach wenigen Minuten zur Probe (Batteriemodus war "charge"):
 * prüfen, ob die Entladungsleistung der Batterie wieder zum benötigten Strombedarf passt und der Netzbezug vermieden wird
 
 ![image](https://github.com/user-attachments/assets/854c0052-4381-43d2-8e7b-99f77a38408e)
