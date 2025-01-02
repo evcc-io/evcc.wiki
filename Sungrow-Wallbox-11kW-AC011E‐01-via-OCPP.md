@@ -1,13 +1,13 @@
 1.	Trenne die Wallbox für 10 Sekunden vom Stromnetz. Am besten geht das über die Sicherung. 
 2.	Nach dem Neustart öffnet die Wallbox einen WLAN-Hotspot. Dabei ist die SSID die Seriennummer der Wallbox  
-3.	Verbinde dich mit dem WLAN-Hotspot und gib das Passwort **admin123** ein.  
-4.	Öffne einen Browser und gib in der Adresszeile die IP-Adresse **192.168.4.1** der Wallbox ein. 
+3.	Verbinde dich mit dem WLAN-Hotspot und gib das Passwort `admin123` ein.  
+4.	Öffne einen Browser und gib in der Adresszeile die IP-Adresse `192.168.4.1` der Wallbox ein. 
 5.	Nun gelangst du auf das Interface der Wallbox. Hier ist erstmal alles auf Chinesisch. Einfach auf die Weltkugel klicken und so die Sprache umstellen. 
 <img src="https://github.com/user-attachments/assets/3b9f861b-599c-4659-a9a5-5e00b2828353" alt="AC011E-01_setting1" width="400">
  
 6.	Nun gibst du den Pin ein der auf der Ladekarte steht. Der könnte so aussehen: AB12
 7.	Jetzt gehst du  auf die Netzwerkeinstellungen und trage dort den Namen deines WLANs und dein WLAN-Passwort ein.
-8.	Jetzt ist es wichtig den OCPP Link zu evcc einzutragen:  ws://[evcc-adresse]:8887 
+8.	Jetzt ist es wichtig den OCPP Link zu evcc einzutragen:  `ws://[evcc-adresse]:8887` 
 9.	Nicht wundern, die Wallbox ergänzt hier automatisch ihre Seriennummer 
 
 <img src ="https://github.com/user-attachments/assets/5f5cd675-e1d8-4195-b42c-10ddbbbcd26c" alt="AC011E-01_setting1" width="400">
