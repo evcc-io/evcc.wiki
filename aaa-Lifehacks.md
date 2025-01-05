@@ -90,7 +90,7 @@ tariffs:
 
 ## steuerbarer Hausspeicher als Custom Meter per MQTT
 
-Das Topic "Haus/Bat" liefert in dem Beispiel den Case zurück und kann/soll individuell angepasst werden.
+Das Topic "Haus/batMode" liefert in dem Beispiel den Case zurück und kann/soll individuell angepasst werden.
 
 ```
 - name: battery
@@ -101,7 +101,7 @@ Das Topic "Haus/Bat" liefert in dem Beispiel den Case zurück und kann/soll indi
     timeout: 60s
   soc:
     source: mqtt
-    topic: Haus/Bat_SoC
+    topic: Haus/batSoc
     timeout: 60m
   capacity: 7.5
   batterymode:
@@ -115,7 +115,7 @@ Das Topic "Haus/Bat" liefert in dem Beispiel den Case zurück und kann/soll indi
           value: 1
           set:
             source: mqtt
-            topic: Haus/BAT
+            topic: Haus/batMode
     - case: 2 # hold
       set:
         source: sequence
@@ -124,7 +124,7 @@ Das Topic "Haus/Bat" liefert in dem Beispiel den Case zurück und kann/soll indi
           value: 2
           set:
             source: mqtt
-            topic: Haus/BAT
+            topic: Haus/batMode
     - case: 3 # charge
       set:
         source: sequence
@@ -133,7 +133,7 @@ Das Topic "Haus/Bat" liefert in dem Beispiel den Case zurück und kann/soll indi
           value: 3
           set:
             source: mqtt
-            topic: Haus/BAT
+            topic: Haus/batMode
 ```
 
 ## Temperatur-Hysterese für Wärmepumpe/Heizstab
