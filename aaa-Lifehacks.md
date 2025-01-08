@@ -198,3 +198,26 @@ vehicles:
     source: const
     value: 100
 ```
+
+## Ein Offline Fahrzeug für wiederkehrende Ladepläne und/oder für automatische Mindestladung 
+
+Bei einem Offline Fahrzeug können keine wiederkehrenden Ladepläne angelegt werden. Auch ist es nicht möglich, nach dem anstecken automatisch eine vorgegebene Mindestmenge zu laden.
+
+Wenn man allerdings ein Custom-Vehicle mit einem festen Soc (der nicht 0 sein darf) konfiguriert, geht beides.
+
+Hier wird dann nicht die Energiemenge (kWh) vorgegeben, sondern die zu ladenden Prozente.
+```
+- name: my_car
+  title: my_car
+  type: custom
+  capacity: 55
+  icon: car
+  phases: 3
+  onIdentify:  
+    mode: PV
+    minCurrent: 6
+    maxCurrent: 16
+  soc:
+    source: const
+    value: 0.1
+ ```
