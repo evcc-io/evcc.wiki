@@ -93,6 +93,12 @@ Auch wichtig: Master/Slave muss ausgeschaltet sein:
 
 Dazu auf die Weboberfläche der Wallbox gehen (Passwort, Google-Suche mit "Wallbe Passwort"), Haken entfernen und "submit". Wenn das HKW direkt schreibenden Zugriff auf die Wallbox hat, kann dies wieder vom HKW gesetzt werden, daher Zugriff nur über Modbus-Proxy. Siehe unten. Bei Problemen diese Option kontrollieren.
 
+Wichtig ist auch zu prüfen, ob die `Remote Charge Current Limitation` auf einem Wert >=6 (A) steht! Sonst erkennt evcc beim Start nicht korrekt, dass die Wallbox einen Steuerung in 0,1A-Schritten kann und sendet die Ladeleistung um den Faktor 10 zu klein. Also den Wert 16 anstatt 160 für 16.0(A) Ladeleistung. Dann startet die Ladung nicht, egal welchen Modus man in evcc wählt.
+
+![grafik](https://github.com/user-attachments/assets/e028b5d0-1266-404f-a60c-6f58d465b933)
+
+Den Wert also auf 6 setzen und danach den Knopf `submit` drücken. Darauf achten, dass evcc nicht läuft und den Wert wieder mit einem zu kleinen Wert überschreibt! Erst setzen, prüfen und dann evcc starten.
+
 So löscht man die Wallbox im HKW:
 
 ![grafik](https://github.com/evcc-io/evcc/assets/78646938/ac97239a-d1ef-44cb-b3a1-27c5d8e9a7c6)
