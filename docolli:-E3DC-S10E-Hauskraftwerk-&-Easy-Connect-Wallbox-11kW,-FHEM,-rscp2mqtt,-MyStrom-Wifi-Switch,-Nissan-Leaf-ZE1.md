@@ -105,7 +105,8 @@ So löscht man die Wallbox im HKW:
 
 Dann ist die Wallbox aus Sicht des HKW aber einfach ein weiterer Hausverbraucher, die aktuelle Leistung und der Stromverbrauch wird somit zur Hausleistung dazu gerechnet. Die schöne Trennung von tatsächlichem Hausverbrauch und E-Auto Ladung hat man in dieser Konfiguration nicht mehr. Auch andere Komfortfunktionen des E3/DC, die auf Werten der Wallbox beruhen, funktionieren nicht mehr.
 
-Wichtig ist, dass man in der Weboberfläche der Wallbox unter Config/Others das `Master Slave Enable` deaktiviert! Ansonsten kann evcc die Wallbox nicht vollständig ansteuern und es gibt Probleme wie z.B. dass evcc die Ladung nicht unterbrechn kann oder dass die Ladeleistung zu gering ist.
+Wichtig ist, dass man in der Weboberfläche der Wallbox unter Config/Others das `Master Slave Enable` deaktiviert! Ansonsten kann evcc die Wallbox nicht vollständig ansteuern und es gibt Probleme wie z.B. dass evcc die Ladung nicht unterbrechen kann oder dass die Ladeleistung zu gering ist.
+
 ![grafik](https://github.com/evcc-io/evcc/assets/78646938/a6c67147-7a1c-4c3e-87a7-69542db6ac5b)
 
 ```yaml
