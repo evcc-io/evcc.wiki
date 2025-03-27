@@ -2,4 +2,4 @@
 |---------------------|---------------------|-------------------|----------------------|---------------|
 | Stellantis         | Ab 2. Jahr 9€/Monat  | Username, Passwort | alle           | Unkompliziert |
 | BMW         | 0€ dauerhaft für Basisdienste | Username, Passwort, hcaptcha | alle           | hcaptcha über https://bimmer-connected.readthedocs.io/en/latest/captcha/rest_of_world.html|
-| Volvo         | kostenlos  | Username, Passwort, developer-token | alle           |um den token zu beantragen [developer-seite](https://developer.volvocars.com) |
+| Volvo         | kostenlos  | Username, Passwort, developer-token | alle           |um den token zu beantragen [developer-seite](https://developer.volvocars.com) und aktuell(Stand 27.03.2025 nicht direkt über EVCC integrierbar, nutze Home-Assistant mit [ha-volvo-cars](https://github.com/thomasddn/ha-volvo-cars) und [mqtt_statestream](https://www.home-assistant.io/integrations/mqtt_statestream/) für das anbinden an EVCC ebenso nodered um den Volvo Verbindungsstatus in das korrekte Format umzuwandeln  |
