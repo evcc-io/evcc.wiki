@@ -213,11 +213,12 @@ Hier wird dann nicht die Energiemenge (kWh) vorgegeben, sondern die zu ladenden 
   capacity: 55
   icon: car
   phases: 3
+  soc:
+    source: const
+    value: 0.1
+  # optional
   onIdentify:  
     mode: PV
     minCurrent: 6
     maxCurrent: 16
-  soc:
-    source: const
-    value: 0.1
  ```
