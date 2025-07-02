@@ -97,7 +97,7 @@ Die Netzladefunktion lässt sich auch manuell über die Kommandozeile von evcc a
 `sudo evcc -c /etc/evcc.yaml -l trace meter battery1 -b charge -w 30s`
 Die weiteren Batteriemodus können mit `normal` oder `hold` eingestellt werden. 
 
-Inzwischen ist der Batteriemodus auch über die REST-API (oder MQTT) steuerbar, d.h. eine externe Automatisierung kann evcc den Batteriemodus extern vorgeben (siehe [Doku](https://docs.evcc.io/docs/integrations/rest-api)).
+Inzwischen ist der Batteriemodus auch über die REST-API (oder MQTT) steuerbar, d.h. eine externe Automatisierung kann evcc den Batteriemodus extern vorgeben (siehe [Doku batterymode](https://docs.evcc.io/docs/integrations/rest-api)).
 
 <!--- Im Sinne der wirtschaftlichen, nachhaltigen und sicheren Netzladung sind die Ladungsverluste und Vorgaben zu berücksichtigen! --->
 
