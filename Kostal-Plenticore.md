@@ -11,7 +11,7 @@ Die Netzladefunktion bei Kostal Wechselrichtern arbeitet nach folgendem Prinzip:
 1. evcc gibt via Modbus einen Prozentwert für die maximale Wirkleistung vor, mit der die Batterie geladen wird (z.B. `-100%`). Dies führt zur Ladung der Batterie mit der technisch maximal erlaubten Wirkleistung, abhängig vom Ausbau der Batterie (Anzahl der Einheiten) und Leistung des Wechselrichters. 
 2. Nach Beenden der Ladung beschreibt evcc _keine_ Register des Wechselrichters mehr. Ein Watchdog des Wechselrichters führt nach Ablauf dazu, dass die interne Regelung des Wechselrichters wieder übernimmt und eine entsprechende passende Leistung abgegeben wird. 
 
-**Hierbei ist wichtig, dass kein anderes System auf den Wechselrichter zugreift, da sonst verhindert wird, dass die interne Regelung übernimmt. Die Entladeleistung der Batterie wird somit nicht auf den aktuellen Bedarf geregelt, da die externe Steuerung aktiv bleibt.**
+**Hierbei ist wichtig, dass kein anderes System schreibend auf den Wechselrichter zugreift, da sonst verhindert wird, dass die interne Regelung übernimmt. Die Entladeleistung der Batterie wird somit nicht auf den aktuellen Bedarf geregelt, da die externe Steuerung aktiv bleibt.**
 
 ## Probleme bei Wechselrichtern älterer Generationen
 Leider haben bisherigen Rückmeldungen gezeigt, dass genau dies bei manchen Wechselrichtern älterer Generation nicht funktioniert. Es wird aktuell davon ausgegangen, dass nur der Hersteller Abhilfe schaffen kann. Jeder Kunde sollte dazu bei Bedarf eigenständig den Herstellersupport nutzen! Je mehr sich hier an Kostal wenden, desto wahrscheinlicher wird, dass dieser eine Lösung anbietet. 
@@ -28,14 +28,14 @@ Die Softwareversionen repräsentieren dabei den Wechselrichter-Typ (ohne Gewähr
 * G3: 03.x
 
 <!---
-Die Umstellung auf die experimentelle Netzladungsfunktion liegt beim Anwender, und zwar durch die Auswahl des entsprechenden Templates.
+Die Umstellung auf die Netzladungsfunktion liegt beim Anwender, und zwar durch die Auswahl des entsprechenden Templates.
 --->
 
-Durch die Auswahl des entsprechenden Templates kann die experimentielle Netzladefunktion verwendet werden.
+Durch die Auswahl des entsprechenden Templates kann die Netzladefunktion verwendet werden.
 
 Wird noch das `kostal-plenticore`-Template genutzt, ist nur die Batteriesperre möglich (**keine** Netzladung!). Die Aufspaltung in zwei Templates ist aktuell ein notwendiger Kompromiss. Die Ursachen sind bisher nicht ersichtlich geworden.
 
-In einer UI basierten Batterie-Konfiguration heißt das Template `Plenticore Hybrid, inkl. Netzladung der Hausbatterie` und muss ggf. anstelle des vorherigen Templates eingerichtet werden. Die experimentelle Einstellung im UI hat Priorität vor der Konfiguration in der `evcc.yaml`. Hierbei auf Eindeutigkeit achten, eine Batterie sollte auch nur einmal konfiguriert werden!
+In einer UI basierten Batterie-Konfiguration heißt das Template `Plenticore Hybrid, inkl. Netzladung der Hausbatterie` und muss ggf. anstelle des vorherigen Templates eingerichtet werden. Die Einstellung im UI hat Priorität vor der Konfiguration in der `evcc.yaml`. Hierbei auf Eindeutigkeit achten, eine Batterie sollte auch nur einmal konfiguriert werden!
 
 ## Generelle Voraussetzungen:
 1. **Prüfen, ob die externe Modbussteuerung aktiviert ist** (_Handwerkerzugang!_)
@@ -47,9 +47,8 @@ In einer UI basierten Batterie-Konfiguration heißt das Template `Plenticore Hyb
 
 3. **das Template für die Netzladung konfigurieren: _kostal-plenticore-gen2_** (siehe Link oben)
 
-4. **bei Bedarf Batteriesperre und die experimentelle Netzladungsfunktion in evcc aktivieren**
+4. **bei Bedarf Batteriesperre und die Netzladungsfunktion in evcc aktivieren**
   * Konfiguration - Hausbatterie - "Verhindere Entladung im Schnell-Modus und bei geplantem Laden."
-  * Konfiguration - Allgemeines - "Experimentell an"
 
 <!--- 5. **seitens evcc wird ein variabler Stromtarif vorausgesetzt** --->
 <!--- Das geht doch auch bei CO2? --->
@@ -98,6 +97,7 @@ Die Netzladefunktion lässt sich auch manuell über die Kommandozeile von evcc a
 `sudo evcc -c /etc/evcc.yaml -l trace meter battery1 -b charge -w 30s`
 Die weiteren Batteriemodus können mit `normal` oder `hold` eingestellt werden. 
 
+Inzwischen ist der Batteriemodus auch über die REST-API (oder MQTT) steuerbar, d.h. eine externe Automatisierung kann evcc den Batteriemodus extern vorgeben (siehe [Doku](https://docs.evcc.io/docs/integrations/rest-api)).
 
 <!--- Im Sinne der wirtschaftlichen, nachhaltigen und sicheren Netzladung sind die Ladungsverluste und Vorgaben zu berücksichtigen! --->
 
