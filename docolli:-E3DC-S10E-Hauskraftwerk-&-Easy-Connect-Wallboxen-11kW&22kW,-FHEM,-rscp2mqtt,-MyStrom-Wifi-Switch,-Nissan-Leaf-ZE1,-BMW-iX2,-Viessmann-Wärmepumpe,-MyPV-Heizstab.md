@@ -461,7 +461,7 @@ messaging:
 
 # Heizung
 
-Viesmann Vitocal-250A Wärmepumpe mit Pufferspeicher und MyPV AC Thor mit 9kW Heizstab. Anbindung WP über open3e und MQTT an evcc. Details kommen demnächst.
+Viessmann Vitocal-250A Wärmepumpe mit Pufferspeicher und MyPV AC Thor mit 9kW Heizstab. Anbindung WP über open3e und MQTT an evcc. Details kommen demnächst.
 
 Visualisierung in FHEM mit 1-wire Sensoren.
 ![grafik](https://github.com/user-attachments/assets/d8bac182-03ec-4c5c-9be4-522af2bef62a)
