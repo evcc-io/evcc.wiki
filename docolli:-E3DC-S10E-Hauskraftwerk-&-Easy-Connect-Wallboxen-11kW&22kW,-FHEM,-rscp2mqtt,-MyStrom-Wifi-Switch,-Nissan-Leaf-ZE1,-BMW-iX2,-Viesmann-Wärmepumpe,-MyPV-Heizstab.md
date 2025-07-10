@@ -508,8 +508,6 @@ site:
 #    -
     ext:
     - wp_meter
-    - heating_meter
-    - home_meter
   residualPower: 100
 
 meters:
