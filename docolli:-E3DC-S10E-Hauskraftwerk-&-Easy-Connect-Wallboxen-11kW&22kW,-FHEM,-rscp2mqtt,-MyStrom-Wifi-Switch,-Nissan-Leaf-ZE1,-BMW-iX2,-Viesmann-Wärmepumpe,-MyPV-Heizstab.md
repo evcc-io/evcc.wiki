@@ -164,6 +164,9 @@ Eine alternative Umsetzung direkt unter Linux findet sich hier: https://github.c
 Als E-Auto haben wir einen Nissan Leaf ZE1 mit 40kWh Akku und 6kW Ladeleistung am Typ 2 Stecker. Hier musste ich auch erst lernen, dass für dieses Auto eine 11kW Wallbox nicht ausreicht. Beim ersten Ladeversuch hat der 3x16A Leitungsschutzschalter ausgelöst. Der Leaf ZE1 lädt am Typ 2 Anschluss nur 1phasig, das sind bei 6kW eben 26A. Nach Rücksprache mit dem Elektriker wurde der Leitungsschutzschalter gegen einen 3x32A getauscht und die Leistung auf 20A begrenzt, dies verträgt die Zuleitung noch problemlos. Zusätzlich habe ich einen Temperatursensor am Zuleitungskabel angebracht, um dies zu überwachen.
 
 evcc hat nach Eingabe der Zugangsdaten sofort und seither problemlos die Daten vom Nissan Server abgerufen. Das klappt einwandfrei!
+Nachtrag: Ab und zu ändert Nissan die URL zur Abfrage. Aber das hat bislang das evcc Team und der Maintainer der Carwings-Go Implementierung immer rasch behoben. Auch die Änderung der Verschlüsselung in 07/2025 wurde fix behoben.
+
+Als zweites E-Auto haben wir einen BMW iX2. Auch dieser ließ sich problemlos über evcc einbinden, man musste nur einmalig einen Token generieren. Seither ist auch dieser problemlos in evcc anzusteuern.
 
 ## Use case evcc
 
