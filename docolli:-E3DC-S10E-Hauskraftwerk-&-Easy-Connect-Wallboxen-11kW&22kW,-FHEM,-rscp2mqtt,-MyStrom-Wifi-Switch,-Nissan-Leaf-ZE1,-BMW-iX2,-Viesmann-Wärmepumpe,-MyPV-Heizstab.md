@@ -2,6 +2,8 @@
 
 Wer ein E3/DC Hauskraftwerk (HKW) und die Easy Connect Wallbox zusammen mit evcc betreiben will, sollte unten in den Bereich "Wallbox" schauen. Dort habe ich beschrieben, wie es inzwischen möglich ist, dass das HKW weiterhin lesend die Werte der Wallbox bekommt, ohne störend in die evcc Steuerung reinzugrätschen. So bekommt man weiterhin die korrekten Werte des reinen Hausverbrauchs (sonst sind die Ladungen der Wallbox mit drin), hat die Statistiken für Haus und Auto getrennt im E3/DC Web-Portal und kann sogar die im HKW selbst verbaute Steuerung, bis zu welchem SOC der Hausbatterie diese die Wallboxladung unterstützt, nutzen.
 
+Wer Fragen hat, kann gerne eine Diskussion hier bei Github aufmachen und mich über `@docolli` informieren. Ich versuche dann zu helfen.
+
 # SmartHome 
 ## Der Anfang
 
@@ -314,3 +316,73 @@ Visualisierung in FHEM mit 1-wire Sensoren.
 
 Zusätzliche Daten von open3e:
 ![grafik](https://github.com/user-attachments/assets/a38cb7e9-de75-4b31-97e2-1c379ca843ba)
+
+Um Daten von der Wärmepumpe zu bekommen, habe ich folgende Hardware genutzt und mit dem CAN-Anschluß der Wärmepumpe verbunden:
+* Raspberry Pi Zero 2 W, 4x 1 GHz, 512 MB RAM, WLAN, BT
+* Raspberry Pi Zero Shield - RS485 CAN HAT, MCP2515
+
+Zu Details, wie man open3e installiert und als Dienst ans Laufen bekommt, gehe ich hier nicht ein. open3e hat selbst eine gute Github Seite dazu.
+
+Meine open3e Konfigurationsdatei (192.168.1.180 ist mein MQTT Broker Mosquitto):
+
+```sh
+--can
+can0
+--read
+268,269,271,274,286,318,320,321,322,324,325,335,355,381,389,391,396,402,426,476,543,548,1193,1211,565,1391,580,881,1043,1416,1769,1770,1771,1772,1775,1776,1815,1816,1817,2333,2334,2346,2351,2369,2427,2487,2488,2496,2735,3016
+--timestep
+15
+--mqtt
+192.168.1.180:1883:open3e
+--mqttformatstring
+{didName}
+--mqttclientid
+Open3E
+--config
+devices.json
+```
+
+Einbindung in evcc:
+```yaml
+meters:
+- name: wp_meter
+  type: custom
+  power:
+    source: mqtt
+    topic: open3e/CurrentElectricalPowerConsumptionSystem
+    timeout: 60s
+
+loadpoints:
+- title: Wärmepumpe
+  # circuit: heating
+  charger: wp_charger
+  meter: wp_meter
+  vehicle: heating2
+  # integrateddevice: true # Fahrzeugauswahl deaktivieren
+  mode: now
+  priority: 10
+
+chargers:
+- name: wp_charger
+  type: switchsocket
+  icon: heatpump
+  enabled:
+    source: script
+    cmd: /bin/sh -c 'echo true'
+  enable:
+    source: script
+    cmd: /bin/sh -c 'echo true' 
+  features:
+    - integrateddevice
+    - heating
+  power:
+    source: http
+    uri: http://localhost:7070/api/state
+    jq: .result.ext[0].power
+  standbypower: 10  
+
+vehicles:
+- name: heating2
+  type: custom
+  title: Wärmepumpe
+```
