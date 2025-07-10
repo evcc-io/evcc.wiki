@@ -190,104 +190,253 @@ network:
 
 log: info
 levels:
-  cache: error
-
+  cache: info
+  lp-1: info
+  site: info
+  
 # database configuration for persisting charge sessions and settings
 database:
   type: sqlite
   dsn: /var/lib/evcc/evcc.db
 
 # unique installation id
-plant: xxxxxx
+plant: xxx
 
 interval: 10s # control cycle interval
 
-sponsortoken: xxxxxx
-
-meters:
-- type: template
-  template: e3dc
-  usage: grid
-  host: 192.168.1.121
-  port: 502
-  name: grid1
-- type: template
-  template: e3dc
-  usage: pv
-  host: 192.168.1.121
-  port: 502
-  name: pv1
-- type: template
-  template: e3dc
-  usage: battery
-  host: 192.168.1.121
-  port: 502
-  name: battery1
-  capacity: 13.1 # in kWh
-
-chargers:
-- type: template
-  template: phoenix-ev-eth
-  modbus: tcpip
-  id: 255
-  host: 192.168.1.125
-  port: 502
-  name: wallbox1
-
-vehicles:
-- type: template
-  template: carwings
-  title: Nissan Leaf
-  user: xxxxxx
-  password: xxxxxx
-  capacity: 40
-  phases: 1
-  icon: car
-  cache: 15m
-  minCurrent: 6
-  maxCurrent: 25
-  name: ev1
-
-loadpoints:
-- title: xxxxxx
-  charger: wallbox1
-  vehicle: ev1
-  mode: pv
-  phases: 3
-  mincurrent: 6
-  maxcurrent: 20
-  soc:
-    poll:
-      mode: always
-      interval: 720m
+sponsortoken: xxx
 
 site:
-  title: xxxxxx
+  title: xxx
   meters:
     grid: grid1
     pv:
     - pv1
     battery:
     - battery1
+    aux:
+#    -
+    ext:
+    - wp_meter
+    - heating_meter
+    - home_meter
   residualPower: 100
+
+circuits:
+  - name: garage
+    title: Garage
+    maxCurrent: 32
+
+meters:
+- name: grid1
+  type: template
+  template: e3dc-rscp
+  usage: grid
+  host: 192.168.1.121
+  user: xxx
+  password: xxx
+  key: xxx
+- name: pv1
+  type: template
+  template: e3dc-rscp
+  usage: pv
+  host: 192.168.1.121
+  user: xxx
+  password: xxx
+  key: xxx
+- name: battery1
+  type: template
+  template: e3dc-rscp
+  usage: battery
+  host: 192.168.1.121
+  user: xxx
+  password: xxx
+  key: xxx
+  capacity: 13.1 # in kWh
+  dischargelimit: 500
+
+- name: wp_meter
+  type: custom
+  power:
+    source: mqtt
+    topic: open3e/CurrentElectricalPowerConsumptionSystem
+    timeout: 60s
+
+- name: heating_meter
+  type: template
+  template: shelly-pro-3em
+  host: 192.168.1.106
+
+- name: home_meter
+  type: custom
+  power:
+    source: mqtt
+    topic: e3dc/home/power
+    timeout: 60s
+
+loadpoints:
+- title: Garage Carmen
+  circuit: garage
+  charger: wallbox1
+  vehicle: ev1
+  mode: pv
+  priority: 20
+  soc:
+    poll:
+      mode: always
+      interval: 720m
+
+- title: Garage Olli
+  circuit: garage
+  charger: wallbox2
+  vehicle: ev2
+  mode: pv
+  priority: 30
+  soc:
+    poll:
+      mode: always
+      interval: 720m
+  
+
+- title: AC•THOR Heizstab
+  charger: myPV_ac-thor
+  vehicle: heating1
+  mode: off
+  priority: 1
+  enable:
+    threshold: -200 # einschalten, wenn 1 min. lang mind. 200W Überschuss vorhanden ist
+    delay: 1m
+  disable:
+    threshold: 200
+    delay: 10s
+
+- title: Wärmepumpe
+  charger: wp_charger
+  meter: wp_meter
+  vehicle: heating2
+  mode: now
+  priority: 10
+
+
+chargers:
+- name: wallbox1
+  type: template
+  template: phoenix-ev-eth
+  modbus: tcpip
+  id: 255
+  host: 192.168.1.40
+  port: 502  
+
+- name: wallbox2
+  type: template
+  template: phoenix-ev-eth
+  modbus: tcpip
+  id: 255
+  host: 192.168.1.41
+  port: 502
+
+
+- name: myPV_ac-thor
+  type: template
+  template: ac-thor
+  modbus: tcpip
+  id: 1
+  host: 192.168.1.145
+  port: 502
+
+
+- name: wp_charger
+  type: switchsocket
+  icon: heatpump
+  enabled:
+    source: script
+    cmd: /bin/sh -c 'echo true'
+  enable:
+    source: script
+    cmd: /bin/sh -c 'echo true' 
+  features:
+    - integrateddevice
+    - heating
+  power:
+    source: http
+    uri: http://localhost:7070/api/state
+    jq: .result.ext[0].power
+  standbypower: 10  
+
+vehicles:
+- name: ev1
+  type: template
+  template: carwings 
+  title: Nissan Leaf  
+  user: xxx  
+  password: xxx
+  capacity: 40  
+  phases: 1  
+  icon: car  
+  cache: 15m  
+  minCurrent: 6  
+  maxCurrent: 25  
+
+- name: ev2
+  type: template
+  template: bmw
+  title: BMW iX2
+  user: xxx
+  password: xxx
+  hcaptcha: xxx
+  vin: xxx
+  capacity: 65
+  phases: 3
+  icon: car
+  cache: 15m
+  minCurrent: 6
+  maxCurrent: 32
+
+- name: heating1
+  type: custom
+  title: Heizstab
+  icon: heater
+
+- name: heating2
+  type: custom
+  title: Wärmepumpe
+
 
 tariffs:
   currency: EUR # (default EUR)
   grid:
     type: fixed
-    price: 0.3923 # [currency]/kWh
+    price: 0.2963 # [currency]/kWh
   feedin:
     type: fixed
     price: 0.066891 # [currency]/kWh
+  solar:
+    - type: template
+      template: forecast-solar
+      lat: xxx
+      lon: xxx
+      dec: 25 # 0 = horizontal, 90 = vertikal
+      kwp: 8.5
+      az: -45 # Ausrichtung der PV-Module im Azimut in Grad. -180 = Norden, -90 = Osten, 0 = Süden, 90 = Westen, 180 = Norden
+    - type: template
+      template: forecast-solar
+      lat: xxx
+      lon: xxx
+      dec: 25 # 0 = horizontal, 90 = vertikal
+      kwp: 4
+      az: 135 # Ausrichtung der PV-Module im Azimut in Grad. -180 = Norden, -90 = Osten, 0 = Süden, 90 = Westen, 180 = Norden
+
 
 modbusproxy:
 - port: 502
-  uri: 192.168.1.125:502
+  uri: 192.168.1.40:502
+  readonly: true
+- port: 1502
+  uri: 192.168.1.41:502
   readonly: true
 
-# mqtt message broker
 mqtt:
-  broker: localhost:1883
+  broker: 192.168.1.180:1883
   topic: evcc # root topic for publishing, set empty to disable publishing
   clientid: 653555047
 
@@ -301,9 +450,12 @@ messaging:
       title: Guest connected
       msg: "${vehicleName} Guest connected, mode:${mode}"
   services:
-    - type: script
-      cmdline: /home/pi/evcc/evcc_message.sh # ev. anpassen
-      timeout: 50s
+    - type: custom
+      encoding: tsv
+      send:
+        source: script
+        cmd: /home/evcc/evcc_message.sh # ev. anpassen
+        timeout: 50s
 ```
 
 
