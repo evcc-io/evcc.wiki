@@ -385,4 +385,11 @@ vehicles:
 - name: heating2
   type: custom
   title: Wärmepumpe
+
+# mqtt message broker
+mqtt:
+  broker: 192.168.1.180:1883
+  topic: evcc # root topic for publishing, set empty to disable publishing
+  clientid: 653555047
+
 ```
