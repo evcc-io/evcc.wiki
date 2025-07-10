@@ -304,8 +304,10 @@ messaging:
 
 # Heizung
 
-Aktuell werkelt noch ein alte Ölheizung, Warmwasser wird mit Solarthermie unterstützt. Aber bereits alles durch 1-wire Sensoren in der Hausautomation überwacht.
+Viesmann Vitocal-250A Wärmepumpe mit Pufferspeicher und MyPV AC Thor mit 9kW Heizstab. Anbindung WP über open3e und MQTT an evcc. Details kommen demnächst.
 
-![grafik](https://github.com/evcc-io/evcc/assets/78646938/f14a89fe-a912-462c-ba50-d1df39630070)
+Visualisierung in FHEM mit 1-wire Sensoren.
+![grafik](https://github.com/user-attachments/assets/d8bac182-03ec-4c5c-9be4-522af2bef62a)
 
-Im Sommer/Herbst soll auf eine Wärmepumpe mit großem Pufferspeicher und zusätzlichen Heizstäben umgestellt werden. Solarthermie soll bleiben.
+Zusätzliche Daten von open3e:
+![grafik](https://github.com/user-attachments/assets/a38cb7e9-de75-4b31-97e2-1c379ca843ba)
