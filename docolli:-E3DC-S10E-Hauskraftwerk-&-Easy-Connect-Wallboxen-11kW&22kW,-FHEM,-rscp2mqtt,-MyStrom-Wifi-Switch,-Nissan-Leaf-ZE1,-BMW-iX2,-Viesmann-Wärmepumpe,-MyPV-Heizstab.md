@@ -496,6 +496,22 @@ devices.json
 
 Einbindung in evcc:
 ```yaml
+site:
+  title: xxx
+  meters:
+    grid: grid1
+    pv:
+    - pv1
+    battery:
+    - battery1
+    aux:
+#    -
+    ext:
+    - wp_meter
+    - heating_meter
+    - home_meter
+  residualPower: 100
+
 meters:
 - name: wp_meter
   type: custom
