@@ -3,7 +3,7 @@
 [EN](#english-version)
 
 # Deutsche Version
-Kia hat es - mal wieder geschafft - die evcc-Integration kaputt zu machen. Dieses mal besonders effektiv, indem zum Login ein Captcha hinzugefügt wurde, das sich programmatisch nicht lösen lässt. Damit hat evcc keine Möglichkeit mehr, die Fahrzeugdaten auszulesen, was zur Folge hat, dass sich Funktionen wie "lade bis zu 80% SOC" oder Ladepläne nicht mehr sinnvoll nutzen lassen.
+Kia hat zum Login ein Captcha hinzugefügt, dass sich programmatisch nicht lösen lässt. Damit hat evcc keine Möglichkeit mehr, die Fahrzeugdaten auszulesen, was zur Folge hat, dass sich Funktionen, wie "lade bis zu 80% SOC" oder Ladepläne, nicht mehr sinnvoll nutzen lassen.
 
 Um dieses Problem zu lösen, wurde die Kia-Integration so umgebaut, dass sie statt des zum Kia-Account gehörenden Passworts jetzt direkt das sogenannte Refresh-Token erwartet, das zuvor von evcc selbst ermittelt wurde. Stellt sich also die Frage:
 
@@ -58,7 +58,7 @@ Step 6: ✅ Your tokens are:
     - Access Token: <your access token - ignore this ;)>
 ```
 
-Den hinter "Refresh Token:" angezeigten String kopieren und als Passwort in der `evcc.yaml` bei der Definitions des Kias einsetzen.
+Den hinter "Refresh Token:" angezeigten String kopieren und als Passwort in der UI- oder `evcc.yaml`-Fahrzeugkonfiguration des Kias einsetzen.
 Danach evcc neu starten - fertig. 
 
 
@@ -94,10 +94,8 @@ This patch picks up the solution from the [Hyundai_Kia_Connector](https://github
 
 ### Add refresh token to `evcc.yaml`
 
-In your evcc.yaml, replace the `password` entry for your Kia vehicle(s) with the **`refresh_token`** from above and restart evcc.
+Replace the `password` entry for your Kia vehicles in the UI or `evcc.yaml` config with the **`refresh_token`** from above and restart evcc.
 
 _Don't worry about time constraints there. The refresh token seems to be valid for quite a while, roughly an hour I think._
 
 ### Done ;)
-
-Wfm, ymmv, uayor ;)
