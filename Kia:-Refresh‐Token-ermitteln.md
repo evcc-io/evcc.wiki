@@ -83,7 +83,7 @@ This patch picks up the solution from the [Hyundai_Kia_Connector](https://github
 
 ### Get the refresh token
 
-1) Follow instructions 1 to 3 from the [Hyundai_Kia_Conntactor discussion here[(https://github.com/Hyundai-Kia-Connect/kia_uvo/issues/1277#issuecomment-3223019018)
+1) Follow instructions 1 to 3 from the [Hyundai_Kia_Conntactor discussion here](https://github.com/Hyundai-Kia-Connect/kia_uvo/issues/1277#issuecomment-3223019018)
 
 1) if successful this will output something like this: 
     ``` bash
