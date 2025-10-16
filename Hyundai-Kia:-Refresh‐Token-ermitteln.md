@@ -52,7 +52,7 @@ Wichtig ist, dass der verwendete Browser
 Am einfachsten ist es, den [Punkten 1 bis 3 der Anleitungen auf dieser Seite](https://github.com/Hyundai-Kia-Connect/kia_uvo/issues/1277#issuecomment-3223019018) zu folgen.
 
 #### Hyundai:
-Das Python-Script zum Ermitteln des Refresh-Tokens ist hier: [HyundaiFetchApiTokensSelenium.py](https://gist.github.com/chrisf4lc0n/d5506bd69e0d07b53574442c972090fe)
+Das Python-Script zum Ermitteln des Refresh-Tokens ist hier: [HyundaiFetchApiTokensSelenium.py](https://gist.github.com/Maaxion/22a38ba8fb06937da18482ddf35171ac)
 
 War alles erfolgreich, sollte am Ende eine Ausgabe wie diese zu sehen sein:
 
@@ -91,7 +91,7 @@ This patch picks up the solution from the [Hyundai_Kia_Connector](https://github
 Follow instructions 1 to 3 from the [Hyundai_Kia_Conntactor discussion here](https://github.com/Hyundai-Kia-Connect/kia_uvo/issues/1277#issuecomment-3223019018)
 
 #### Hyundai
-The Python script to generate the refresh token is here: [HyundaiFetchApiTokensSelenium.py](https://gist.github.com/chrisf4lc0n/d5506bd69e0d07b53574442c972090fe)
+The Python script to generate the refresh token is here: [HyundaiFetchApiTokensSelenium.py](https://gist.github.com/Maaxion/22a38ba8fb06937da18482ddf35171ac)
 
 1) if successful this will output something like this: 
     ``` bash
