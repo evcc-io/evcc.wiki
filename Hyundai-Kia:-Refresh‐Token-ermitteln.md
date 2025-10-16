@@ -48,11 +48,13 @@ Wichtig ist, dass der verwendete Browser
 
 ## Refresh-Token ermitteln und benutzen
 
-#### Kia:
-Am einfachsten ist es, den [Punkten 1 bis 3 der Anleitungen auf dieser Seite](https://github.com/Hyundai-Kia-Connect/kia_uvo/issues/1277#issuecomment-3223019018) zu folgen.
+- **Für Kia**:
 
-#### Hyundai:
-Das Python-Script zum Ermitteln des Refresh-Tokens ist hier: [HyundaiFetchApiTokensSelenium.py](https://gist.github.com/Maaxion/22a38ba8fb06937da18482ddf35171ac)
+  Am einfachsten ist es, den [Punkten 1 bis 3 der Anleitungen auf dieser Seite](https://github.com/Hyundai-Kia-Connect/kia_uvo/issues/1277#issuecomment-3223019018) zu folgen.
+
+- **Für Hyundai**:
+
+  Das Python-Script zum Ermitteln des Refresh-Tokens ist hier: [HyundaiFetchApiTokensSelenium.py](https://gist.github.com/Maaxion/22a38ba8fb06937da18482ddf35171ac), dann den [Punkten 2-3 der Anleitung auf dieser Seite](https://github.com/Hyundai-Kia-Connect/kia_uvo/issues/1277#issuecomment-3223019018) folgen.
 
 War alles erfolgreich, sollte am Ende eine Ausgabe wie diese zu sehen sein:
 
@@ -62,7 +64,7 @@ Step 6: ✅ Your tokens are:
     - Access Token: <your access token - ignore this ;)>
 ```
 
-Den hinter "Refresh Token:" angezeigten String kopieren und als Passwort in der UI- oder `evcc.yaml`-Fahrzeugkonfiguration des Kias einsetzen.
+Den hinter "Refresh Token:" angezeigten String kopieren und als Passwort in der UI- oder `evcc.yaml`-Fahrzeugkonfiguration des Fahrzeuges einsetzen.
 Danach evcc neu starten - fertig. 
 
 
@@ -87,13 +89,15 @@ This patch picks up the solution from the [Hyundai_Kia_Connector](https://github
 
 ### Get the refresh token
 
-#### Kia
-Follow instructions 1 to 3 from the [Hyundai_Kia_Conntactor discussion here](https://github.com/Hyundai-Kia-Connect/kia_uvo/issues/1277#issuecomment-3223019018)
+- **For Kia**:
+  
+  Follow instructions 1 to 3 from the [Hyundai_Kia_Conntactor discussion here](https://github.com/Hyundai-Kia-Connect/kia_uvo/issues/1277#issuecomment-3223019018)
 
-#### Hyundai
-The Python script to generate the refresh token is here: [HyundaiFetchApiTokensSelenium.py](https://gist.github.com/Maaxion/22a38ba8fb06937da18482ddf35171ac)
+- **For Hyundai**:
 
-1) if successful this will output something like this: 
+  The Python script to generate the refresh token is here: [HyundaiFetchApiTokensSelenium.py](https://gist.github.com/Maaxion/22a38ba8fb06937da18482ddf35171ac). Then follow instructions 2 to 3 from the [Hyundai_Kia_Conntactor discussion here](https://github.com/Hyundai-Kia-Connect/kia_uvo/issues/1277#issuecomment-3223019018)
+
+If successful this will output something like this: 
     ``` bash
     Step 6: ✅ Your tokens are:
         - Refresh Token: <your refresh token>
@@ -102,7 +106,7 @@ The Python script to generate the refresh token is here: [HyundaiFetchApiTokensS
 
 ### Add refresh token to `evcc.yaml`
 
-Replace the `password` entry for your Kia vehicles in the UI or `evcc.yaml` config with the **`refresh_token`** from above and restart evcc.
+Replace the `password` entry for your vehicle in the UI or `evcc.yaml` config with the **`refresh_token`** from above and restart evcc.
 
 _Don't worry about time constraints there. The refresh token seems to be valid for quite a while, roughly an hour I think._
 
