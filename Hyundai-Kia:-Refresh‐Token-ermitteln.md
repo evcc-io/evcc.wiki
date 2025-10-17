@@ -91,11 +91,11 @@ This patch picks up the solution from the [Hyundai_Kia_Connector](https://github
 
 - **For Kia**:
   
-  Follow instructions 1 to 3 from the [Hyundai_Kia_Conntactor discussion here](https://github.com/Hyundai-Kia-Connect/kia_uvo/issues/1277#issuecomment-3223019018)
+  Follow instructions 1 to 3 from the [Hyundai_Kia_Connect discussion here](https://github.com/Hyundai-Kia-Connect/kia_uvo/issues/1277#issuecomment-3223019018)
 
 - **For Hyundai**:
 
-  The Python script to generate the refresh token is here: [HyundaiFetchApiTokensSelenium.py](https://gist.github.com/Maaxion/22a38ba8fb06937da18482ddf35171ac). Then follow instructions 2 to 3 from the [Hyundai_Kia_Conntactor discussion here](https://github.com/Hyundai-Kia-Connect/kia_uvo/issues/1277#issuecomment-3223019018)
+  The Python script to generate the refresh token is here: [HyundaiFetchApiTokensSelenium.py](https://gist.github.com/Maaxion/22a38ba8fb06937da18482ddf35171ac). Then follow instructions 2 to 3 from the [Hyundai_Kia_Connect discussion here](https://github.com/Hyundai-Kia-Connect/kia_uvo/issues/1277#issuecomment-3223019018)
 
 If successful this will output something like this: 
     ``` bash
