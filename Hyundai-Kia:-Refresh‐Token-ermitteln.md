@@ -1,3 +1,4 @@
+# tl;dr; Have a look at the [gist](https://gist.github.com/RustyDust/e2a7be978affd85fb5ef5a345f31f67a)
 
 [DE](#deutsche-version)
 [EN](#english-version)
