@@ -66,7 +66,7 @@ You need to have the following installed on your computer
 ### **Hyundai**
 1) **Linux/MacOS:**
    ``` bash
-   python -/bluelinktoken.py --brand hyundai
+   python ./bluelinktoken.py --brand hyundai
    ```
 1) **Windows:**
    ``` powershell
