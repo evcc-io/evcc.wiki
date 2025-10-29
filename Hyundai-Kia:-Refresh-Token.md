@@ -41,7 +41,7 @@ You need to have the following installed on your computer
       > **Do not** double click the python file to run it. If you do, the terminal will close after
       > the program ends, giving you no chance to copy the `refresh token`.
    
-      Open `cmd` in the same dir you downloaded the Python file into:
+      Open `cmd` in the same dir you downloaded the Python file into (or continue in the powershell from the previous step):
       ``` powershell
       python -m venv .venv
       .\.venv\Scripts\Activate.ps1
