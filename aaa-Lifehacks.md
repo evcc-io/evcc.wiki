@@ -70,7 +70,7 @@ chargers:
 loadpoints:
 - title: Bat_Sperre
   charger: bat_sperre
-  mode: pv
+  mode: minpv
 ```
 
 ## steuerbaren Hausspeicher ohne dynamischen Tarif aus dem Netz laden
