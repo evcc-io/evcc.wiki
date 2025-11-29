@@ -37,7 +37,7 @@ Durch die Auswahl des entsprechenden Templates kann die Netzladefunktion verwend
 
 Wird noch das `kostal-plenticore`-Template genutzt, ist nur die Batteriesperre möglich (**keine** Netzladung!). Die Aufspaltung in zwei Templates ist aktuell ein notwendiger Kompromiss. Die Ursachen sind bisher nicht ersichtlich geworden.
 
-In einer UI basierten Batterie-Konfiguration heißt das Template `Plenticore Hybrid, inkl. Netzladung der Hausbatterie` und muss ggf. anstelle des vorherigen Templates eingerichtet werden. Die Einstellung im UI hat Priorität vor der Konfiguration in der `evcc.yaml`. Hierbei auf Eindeutigkeit achten, eine Batterie sollte auch nur einmal konfiguriert werden!
+In einer UI basierten Batterie-Konfiguration heißt das Template `Plenticore Hybrid, inkl. Netzladung der Hausbatterie` und muss ggf. anstelle des vorherigen Templates eingerichtet werden. Die Einstellung im UI hat Priorität vor der Konfiguration in der `evcc.yaml`. **Hierbei auf Eindeutigkeit achten, eine Batterie sollte auch nur einmal konfiguriert werden!**
 
 ## Generelle Voraussetzungen:
 1. **Prüfen, ob die externe Modbussteuerung aktiviert ist** (_Handwerkerzugang!_)
