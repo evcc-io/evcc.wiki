@@ -83,7 +83,7 @@ Nachdem evcc in den Batteriemodus "normal" umgeschaltet hat, verringert sich die
 
 _Um die Entladungsleistung wiederherzustellen, ist eine Umschaltung in den Modus "interne Batteriesteuerung" kurzzeitig, bzw. ein Neustart des Wechselrichters, notwendig._
 
-Für eine Analyse sind die Modbus-Register 1042 (minsoc) und 1028 (relative Ladeleistung) interessant. _Die Schutzfunktion des Wechselrichters erhöht im Winter ggf. dynamisch den Mindestladestand der Hausbatterie, um einen kritischen Ladezustand und häufige Zwangsladung zu vermeiden._
+Für eine Analyse sind die Modbus-Register 1042 (minsoc) und 1034 (absolute Ladeleistung) interessant. _Die Schutzfunktion des Wechselrichters erhöht im Winter ggf. dynamisch den Mindestladestand der Hausbatterie, um einen kritischen Ladezustand und häufige Zwangsladung zu vermeiden._
 
 <!---
 Nach bisherigen Erkentnissen kann auch das KSEM eine erneute Entladung der Batterie unterbinden. Hierbei ist darauf zu achten, dass _keine_ Wechselrichter im KSEM konfiguriert sind. 
