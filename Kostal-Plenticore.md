@@ -8,7 +8,7 @@ https://docs.evcc.io/docs/devices/meters#plenticore-hybrid-inkl-netzladung-der-h
 
 ## Grundsätzliches Funktionsprinzip der Batterieladung
 Die Netzladefunktion bei Kostal Wechselrichtern arbeitet nach folgendem Prinzip: 
-1. evcc gibt via Modbus einen Prozentwert für die maximale Wirkleistung vor, mit der die Batterie geladen wird (z.B. `-100%`). Dies führt zur Ladung der Batterie mit der technisch maximal erlaubten Wirkleistung, abhängig vom Ausbau der Batterie (Anzahl der Einheiten) und Leistung des Wechselrichters. 
+1. evcc gibt via Modbus einen Prozentwert für die maximale Wirkleistung vor, mit der die Batterie geladen wird. Dies führt zur Ladung der Batterie mit der technisch maximal erlaubten Wirkleistung, abhängig vom Ausbau der Batterie (Anzahl der Einheiten) und Leistung des Wechselrichters. 
 2. Nach Beenden der Ladung beschreibt evcc _keine_ Register des Wechselrichters mehr. Ein Watchdog des Wechselrichters führt nach Ablauf dazu, dass die interne Regelung des Wechselrichters wieder übernimmt und eine entsprechende passende Leistung abgegeben wird. 
 
 **Hierbei ist wichtig, dass kein anderes System schreibend auf den Wechselrichter zugreift, da sonst verhindert wird, dass die interne Regelung übernimmt. Die Entladeleistung der Batterie wird somit nicht auf den aktuellen Bedarf geregelt, da die externe Steuerung aktiv bleibt.**
