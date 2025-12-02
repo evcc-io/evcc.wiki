@@ -21,12 +21,12 @@ You need to have the following installed on your computer
 1) Copy the script from below to your local hard drive:
    1) **Linux/MacOS**
       ``` bash 
-      wget -O bluelinktoken.py https://gist.github.com/RustyDust/e2a7be978affd85fb5ef5a345f31f67a/raw/3504e7f086be19caf182e208a4327ad841f5b1e7/bluelinktoken.py
+      wget -O bluelinktoken.py https://raw.githubusercontent.com/RustyDust/bluelink_refresh_token/refs/heads/main/bluelinktoken.py
       ```
    1) **Windows**  
       Run in `powershell`:
       ``` powershell
-      iwr -UseBasicParsing -OutFile bluelinktoken.py https://gist.github.com/RustyDust/e2a7be978affd85fb5ef5a345f31f67a/raw/3504e7f086be19caf182e208a4327ad841f5b1e7/bluelinktoken.py
+      iwr -UseBasicParsing -OutFile bluelinktoken.py https://raw.githubusercontent.com/RustyDust/bluelink_refresh_token/refs/heads/main/bluelinktoken.py
       ```
 
 1) Prepare the python runtime environment (you _do_ have Python3 installed, right?)
