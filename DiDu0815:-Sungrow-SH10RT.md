@@ -23,11 +23,17 @@
 ### Notifications
 * Pushover
 
-### Tweaks for features not yet implemented in evcc core
-MQTT (Node-RED + Mosquitto)
-* Set home battery prioritySoC based on Open-Meteo solar forecast
+### Tweaks
+For features not yet implemented in evcc core - MQTT (Node-RED + Mosquitto)
+
+* Flow: Set home battery prioritySoC based on Open-Meteo solar forecast
   * Winter: 95%
   * Summer: 40%
   * Spring/Autumn: 80%
-* Set home battery minSoC based on Tibber electricity forecast
+
+<img width="1038" height="279" alt="image" src="https://github.com/user-attachments/assets/fcfc1872-4c85-4c4d-9112-35e959b5fc58" />
+
+* Flow: Set home battery minSoC based on Tibber electricity forecast
   * lock home battery against discharge if high Tibber energy price peaks ahead (spread >= 10ct over the next 8h)
+
+<img width="1055" height="367" alt="image" src="https://github.com/user-attachments/assets/0be4d816-3df9-467b-9a72-3c091fd7d11b" />
