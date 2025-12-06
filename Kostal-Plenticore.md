@@ -33,7 +33,7 @@ Die Softwareversionen repräsentieren dabei den Wechselrichter-Typ (ohne Gewähr
 Die Umstellung auf die Netzladungsfunktion liegt beim Anwender, und zwar durch die Auswahl des entsprechenden Templates.
 --->
 
-Durch die Auswahl des entsprechenden Templates kann die Netzladefunktion verwendet werden.
+Durch die Auswahl des entsprechenden Templates kann die Netzladefunktion verwendet werden, die Ladeleistung ist eine notwendige Angabe (maxchargepower), z.B. 4200. Sie hängt von der Hardwarekonfiguration ab und lässt sich in den Datenblättern oder Registern des Wechselrichters ablesen.
 
 Wird noch das `kostal-plenticore`-Template genutzt, ist nur die Batteriesperre möglich (**keine** Netzladung!). Die Aufspaltung in zwei Templates ist aktuell ein notwendiger Kompromiss. Die Ursachen sind bisher nicht ersichtlich geworden.
 
@@ -104,6 +104,6 @@ Inzwischen ist der Batteriemodus auch über die REST-API (oder MQTT) steuerbar, 
 <!--- Im Sinne der wirtschaftlichen, nachhaltigen und sicheren Netzladung sind die Ladungsverluste und Vorgaben zu berücksichtigen! --->
 
 Ab dem Release 0.210.3 wird nicht mehr das relative Laderegister 1024 auf 0% (hold) bzw. 100% (charge) gesetzt, sondern die absolute Batterieleistung in Register 1034. In der Konfiguration ist jetzt der maxchargepower Parameter notwendig und sollte auf einen passenden positiven Wert entsprechend möglichen Batterieleistung gesetzt werden. 
-**Die Netzladung funktioniert erst wieder, nachdem die nötige Angabe gemacht wurde (breaking change).**
+**Die Netzladung funktioniert erst wieder, nachdem die nötige Angabe gemacht wurde (breaking change). Bitte die Datenblätter prüfen, vorheriger Standard war: 4200**
 
 PS: in der Diskussion [#16965](https://github.com/evcc-io/evcc/discussions/16965) und weiteren lohnt sich das Nachschlagen - und auch die [Lifehacks](https://github.com/evcc-io/evcc/wiki/aaa-Lifehacks) sind einen Blick wert! 
