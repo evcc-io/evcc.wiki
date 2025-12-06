@@ -105,6 +105,6 @@ Inzwischen ist der Batteriemodus auch über die REST-API (oder MQTT) steuerbar, 
 
 Ab dem Release 0.210.3 wird nicht mehr das relative Laderegister 1024 auf 0% (hold) bzw. 100% (charge) gesetzt, sondern die absolute Batterieleistung in Register 1034. In der Konfiguration ist jetzt der maxchargepower Parameter notwendig und sollte auf einen passenden positiven Wert entsprechend möglichen Batterieleistung gesetzt werden. 
 **Die Netzladung funktioniert erst wieder, nachdem die nötige Angabe gemacht wurde (breaking change). Bitte die Datenblätter prüfen, vorheriger Standard war: 4200**.
-Die Werte stehen auch in dem Registern 1038/1040.
+Die Werte stehen auch in den Registern 1038/1040.
 
 PS: in der Diskussion [#16965](https://github.com/evcc-io/evcc/discussions/16965) und weiteren lohnt sich das Nachschlagen - und auch die [Lifehacks](https://github.com/evcc-io/evcc/wiki/aaa-Lifehacks) sind einen Blick wert! 
