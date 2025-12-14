@@ -222,3 +222,43 @@ Hier wird dann nicht die Energiemenge (kWh) vorgegeben, sondern die zu ladenden 
     minCurrent: 6
     maxCurrent: 16
  ```
+
+## dynamische Lastmanagement-Anpassung zur Beachtung der Schieflast (20A) bei 1p-laden  
+
+Man kann einfach `maxCurrent` auf 20A einstellen. Dabei kann es jedoch zu einem Schieflastwert > 20A kommen, wenn die Wallbox-Phase durch andere Verbraucher belastet wird.
+
+Durch die unten aufgeführte Lastmanagement Konfiguration, wird das jedoch vermieden.
+
+Zur Info: Die Wallbox ist mit ihrem L1 an L3 vom Netz angeschlossen und dem Circuit "load" zugeordnet.
+```
+- name: main
+  title: Hausanschluss
+  maxCurrent: 35
+  maxPower: 24000
+  meter: db:16 #grid
+- name: load
+  title: Carport
+  maxCurrent: 20  # wegen Schieflast@1p
+  maxPower: 11500 # wegen Genehmigung
+  parent: main
+  GetMaxCurrent:
+    source: calc
+    add:
+    - source: calc
+      min: # Minimum von L1 und L2
+      - source: http
+        uri: localhost:7070/api/state?jq=.grid
+        jq: .currents[0] #L1
+      - source: http
+        uri: localhost:7070/api/state?jq=.grid
+        jq: .currents[1] #L2
+    - source: http
+      uri: localhost:7070/api/state?jq=.grid
+      jq: .currents[2] #L3
+      scale: -1
+    - source: http
+      uri: localhost:7070/api/state?jq=.loadpoints[0]
+      jq: .chargeCurrents[0] # L1 der Wallbox      
+    - source: const
+      value: 20
+```
