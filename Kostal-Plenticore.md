@@ -16,7 +16,9 @@ Die Netzladefunktion bei Kostal Wechselrichtern arbeitet nach folgendem Prinzip:
 * Bei schreibendem Zugriff auf andere Register der externen Batteriesteuerung wird ggf. auch verhindert, dass die interne Regelung übernimmt. Die Entladeleistung der Batterie würde nicht auf den aktuellen Bedarf geregelt, da die externe Steuerung aktiv bleibt.
 
 ## Probleme bei Wechselrichtern älterer Generationen
-Leider haben bisherigen Rückmeldungen gezeigt, dass genau dies bei manchen Wechselrichtern älterer Generation nicht funktioniert. Es wird aktuell davon ausgegangen, dass nur der Hersteller Abhilfe schaffen kann. Jeder Kunde sollte dazu bei Bedarf eigenständig den [Herstellersupport](https://www.kostal-solar-electric.com/de/service-support/kontakt/) nutzen! Je mehr sich hier an Kostal wenden, desto wahrscheinlicher, dass dieser eine Lösung anbietet. _Nutzt dann bitte das Stichwort "Modbus Timeout EVCC", aber bitte erst nachdem alle anderen Ursachen ausgeschlossen wurden (Konfigurationsfehler, etc.)!_
+Leider haben bisherigen Rückmeldungen gezeigt, dass genau dies bei manchen Wechselrichtern älterer Generation nicht funktioniert. Es wird aktuell davon ausgegangen, dass nur der Hersteller Abhilfe schaffen kann. 
+
+Jeder Kunde sollte dazu bei Bedarf den [Herstellersupport](https://www.kostal-solar-electric.com/de/service-support/kontakt/) nutzen und eng mit dem Installateur (Garantie) abstimmen! _Nutzt dann bitte das Stichwort "Modbus Timeout EVCC", aber bitte erst nachdem alle anderen Ursachen ausgeschlossen wurden (Konfigurationsfehler, etc.)!_
 
 Grundsätzlich ist das Template `kostal-plenticore-gen2` für alle Kostal Plenticore Wechselrichter (G1/G2/G3) anwendbar. Anhand der Informationen auf der Webseite des Wechselrichters können die Details abgelesen werden 
 
