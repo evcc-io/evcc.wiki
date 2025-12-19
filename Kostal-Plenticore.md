@@ -16,7 +16,7 @@ Die Netzladefunktion bei Kostal Wechselrichtern arbeitet nach folgendem Prinzip:
 * Bei schreibendem Zugriff auf andere Register der externen Batteriesteuerung wird ggf. auch verhindert, dass die interne Regelung übernimmt. Die Entladeleistung der Batterie würde nicht auf den aktuellen Bedarf geregelt, da die externe Steuerung aktiv bleibt.
 
 ## Probleme bei Wechselrichtern älterer Generationen
-Leider haben bisherigen Rückmeldungen gezeigt, dass genau dies bei manchen Wechselrichtern älterer Generation nicht funktioniert. Es wird aktuell davon ausgegangen, dass nur der Hersteller Abhilfe schaffen kann. 
+Leider haben bisherigen Rückmeldungen gezeigt, dass genau dies bei manchen Wechselrichtern älterer Generation nicht funktioniert. Es wird aktuell davon ausgegangen, dass nur der Hersteller Abhilfe schaffen kann. Betroffen sind wenige, aber nicht alle G1 Hybrid-Wechselrichter. Eine genaue Identifizierung war bisher nicht möglich.
 
 Jeder Kunde sollte dazu bei Bedarf den [Herstellersupport](https://www.kostal-solar-electric.com/de/service-support/kontakt/) nutzen und eng mit dem Installateur (Garantie) abstimmen! _Nutzt dann bitte das Stichwort "Modbus Timeout EVCC", aber bitte erst nachdem alle anderen Ursachen ausgeschlossen wurden (Konfigurationsfehler, etc.)!_
 
