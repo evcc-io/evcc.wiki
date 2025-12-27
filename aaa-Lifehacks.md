@@ -109,31 +109,25 @@ Das Topic "Haus/batMode" liefert in dem Beispiel den Case zurück und kann/soll 
     switch:
     - case: 1 # normal
       set:
-        source: sequence
+        source: const
+        value: 1
         set:
-        - source: const
-          value: 1
-          set:
-            source: mqtt
-            topic: Haus/batMode
+          source: mqtt
+          topic: Haus/batMode
     - case: 2 # hold
       set:
-        source: sequence
+        source: const
+        value: 2
         set:
-        - source: const
-          value: 2
-          set:
-            source: mqtt
-            topic: Haus/batMode
+          source: mqtt
+          topic: Haus/batMode
     - case: 3 # charge
       set:
-        source: sequence
+        source: const
+        value: 3
         set:
-        - source: const
-          value: 3
-          set:
-            source: mqtt
-            topic: Haus/batMode
+          source: mqtt
+          topic: Haus/batMode
 ```
 
 ## Temperatur-Hysterese für Wärmepumpe/Heizstab
