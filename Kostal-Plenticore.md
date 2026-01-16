@@ -35,9 +35,10 @@ Die Softwareversionen repräsentieren dabei den Wechselrichter-Typ (ohne Gewähr
 Die Umstellung auf die Netzladungsfunktion liegt beim Anwender, und zwar durch die Auswahl des entsprechenden Templates.
 --->
 
-Durch die Auswahl des entsprechenden Templates kann die Netzladefunktion verwendet werden, die Ladeleistung ist eine notwendige Angabe (maxchargepower), z.B. 4200. Sie hängt von der Hardwarekonfiguration ab und lässt sich in den Datenblättern oder Register 1038 des Wechselrichters ablesen.
+Durch die Auswahl des entsprechenden Templates kann die Netzladefunktion verwendet werden, die Ladeleistung ist eine notwendige Angabe (maxchargepower), z.B. 4200. Sie hängt von der Hardwarekonfiguration ab und lässt sich in den Datenblättern oder Register 1038 des Wechselrichters ablesen. Optional werden neuerdings auch Vorschlagswerte dargestellt.
 
-Wird noch das `kostal-plenticore`-Template genutzt, ist nur die Batteriesperre möglich (**keine** Netzladung!). Die Aufspaltung in zwei Templates ist aktuell ein notwendiger Kompromiss. Die Ursachen sind bisher nicht ersichtlich geworden.
+Bei Nutzung des kostal-plenticore-Templates ist nur die Batteriesperre möglich (**keine** Netzladung!). Anders als das andere Template ermöglicht es jedoch das Laden der Hausbatterie mit Überschussenergie während der Batteriesperre ("hold").
+Die Aufspaltung in zwei Templates ist derzeit ein notwendiger Kompromiss. Die Ursachen sind bisher nicht bekannt.
 
 In einer UI basierten Batterie-Konfiguration heißt das Template `Plenticore Hybrid, inkl. Netzladung der Hausbatterie` und muss ggf. anstelle des vorherigen Templates eingerichtet werden. Die Einstellung im UI hat Priorität vor der Konfiguration in der `evcc.yaml`. **Hierbei auf Eindeutigkeit achten, eine Batterie sollte auch nur einmal konfiguriert werden!**
 
@@ -78,7 +79,7 @@ Z.B. nach wenigen Minuten zur Probe (Batteriemodus war "charge"):
 ![image](https://github.com/user-attachments/assets/854c0052-4381-43d2-8e7b-99f77a38408e)
 
 
-Nachdem evcc in den Batteriemodus "normal" umgeschaltet hat, verringert sich die Ladeleistung langsam, bis nach wenigen Minuten wieder entladen werden sollte.
+Nachdem evcc in den Batteriemodus "normal" umgeschaltet hat, verringert sich die Ladeleistung langsam, bis nach wenigen Minuten die Entladung wieder startet.
 
 
 ## Fehlersuche
@@ -87,15 +88,7 @@ Nachdem evcc in den Batteriemodus "normal" umgeschaltet hat, verringert sich die
 
 _Um die Entladungsleistung wiederherzustellen, ist eine Umschaltung in den Modus "interne Batteriesteuerung" kurzzeitig, bzw. ein Neustart des Wechselrichters, notwendig._
 
-Für eine Analyse sind die Modbus-Register 1042 (minsoc) und 1034/1040 (absolute Ladeleistung/Entladeleistung) interessant. _Die Schutzfunktion des Wechselrichters erhöht im Winter ggf. dynamisch den Mindestladestand der Hausbatterie, um einen kritischen Ladezustand und häufige Zwangsladung zu vermeiden._
-
-<!---
-Nach bisherigen Erkentnissen kann auch das KSEM eine erneute Entladung der Batterie unterbinden. Hierbei ist darauf zu achten, dass _keine_ Wechselrichter im KSEM konfiguriert sind. 
-
-`http://KSEM-IP/kostal-solar-electric/app`
-
-![grafik](https://github.com/user-attachments/assets/e99aea19-d9f2-4a04-bbe7-fc1287e6a951)
---->
+Für eine Analyse sind die Modbus-Register 1042 (minsoc) und 1034 (absolute Batterieleistung) interessant. _Die Schutzfunktion des Wechselrichters erhöht im Winter ggf. dynamisch den Mindestladestand der Hausbatterie, um einen kritischen Ladezustand und häufige Zwangsladung zu vermeiden._
 
 Die Netzladefunktion lässt sich auch manuell über die Kommandozeile von evcc anstarten. Folgender Befehl lädt die Batterie für 30s: 
 `sudo evcc -c /etc/evcc.yaml -l trace meter battery1 -b charge -w 30s`
@@ -103,9 +96,8 @@ Die weiteren Batteriemodus können mit `normal` oder `hold` eingestellt werden.
 
 Inzwischen ist der Batteriemodus auch über die REST-API (oder MQTT) steuerbar, d.h. eine externe Automatisierung kann evcc den Batteriemodus extern vorgeben (siehe [Doku batterymode](https://docs.evcc.io/docs/integrations/rest-api)).
 
-<!--- Im Sinne der wirtschaftlichen, nachhaltigen und sicheren Netzladung sind die Ladungsverluste und Vorgaben zu berücksichtigen! --->
+Ab dem Release 0.210.3 bzw. 0.211.2 wird nicht mehr das relative Laderegister 1024 auf 0% (hold) bzw. 100% (charge) gesetzt, sondern die absolute Batterieleistung in Register 1034. In der Konfiguration ist jetzt der maxchargepower Parameter notwendig und sollte auf einen passenden positiven Wert entsprechend möglichen Batterieleistung gesetzt werden (siehe Vorschlagsliste optionaler Parameter). 
 
-Ab dem Release 0.210.3 bzw. 0.211.2 wird nicht mehr das relative Laderegister 1024 auf 0% (hold) bzw. 100% (charge) gesetzt, sondern die absolute Batterieleistung in Register 1040 oder 1034.In der Konfiguration ist jetzt der maxchargepower Parameter notwendig und sollte auf einen passenden positiven Wert entsprechend möglichen Batterieleistung gesetzt werden. 
 
 **Die Netzladung funktioniert erst wieder, nachdem die nötige Angabe gemacht wurde (breaking change). Bitte die Datenblätter prüfen.** 
 Die Werte stehen auch im Register 1038 (max. Ladeleistung).
