@@ -101,6 +101,6 @@ Ab dem Release 0.210.3 bzw. 0.211.2 wird nicht mehr das relative Laderegister 10
 **Die Netzladung funktioniert erst wieder, nachdem die nötige Angabe gemacht wurde (breaking change). Bitte die Datenblätter prüfen.** 
 Die Werte stehen auch im Register 1038 (max. Ladeleistung).
 
-Damit der Wechsel der Batteriemodus mit dem Plenticore zwischen "charge" und "hold" erfolgreich ist, entsteht bei Bedarf ein entsprechender Übergangszeitraum der Umschaltung ([PR#26972](https://github.com/evcc-io/evcc/pull/26972)).
+Damit der Wechsel der Batteriemodus mit dem Plenticore zwischen "normal", "charge" und "hold" erfolgreich ist, entsteht bei Bedarf ein entsprechender Übergangszeitraum der Umschaltung ([PR#26972](https://github.com/evcc-io/evcc/pull/26972)).
 
 PS: in der Diskussion [#16965](https://github.com/evcc-io/evcc/discussions/16965) und weiteren lohnt sich das Nachschlagen - und auch die [Lifehacks](https://github.com/evcc-io/evcc/wiki/aaa-Lifehacks) sind einen Blick wert! 
