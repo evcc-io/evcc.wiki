@@ -37,7 +37,7 @@ Die Umstellung auf die Netzladungsfunktion liegt beim Anwender, und zwar durch d
 
 Durch die Auswahl des entsprechenden Templates kann die Netzladefunktion verwendet werden, die Ladeleistung ist eine notwendige Angabe (maxchargepower), z.B. 4200. Sie hängt von der Hardwarekonfiguration ab und lässt sich in den Datenblättern oder Register 1038 des Wechselrichters ablesen. Optional werden neuerdings auch Vorschlagswerte dargestellt.
 
-Bei Nutzung des kostal-plenticore-Templates ist nur die Batteriesperre möglich (**keine** Netzladung!). Anders als das andere Template ermöglicht es jedoch das Laden der Hausbatterie mit Überschussenergie während der Batteriesperre ("hold").
+Bei Nutzung des kostal-plenticore-Templates ist nur die Batteriesperre möglich (**keine** Netzladung!).
 Die Aufspaltung in zwei Templates ist derzeit ein notwendiger Kompromiss. Die Ursachen sind bisher nicht bekannt.
 
 In einer UI basierten Batterie-Konfiguration heißt das Template `Plenticore Hybrid, inkl. Netzladung der Hausbatterie` und muss ggf. anstelle des vorherigen Templates eingerichtet werden. Die Einstellung im UI hat Priorität vor der Konfiguration in der `evcc.yaml`. **Hierbei auf Eindeutigkeit achten, eine Batterie sollte auch nur einmal konfiguriert werden!**
@@ -88,7 +88,7 @@ Nachdem evcc in den Batteriemodus "normal" umgeschaltet hat, verringert sich die
 
 _Um die Entladungsleistung wiederherzustellen, ist eine Umschaltung in den Modus "interne Batteriesteuerung" kurzzeitig, bzw. ein Neustart des Wechselrichters, notwendig._
 
-Für eine Analyse sind die Modbus-Register 1042 (minsoc) und 1034 (absolute Batterieleistung) interessant. _Die Schutzfunktion des Wechselrichters erhöht im Winter ggf. dynamisch den Mindestladestand der Hausbatterie, um einen kritischen Ladezustand und häufige Zwangsladung zu vermeiden._
+Für eine Analyse sind die Modbus-Register 1042 (minsoc) bzw. 1034/1040 (absolute Batterie-/Entladeleistung) interessant. _Die Schutzfunktion des Wechselrichters erhöht im Winter ggf. dynamisch den Mindestladestand der Hausbatterie, um einen kritischen Ladezustand und häufige Zwangsladung zu vermeiden._
 
 Die Netzladefunktion lässt sich auch manuell über die Kommandozeile von evcc anstarten. Folgender Befehl lädt die Batterie für 30s: 
 `sudo evcc -c /etc/evcc.yaml -l trace meter battery1 -b charge -w 30s`
@@ -96,7 +96,7 @@ Die weiteren Batteriemodus können mit `normal` oder `hold` eingestellt werden.
 
 Inzwischen ist der Batteriemodus auch über die REST-API (oder MQTT) steuerbar, d.h. eine externe Automatisierung kann evcc den Batteriemodus extern vorgeben (siehe [Doku batterymode](https://docs.evcc.io/docs/integrations/rest-api)).
 
-Ab dem Release 0.210.3 bzw. 0.211.2 wird nicht mehr das relative Laderegister 1024 auf 0% (hold) bzw. 100% (charge) gesetzt, sondern die absolute Batterieleistung in Register 1034. In der Konfiguration ist jetzt der maxchargepower Parameter notwendig und sollte auf einen passenden positiven Wert entsprechend möglichen Batterieleistung gesetzt werden (siehe Vorschlagsliste optionaler Parameter). 
+Ab dem Release 0.210.3 bzw. 0.211.2 wird nicht mehr das relative Laderegister 1024 auf 0% (hold) bzw. 100% (charge) gesetzt, sondern die absolute Batterieleistung in Register 1034 (charge), bzw. Entladeleistung in Register 1040 (hold). In der Konfiguration ist jetzt der maxchargepower Parameter notwendig und sollte auf einen passenden positiven Wert entsprechend möglichen Batterieleistung gesetzt werden (siehe Vorschlagsliste optionaler Parameter). 
 
 
 **Die Netzladung funktioniert erst wieder, nachdem die nötige Angabe gemacht wurde (breaking change). Bitte die Datenblätter prüfen.** 
