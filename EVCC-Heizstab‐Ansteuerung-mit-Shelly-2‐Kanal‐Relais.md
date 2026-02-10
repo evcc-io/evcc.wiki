@@ -31,7 +31,7 @@ EVCC
            ↓
      Shelly Pro 2 (HTTP API)
            ↓
-     Heizstab (2 getrennte Heizkreise)
+     Heizstab (3 phasig)
 ```
 
 ---
