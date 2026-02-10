@@ -62,6 +62,19 @@ chargers:
     maxcurrent:
       source: script
       cmd: /etc/evcc/scripts/maxcurrent.sh {{ .maxcurrent }}
+
+
+vehicles:
+  - name: heizstab_temp
+    title: heizstab
+    type: custom
+    capacity: 65
+    soc:
+      source: http
+      uri: http://192.168.0.126/status
+      method: GET
+      jq: .ext_temperature."0".tC
+
 ```
 
 ---
