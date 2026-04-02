@@ -256,3 +256,27 @@ Zur Info: Die Wallbox ist mit ihrem L1 an L3 vom Netz angeschlossen und dem Circ
     - source: const
       value: 20
 ```
+
+## Lastmanagement verhindert 1p Ladestart, obwohl die Wallboxen phasenversetzt angeschlossen sind.
+
+Wenn mehrere Wallboxen phasenversetzt angeschlossen sind und nur einphasig laden sollen, verhindert das Lastmanagement oft den Start weiterer Ladepunkte, weil `maxcurrent` schon erreicht ist. Das liegt daran, dass das Lastmanagement vor dem Ladestart nicht den tatsächlichen Phasenanschluss kennt.
+Das kann man durch nachfolgende Konfiguration im Lastmanagement "austricksen".
+
+In dem Beispiel geht es um zwei Ladepunkte, die als LP-1 und LP-2 konfiguriert sind.
+Wenn beide auf einphasig eingestellt sind, wird der `maxcurrent` Wert auf 32 erhöht. Dadurch kann dann auch der zweite Ladepunkt starten.
+```
+- name: main
+  title: Hausanschluss
+  maxCurrent: 35
+  maxPower: 24000
+  meter: db:16 #grid
+- name: load
+  title: Carport
+  maxCurrent: 16
+  maxPower: 11500
+  parent: main
+  GetMaxCurrent:
+    source: http
+    uri: localhost:7070/api/state?jq=.loadpoints
+    jq: if .[0].phasesConfigured == 1 and .[1].phasesConfigured == 1 then 32 else 16 end
+```
