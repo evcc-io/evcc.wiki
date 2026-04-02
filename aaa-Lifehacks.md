@@ -224,6 +224,8 @@ Man kann einfach `maxCurrent` auf 20A einstellen. Dabei kann es jedoch zu einem 
 Durch die unten aufgeführte Lastmanagement Konfiguration, wird das jedoch vermieden.
 
 Zur Info: Die Wallbox ist mit ihrem L1 an L3 vom Netz angeschlossen und dem Circuit "load" zugeordnet.
+
+Update: Bei taktenden Verbrauchern im Haushalt kommt diese Regelung ziemlich ins Schwingen. Ist somit nur bedingt nutzbar.
 ```
 - name: main
   title: Hausanschluss
