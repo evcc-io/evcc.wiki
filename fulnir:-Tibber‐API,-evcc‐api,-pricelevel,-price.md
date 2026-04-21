@@ -3,7 +3,7 @@
 Auch wenn man sich viele Funktionen wünscht, solle `evcc` nicht mit solchen überladen sein. Sollte doch mal mehr 
 nötig sein, sind Erweiterungen per `plugin` eine gute Lösung. 
 
-So kommt es vor, das die Heizung oder bestimmte Ladepunkt nicht bei sehr teurem Strom laufen sollen. Auch nicht wenn ein Teil aus Solarüberschuß stammt.
+So kommt es vor, das die Heizung oder bestimmte Ladepunkte nicht bei sehr teurem Strom laufen sollen. Auch nicht wenn ein Teil aus Solarüberschuß stammt.
 Statt laufendem Luftenfeuchter also lieber die Batterie aufladen.
 Oder der Strompreis ist gerade sehr günstig, dann setzt man das `Costlimit` im Ladepunkt auf den aktuellen Preis leicht darüber (`costlimit = limit + 0.01`).
 Dann `evcc` anhand des `Costlimit` entscheiden, ob der mode auf `now` umschaltet.
@@ -15,6 +15,8 @@ Dann `evcc` anhand des `Costlimit` entscheiden, ob der mode auf `now` umschaltet
 
 Als Beispiele für Plugins die `evcc` bei der Steuerung im Zusammenhang mit Strompreisen unterstützen, sind 
 hier 2 Plugins für sehr preiswerten und teuerem Strom.
+
+![](https://raw.githubusercontent.com/Fulnir/Fulnir/refs/heads/main/tibber-evcc-prices.png)
 
 ## Tibber 👍🏻 - Very Cheap
 
@@ -227,3 +229,6 @@ energy:
   source: const
   value: 0
 ```
+
+> [!NOTE]
+> Die beiden Ladepunkte auf `Schnell`stellen.
