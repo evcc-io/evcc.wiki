@@ -317,7 +317,7 @@ echo "--- Running Bluelink Token Script ---"
 python ./bluelinktoken.py --brand hyundai
 ```
 
-## Usage in Home Assistant or evcc {#usage-in-home-assistant-or-evcc}
+## Usage in Home Assistant or evcc
 
 Use the `Refresh Token` from above as the _password_ together with your normal
 username when setting up either the HomeAssistant or evcc integration for your
