@@ -98,6 +98,8 @@ to this:
 
 If everything worked, continue to [Usage in Home Assistant or evcc](#usage-in-home-assistant-or-evcc).
 
+If you get an Error like "_..UnicodeEncodeError: 'charmap' codec can't encode character '\u1122' in position 2: character maps to <undefined_", set the Environment Variable `PYTHONIOENCODING=utf-8` via Powershell Command `env:PYTHONIOENCODING = 'utf-8'`
+
 ## Fallback option: browser
 
 If the option above didn't work, you can try the instructions below.
