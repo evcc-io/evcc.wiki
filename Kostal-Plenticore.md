@@ -6,7 +6,7 @@ https://docs.evcc.io/docs/devices/meters#kostal-plenticore
 
 
 ## Ein Template für alle Plenticore (Zusammenlegung, [PR#30854](https://github.com/evcc-io/evcc/pull/30854))
-Früher gab es **zwei** Kostal-Plenticore-Templates: ein einfaches (`kostal-plenticore`), das nur die Batteriesperre über `limitSoc` konnte, und ein zweites (`kostal-plenticore-gen2`) mit zusätzlicher Netzladung. Das zweite Template hat gegenüber dem ersten keine Einschränkungen mehr.
+Früher gab es **zwei** Kostal-Plenticore-Templates: ein einfaches (`kostal-plenticore`), das nur die Batteriesperre über `limitSoc` konnte, und ein zweites (`kostal-plenticore-gen2`) mit zusätzlicher Netzladung. 
 
 Beide Steuerarten sind laut Kostal-Spezifikation für **alle** Generationen (G1/G2/G3) unterstützt. Deshalb wurde zugunsten der Einfachheit auf **ein einziges Template** zusammengelegt: `kostal-plenticore-gen2` deckt jetzt beide bisherigen Bezeichnungen (`kostal-plenticore` und `kostal-plenticore-hw0200`) über `covers` mit ab, das alte Template wurde entfernt. In der UI-basierten Batterie-Konfiguration heißt es schlicht `Plenticore Hybrid`.
 
