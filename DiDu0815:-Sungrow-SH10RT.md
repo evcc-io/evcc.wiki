@@ -1,6 +1,6 @@
 ### evcc
 * Runs in a DietPi VM (2 processors, 1GB memory, 10GB storage) on NAS Synology DS1522+
-* Looking forward to complement the existing MME by a SMGW and to connect it to EVCC, to benefit from dynamic network charges according to "Modul 3". Right now (June 2026), WW-Netz still declares itself as being incapable to handle any type of "Modul" type, even "Modul 1".
+* Looking forward to complement the existing MME by a SMGW and to connect it to EVCC, to benefit from dynamic network charges according to "Modul 3". Right now (June 2026), WW-Netz still declares itself as being incapable to handle any "Modul" type, even "Modul 1".
 
 ### Photovoltaic system
 * Sungrow SH10RT Hybrid Inverter 10kW
@@ -13,7 +13,7 @@
 
 ### Vehicles
 * Smart ForTwo ED 17kWh (online - using OVMS)
-* Volkswagen ID.3 Pro 58kWh (online - using Tibber)
+* Volkswagen ID.3 Pro 58kWh (online - using Tibber API)
 
 ### Forecasts
 * Tibber with Pulse (price, one day ahead)
