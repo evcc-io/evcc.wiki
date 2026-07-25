@@ -123,8 +123,25 @@ _Um die Entladungsleistung wiederherzustellen, ist eine kurzzeitige Umschaltung 
 
 Für eine Analyse sind die Modbus-Register 1042 (minsoc) bzw. 1034/1038/1040 (absolute Lade-/Entladeleistung und -grenzen) interessant. _Die Schutzfunktion des Wechselrichters erhöht im Winter ggf. dynamisch den Mindestladestand der Hausbatterie, um einen kritischen Ladezustand und häufige Zwangsladung zu vermeiden._
 
+## Feed-in Curtailment (SunSpec Modell 123)
+
+[#feed-in-curtailment-sunspec-modell-123](#feed-in-curtailment-sunspec-modell-123)
+
+Neben der Batteriesteuerung unterstützt evcc seit [PR#31487](https://github.com/evcc-io/evcc/pull/31487) auch die **Wirkleistungsbegrenzung (Curtailment)** des Kostal Plenticore über **SunSpec-Modell 123 (Immediate Controls)**.
+
+### Firmware-Voraussetzung (G1)
+
+Laut KOSTAL-Interface-Dokumentation ("MODBUS (TCP) & SunSpec – with control information") ist Modell 123 bereits seit einer älteren Dokumentrevision (Stand 09/2020, "valid from firmware 1.44") gelistet. In der Praxis bestätigt:
+
+- Feed-in-Curtailment-Unterstützung vmtl. ab **UI 01.16.05025** (04.11.2020) für G1 – frühere Versionen sind nicht unterstützt.
+- Ein realer Fall (siehe [Discussion #32122](https://github.com/evcc-io/evcc/discussions/32122#discussioncomment-17771160)) zeigte die Fehlermeldung `curtail: sunspec model not found: [{123 0 WMaxLimPct}]` bei einer sehr alten Firmware; nach Update auf **UI 01.30.12092** behoben.
+
+**Workaround** bei fehlendem Modell 123: Template `sunspec-hybrid` (ohne Curtail-Funktion) statt `kostal-plenticore` als PV Zähler/Meter verwenden.
+
 
 ## Historie / Changelog
+* **[PR#31487](https://github.com/evcc-io/evcc/pull/31487):** Kostal-Plenticore-spezifische Ergänzung – Curtailment über SunSpec-Modell
+
 * **[PR#30854](https://github.com/evcc-io/evcc/pull/30854) (Breaking Change):** Zusammenlegung der beiden bisherigen Templates. Das separate, ältere `kostal-plenticore` (nur Sperre über `limitSoc`) wurde entfernt; `kostal-plenticore-gen2` ist jetzt das einzige Template, deckt die bisherigen Bezeichnungen mit ab und steuert über den generationsübergreifenden `batteryMode` statt `limitSoc`.
 * **[PR#30853](https://github.com/evcc-io/evcc/pull/30853):** Neuer Batteriemodus `holdcharge` (Ladesperre, Register 1038 = 0).
 * **Release 0.210.3 bzw. 0.211.2: (Breaking Change)** Es wird nicht mehr das relative Laderegister 1024 auf 0% (hold) bzw. 100% (charge) gesetzt, sondern die absolute Batterieleistung in Register 1034 (charge) bzw. die Entladeleistung in Register 1040 (hold). Seitdem ist der Parameter `maxchargepower` notwendig und sollte auf einen passenden positiven Wert entsprechend der möglichen Batterieleistung gesetzt werden (siehe Vorschlagsliste optionaler Parameter). **Die Netzladung funktioniert erst wieder, nachdem diese Angabe gemacht wurde. Bitte die Datenblätter prüfen bzw. die Vorschlagswerte bei der Konfiguration nutzen.** Die Werte stehen auch in Register 1038 (max. Ladeleistung).
