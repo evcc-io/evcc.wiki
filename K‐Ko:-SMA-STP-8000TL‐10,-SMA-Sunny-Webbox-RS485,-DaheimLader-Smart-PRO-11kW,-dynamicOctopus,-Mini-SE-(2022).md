@@ -11,7 +11,7 @@ Kommunikation
 
 Außerdem ist eine [SMA Power Reduce Box](https://www.sma.de/partner/expertenwissen/einspeise-und-netzsicherheitsmanagement) installiert, da weitere Anlagen vorhanden sind (in Summe über 10 kWp), damit war 2011/2012 ein RSE Pflicht.
 
-## Synology NAS
+# Synology NAS
 
 Alle hier benötigten Software-Instanzen laufen in Docker Containern auf einer Synology NAS (im Container-Manager):
 
@@ -50,7 +50,7 @@ miteinander verrechnet.
 
 Definiert per UI als benutzerdefiniertes Gerät
 
-## DaheimLader Smart PRO
+# DaheimLader Smart PRO
 
 Lt. Anleitung eingestellt auf externe Steuerung (durch evcc).
 
