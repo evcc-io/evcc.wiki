@@ -32,7 +32,7 @@ Da der Wechselrichter und die Webbox von 2012 sind, wird die PV-Leistung mittels
 
 [SUNNY WEBBOX RPC](https://files.sma.de/downloads/SWebBoxRPC-BA-de-14.pdf)
 
-Definiert per UI als benutzerdefiniertes Gerät
+Definiert per UI als benutzerdefiniertes Gerät, Type script
 
 ### Virtueller Netz-Zähler
 
@@ -48,7 +48,7 @@ Dazu werden
 
 miteinander verrechnet.
 
-Definiert per UI als benutzerdefiniertes Gerät
+Definiert per UI als benutzerdefiniertes Gerät, Type script
 
 # DaheimLader Smart PRO
 
