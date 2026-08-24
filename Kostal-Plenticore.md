@@ -133,8 +133,8 @@ Neben der Batteriesteuerung unterstützt evcc seit [PR#31487](https://github.com
 
 Laut KOSTAL-Interface-Dokumentation ("MODBUS (TCP) & SunSpec – with control information") ist Modell 123 bereits seit einer älteren Dokumentrevision (Stand 09/2020, "valid from firmware 1.44") gelistet. In der Praxis bestätigt:
 
-- Feed-in-Curtailment-Unterstützung vmtl. ab **UI 01.16.05025** (04.11.2020) für G1 – frühere Versionen sind nicht unterstützt.
-- Ein realer Fall (siehe [Discussion #32122](https://github.com/evcc-io/evcc/discussions/32122#discussioncomment-17771160)) zeigte die Fehlermeldung `curtail: sunspec model not found: [{123 0 WMaxLimPct}]` bei einer sehr alten Firmware; nach Update auf **UI 01.30.12092** behoben.
+- Feed-in-Curtailment-Unterstützung vmtl. *nach* **UI 01.18.05255** (2021-02) für G1 – frühere Versionen sind nicht unterstützt.
+- Ein problematischer Fall (siehe [Discussion #32122](https://github.com/evcc-io/evcc/discussions/32122#discussioncomment-17771160)) zeigte die Fehlermeldung `curtail: sunspec model not found: [{123 0 WMaxLimPct}]` bei einer sehr alten Firmware; nach Update auf **UI 01.30.12092** behoben.
 
 **Workaround** bei fehlendem Modell 123: Template `sunspec-hybrid` (ohne Curtail-Funktion) statt `kostal-plenticore` als PV Zähler/Meter verwenden.
 
