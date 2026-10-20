@@ -24,6 +24,8 @@ In evcc wird ein zusätzlicher Pfad nach `/root/bin` eingebunden, in dem Shell-S
 
 Es wird explizit **keine** Grundlast in evcc konfiguriert, da dies die internen evcc-Berechnungen in Kombination mit dem virtuellen Netz-Zähler irgendwie durcheinanderbringt.
 
+Regelverhalten steht auf 10 s und ist stabil.
+
 Bei Fragen zu den verwendeten Skripten oder Docker-Compose-Dateien gerne melden.
 
 ### PV-Leistung
